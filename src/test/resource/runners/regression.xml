@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<suite name="Novaassure Regression Suite">
+
+    <listeners>
+        <listener class-name="com.dits.novaassure.listener.ExtentReportListener"/>
+    </listeners>
+
+    <!-- ===== Full Regression Tests ===== -->
+    <test name="Regression Tests" preserve-order="true">
+        <classes>
+            <!-- Add regression test classes here -->
+        </classes>
+    </test>
+
+</suite>

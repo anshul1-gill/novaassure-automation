@@ -1,0 +1,38 @@
+# Build output
+target/
+build/
+out/
+
+# IDE
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+.vscode/
+
+# Reports (generated)
+reports/
+test-output/
+surefire-reports/
+screenshots/
+extent-reports/
+allure-results/
+allure-report/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Config with secrets
+# src/test/resource/config/config.properties
+
+# Logs
+*.log
+geckodriver.log
+
+# Maven
+dependency-reduced-pom.xml
+
+# Gemini/AI
+.gemini/

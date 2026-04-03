@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<suite name="Novaassure API Test Suite">
+
+    <listeners>
+        <listener class-name="com.dits.novaassure.listener.ExtentReportListener"/>
+    </listeners>
+
+    <!-- ===== API Tests ===== -->
+    <test name="API Tests" preserve-order="true">
+        <classes>
+            <!-- Add API test classes here -->
+        </classes>
+    </test>
+
+</suite>
