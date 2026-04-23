@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+    API TEST SUITE — Runs only REST Assured API tests (no browser needed)
+    Report: reports/TestExecutionReport.html
+
+    Run with: mvn test -DsuiteXmlFile=testng-api.xml
+-->
+<suite name="NovaAssure API Test Suite" verbose="1">
+
+    <listeners>
+        <listener class-name="com.dits.novaassure.listener.ExtentReportListener"/>
+    </listeners>
+
+    <test name="Login API Tests">
+        <classes>
+            <class name="com.dits.novaassure.tests.api.LoginApiTest"/>
+            <class name="com.dits.novaassure.tests.api.AlertRevampApiTest"/>
+            <class name="com.dits.novaassure.tests.api.ManageAlertRevampApiTest"/>
+        </classes>
+    </test>
+
+    <!-- Add more API test classes here as you build them -->
+    <!--
+    <test name="Organization API Tests">
+        <classes>
+            <class name="com.dits.novaassure.tests.api.OrganizationApiTest"/>
+        </classes>
+    </test>
+    -->
+
+</suite>

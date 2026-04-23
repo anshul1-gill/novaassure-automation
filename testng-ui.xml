@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+    UI TEST SUITE — Runs only Selenium browser tests
+    Report: reports/TestExecutionReport.html
+
+    Run with: mvn test -DsuiteXmlFile=testng-ui.xml
+-->
+<suite name="NovaAssure UI Test Suite" verbose="1">
+
+    <listeners>
+        <listener class-name="com.dits.novaassure.listener.ExtentReportListener"/>
+    </listeners>
+
+    <test name="Login Tests">
+        <classes>
+            <class name="com.dits.novaassure.organization.tests.LoginTest"/>
+        </classes>
+    </test>
+
+    <test name="Admin Organization Tests">
+        <classes>
+            <class name="com.dits.novaassure.organization.tests.AddOrganizationTest"/>
+            <class name="com.dits.novaassure.organization.tests.EditOrganizationTest"/>
+            <class name="com.dits.novaassure.organization.tests.OrganizationListingTest"/>
+            <class name="com.dits.novaassure.organization.tests.DeleteOrganizationTest"/>
+            <class name="com.dits.novaassure.organization.tests.MultiLevelHierarchyTest"/>
+        </classes>
+    </test>
+
+</suite>

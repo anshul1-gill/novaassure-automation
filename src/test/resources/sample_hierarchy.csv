@@ -1,0 +1,19 @@
+label,orderIndex,isName,isDescription,isAddress,parentId
+North Area,11,TRUE,TRUE,FALSE,
+South Area,11,TRUE,TRUE,FALSE,
+East Area,11,TRUE,TRUE,FALSE,
+West Area,11,TRUE,TRUE,FALSE,
+North Region A,12,TRUE,TRUE,TRUE,11
+North Region B,12,TRUE,TRUE,TRUE,11
+South Region A,12,TRUE,TRUE,TRUE,12
+South Region B,12,TRUE,TRUE,TRUE,12
+East Region A,12,TRUE,TRUE,TRUE,13
+West Region A,12,TRUE,TRUE,TRUE,14
+North District 1,13,TRUE,FALSE,TRUE,15
+North District 2,13,TRUE,FALSE,TRUE,15
+North District 3,13,TRUE,FALSE,TRUE,16
+South District 1,13,TRUE,FALSE,TRUE,17
+South District 2,13,TRUE,FALSE,TRUE,18
+East District 1,13,TRUE,FALSE,TRUE,19
+East District 2,13,TRUE,FALSE,TRUE,19
+West District 1,13,TRUE,FALSE,TRUE,20

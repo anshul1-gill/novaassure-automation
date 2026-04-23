@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<suite name="Novaassure API Test Suite">
+
+    <listeners>
+        <listener class-name="com.dits.novaassure.listener.ExtentReportListener"/>
+    </listeners>
+
+    <!-- ===== API Tests ===== -->
+    <test name="API Tests" preserve-order="true">
+        <classes>
+            <class name="com.dits.novaassure.tests.api.LoginApiTest" />
+            <class name="com.dits.novaassure.tests.api.AlertRevampApiTest" />
+            <class name="com.dits.novaassure.tests.api.ManageAlertRevampApiTest" />
+        </classes>
+    </test>
+
+</suite>

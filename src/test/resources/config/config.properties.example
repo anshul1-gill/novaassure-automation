@@ -1,0 +1,7 @@
+browser=chrome
+headless=false
+url=https://fleet.your-environment.com/
+email=client.user@example.com
+password=replace-with-secure-password
+api.baseUrl=https://fleet.your-environment.com/api
+smtp.password=replace-with-smtp-password

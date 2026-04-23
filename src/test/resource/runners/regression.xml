@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<suite name="Novaassure Regression Suite">
+
+    <listeners>
+        <listener class-name="com.dits.novaassure.listener.ExtentReportListener"/>
+    </listeners>
+
+    <!-- ===== API Regression ===== -->
+    <test name="API Regression Tests" preserve-order="true">
+        <classes>
+            <class name="com.dits.novaassure.tests.api.LoginApiTest" />
+            <class name="com.dits.novaassure.tests.api.AlertRevampApiTest" />
+            <class name="com.dits.novaassure.tests.api.ManageAlertRevampApiTest" />
+        </classes>
+    </test>
+
+    <!-- ===== UI Regression ===== -->
+    <test name="UI Regression Tests" preserve-order="true">
+        <classes>
+            <class name="com.dits.novaassure.organization.tests.LoginTest" />
+            <class name="com.dits.novaassure.organization.tests.AddOrganizationTest" />
+            <class name="com.dits.novaassure.organization.tests.EditOrganizationTest" />
+            <class name="com.dits.novaassure.organization.tests.OrganizationListingTest" />
+            <class name="com.dits.novaassure.organization.tests.DeleteOrganizationTest" />
+            <class name="com.dits.novaassure.organization.tests.MultiLevelHierarchyTest" />
+        </classes>
+    </test>
+
+</suite>

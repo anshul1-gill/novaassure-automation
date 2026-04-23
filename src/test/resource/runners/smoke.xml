@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<suite name="Novaassure Smoke Suite">
+
+    <listeners>
+        <listener class-name="com.dits.novaassure.listener.ExtentReportListener"/>
+    </listeners>
+
+    <!-- ===== Login Verification ===== -->
+    <test name="Login Test" preserve-order="true">
+        <classes>
+            <class name="com.dits.novaassure.organization.tests.LoginTest" />
+        </classes>
+    </test>
+
+    <!-- ===== Admin Organization CRUD ===== -->
+    <test name="Add Organization Test" preserve-order="true">
+        <classes>
+            <class name="com.dits.novaassure.organization.tests.AddOrganizationTest" />
+            <class name="com.dits.novaassure.organization.tests.EditOrganizationTest" />
+            <class name="com.dits.novaassure.organization.tests.OrganizationListingTest" />
+            <class name="com.dits.novaassure.organization.tests.DeleteOrganizationTest" />
+            <class name="com.dits.novaassure.organization.tests.MultiLevelHierarchyTest" />
+            
+        </classes>
+    </test>
+
+</suite>
