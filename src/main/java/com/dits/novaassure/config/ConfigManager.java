@@ -40,6 +40,8 @@ public final class ConfigManager {
         ENV_MAPPING.put("api.baseUrl", "NOVAASSURE_API_BASE_URL");
         ENV_MAPPING.put("headless", "NOVAASSURE_HEADLESS");
         ENV_MAPPING.put("smtp.password", "NOVAASSURE_SMTP_PASSWORD");
+        // When set, UI tests will use RemoteWebDriver (Selenium Grid/Standalone container)
+        ENV_MAPPING.put("selenium.remoteUrl", "NOVAASSURE_SELENIUM_REMOTE_URL");
     }
 
     private ConfigManager() {

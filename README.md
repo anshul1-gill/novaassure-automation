@@ -122,3 +122,37 @@ After execution, reports are available at:
 - `reports/TestExecutionReport.html`
 - `target/surefire-reports/`
 - `test-output/`
+
+## Docker (One-Command Execution)
+
+This project can be run in a standardized Docker environment so the client can execute the suite without installing Java/Maven/Chrome locally.
+
+### Prerequisites
+
+- Docker Desktop (or Docker Engine + Compose)
+
+### Setup
+
+1. Create a local `.env` file (do not commit it):
+
+```bash
+cp .env.example .env
+```
+
+2. Update `.env` with the correct environment URL/credentials.
+
+### Run (UI + API)
+
+```bash
+docker compose up --build --abort-on-container-exit
+```
+
+By default this runs `testng-all.xml`. To run a specific suite:
+
+```bash
+SUITE_XML_FILE=testng-ui.xml docker compose up --build --abort-on-container-exit
+```
+
+Notes:
+- Docker UI execution uses a Selenium Standalone Chrome container and RemoteWebDriver.
+- Reports will be written to `reports/`, `test-output/`, and `target/` on your machine via volume mounts.

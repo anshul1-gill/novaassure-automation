@@ -5,3 +5,7 @@ email=client.user@example.com
 password=replace-with-secure-password
 api.baseUrl=https://fleet.your-environment.com/api
 smtp.password=replace-with-smtp-password
+
+# Optional: Remote WebDriver endpoint (for Docker/Selenium Grid)
+# Example: http://localhost:4444  OR  http://selenium:4444/wd/hub
+selenium.remoteUrl=

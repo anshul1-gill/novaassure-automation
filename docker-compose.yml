@@ -1,0 +1,33 @@
+services:
+  selenium:
+    image: selenium/standalone-chrome:latest
+    shm_size: 2gb
+    ports:
+      - "4444:4444"
+
+  tests:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      - selenium
+    environment:
+      # Remote WebDriver inside docker network:
+      NOVAASSURE_SELENIUM_REMOTE_URL: "http://selenium:4444"
+
+      # Pass through runtime config from host env/.env (optional)
+      NOVAASSURE_URL: "${NOVAASSURE_URL}"
+      NOVAASSURE_EMAIL: "${NOVAASSURE_EMAIL}"
+      NOVAASSURE_PASSWORD: "${NOVAASSURE_PASSWORD}"
+      NOVAASSURE_BROWSER: "${NOVAASSURE_BROWSER:-chrome}"
+      NOVAASSURE_HEADLESS: "${NOVAASSURE_HEADLESS:-false}"
+      NOVAASSURE_API_BASE_URL: "${NOVAASSURE_API_BASE_URL}"
+      NOVAASSURE_SMTP_PASSWORD: "${NOVAASSURE_SMTP_PASSWORD}"
+
+      # Which suite to run (defaults to full suite)
+      SUITE_XML_FILE: "${SUITE_XML_FILE:-testng-all.xml}"
+    volumes:
+      - ./reports:/workspace/reports
+      - ./test-output:/workspace/test-output
+      - ./target:/workspace/target
+
