@@ -21,6 +21,7 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.edge.EdgeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.remote.LocalFileDetector;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.safari.SafariDriver;
 
@@ -119,7 +120,9 @@ public class DriverFactory {
             if (headless) {
                 options.addArguments("--headless=new");
             }
-            WebDriver remote = new RemoteWebDriver(gridUrl, options);
+
+            RemoteWebDriver remote = new RemoteWebDriver(gridUrl, options);
+            remote.setFileDetector(new LocalFileDetector());
             remote.manage().deleteAllCookies();
             return remote;
         }
@@ -130,7 +133,9 @@ public class DriverFactory {
             if (headless) {
                 options.addArguments("--headless=new");
             }
-            WebDriver remote = new RemoteWebDriver(gridUrl, options);
+
+            RemoteWebDriver remote = new RemoteWebDriver(gridUrl, options);
+            remote.setFileDetector(new LocalFileDetector());
             remote.manage().deleteAllCookies();
             return remote;
         }

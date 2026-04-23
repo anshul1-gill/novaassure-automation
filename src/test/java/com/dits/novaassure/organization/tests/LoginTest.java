@@ -38,7 +38,8 @@ public class LoginTest extends BaseTest {
     public void verifyLoginWithInvalidEmail() throws InterruptedException {
         // Clear session and navigate to login page
         driver.manage().deleteAllCookies();
-        loginPage.navigateToLoginPage(prop.getProperty("url").trim() + "login");
+        String baseUrl = prop.getProperty("url").trim().replaceAll("/+$", "");
+        loginPage.navigateToLoginPage(baseUrl + "/login");
         Thread.sleep(3000);
 
         loginPage.doInvalidLogin("invaliduser@test.com", "Test@123");
@@ -63,7 +64,8 @@ public class LoginTest extends BaseTest {
     public void verifyLoginWithValidEmailInvalidPassword() throws InterruptedException {
         // Clear session and navigate to login page
         driver.manage().deleteAllCookies();
-        loginPage.navigateToLoginPage(prop.getProperty("url").trim() + "login");
+        String baseUrl = prop.getProperty("url").trim().replaceAll("/+$", "");
+        loginPage.navigateToLoginPage(baseUrl + "/login");
         Thread.sleep(3000);
 
         loginPage.doInvalidLogin(prop.getProperty("email").trim(), "WrongPassword123");
@@ -88,7 +90,8 @@ public class LoginTest extends BaseTest {
     public void verifyLoginWithEmptyEmail() throws InterruptedException {
         // Clear session and navigate to login page
         driver.manage().deleteAllCookies();
-        loginPage.navigateToLoginPage(prop.getProperty("url").trim() + "login");
+        String baseUrl = prop.getProperty("url").trim().replaceAll("/+$", "");
+        loginPage.navigateToLoginPage(baseUrl + "/login");
         Thread.sleep(3000);
 
         loginPage.doInvalidLogin("", "Test@123");
