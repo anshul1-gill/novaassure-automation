@@ -304,4 +304,39 @@ public class RandomDataGenerator {
     public static int randomInt(int min, int max) {
         return RANDOM.nextInt(max - min + 1) + min;
     }
+
+    // ===== Custom Field Data =====
+
+    public static String powerUnitMake() {
+        return vehicleMake() + " " + uniqueId();
+    }
+
+    public static String powerUnitSerial() {
+        return "PU-" + randomDigits(7);
+    }
+
+    public static String compactorManufacturer() {
+        return pickRandom(COMPANY_PREFIXES) + " " + uniqueId();
+    }
+
+    public static String customBusinessUnit() {
+        return "BU-" + uniqueId();
+    }
+
+    public static String divisionOrganization() {
+        return pickRandom(COMPANY_PREFIXES) + " Division " + uniqueId();
+    }
+
+    public static String routeNumber() {
+        return "R-" + randomDigits(4);
+    }
+
+    public static String size() {
+        String[] sizes = { "Small", "Medium", "Large", "XL" };
+        return pickRandom(sizes) + "-" + uniqueId();
+    }
+
+    public static String area() {
+        return "Area-" + uniqueId();
+    }
 }

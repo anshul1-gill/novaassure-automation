@@ -21,6 +21,7 @@ public class ElementUtils {
     private WebDriver driver;
     private WebDriverWait wait;
     private static final Random RANDOM = new Random();
+    private static final String NO_RESULTS_FRAGMENT = "no result";
     private By activeDropdownPanel = By.xpath(
             "//div[contains(@class,'p-dropdown-panel') and not(contains(@style,'display: none'))]");
     private By activeMultiSelectPanel = By.xpath(
@@ -212,11 +213,29 @@ public class ElementUtils {
 
         for (int attempt = 1; attempt <= 3; attempt++) {
             try {
-                openDropdownPanel(dropdownLocator);
+                WebElement panel = openDropdownPanel(dropdownLocator);
+                WebElement emptyMessage = findPrimeNGDropdownEmptyMessage(panel);
+                if (isPrimeNGNoResultsMessage(emptyMessage)) {
+                    closePrimeNGDropdownAndMoveNext();
+                    System.out.println("Dropdown shows 'No results found' — skipping selection and moving to next field.");
+                    return;
+                }
                 WebElement option = wait.until(driver -> {
                     WebElement livePanel = getVisibleDropdownPanel();
-                    return livePanel == null ? null : findMatchingDropdownOption(livePanel, optionText);
+                    if (livePanel == null) {
+                        return null;
+                    }
+                    WebElement liveEmptyMessage = findPrimeNGDropdownEmptyMessage(livePanel);
+                    if (isPrimeNGNoResultsMessage(liveEmptyMessage)) {
+                        return liveEmptyMessage;
+                    }
+                    return findMatchingDropdownOption(livePanel, optionText);
                 });
+                if (isPrimeNGNoResultsMessage(option)) {
+                    closePrimeNGDropdownAndMoveNext();
+                    System.out.println("Dropdown shows 'No results found' — skipping selection and moving to next field.");
+                    return;
+                }
 
                 clickElementWithFallback(option);
                 wait.until(driver -> isAllPanelsClosed(activeDropdownPanel)
@@ -234,6 +253,25 @@ public class ElementUtils {
             } catch (Exception e) {
                 System.out.println("Could not select option '" + optionText + "' on attempt "
                         + attempt + ". Error: " + e.getMessage());
+            }
+
+            // Fallback: reopen and force a JS click on the matching option (some PrimeNG templates
+            // swallow normal WebDriver clicks).
+            try {
+                WebElement panel = openDropdownPanel(dropdownLocator);
+                WebElement option = findMatchingDropdownOption(panel, optionText);
+                if (option != null) {
+                    ((JavascriptExecutor) driver).executeScript("arguments[0].click();", option);
+                    wait.until(driver -> isAllPanelsClosed(activeDropdownPanel)
+                            || getPrimeNGDropdownSelectedText(dropdownLocator).equalsIgnoreCase(optionText));
+                    String selectedText = getPrimeNGDropdownSelectedText(dropdownLocator);
+                    if (selectedText.equalsIgnoreCase(optionText)) {
+                        System.out.println("Selected option (JS fallback): '" + optionText + "'");
+                        Thread.sleep(500);
+                        return;
+                    }
+                }
+            } catch (Exception ignored) {
             }
 
             pressEscapeKey();
@@ -260,6 +298,11 @@ public class ElementUtils {
         }
 
         WebElement option = getFirstVisibleDropdownOption(dropdownLocator, null);
+        if (isPrimeNGNoResultsMessage(option)) {
+            closePrimeNGDropdownAndMoveNext();
+            System.out.println("Dropdown shows 'No results found' — skipping selection and moving to next field.");
+            return "";
+        }
         String optionText = getOptionText(option);
         clickElementWithFallback(option);
         wait.until(driver -> isAllPanelsClosed(activeDropdownPanel));
@@ -286,6 +329,11 @@ public class ElementUtils {
         }
 
         WebElement option = getFirstVisibleDropdownOption(openDropdownLocator, selectedValueLocator, null);
+        if (isPrimeNGNoResultsMessage(option)) {
+            closePrimeNGDropdownAndMoveNext();
+            System.out.println("Dropdown shows 'No results found' — skipping selection and moving to next field.");
+            return "";
+        }
         String optionText = getOptionText(option);
         clickElementWithFallback(option);
         wait.until(driver -> isAllPanelsClosed(activeDropdownPanel));
@@ -318,6 +366,11 @@ public class ElementUtils {
         }
 
         WebElement option = getFirstVisibleDropdownOption(dropdownLocator, null);
+        if (isPrimeNGNoResultsMessage(option)) {
+            closePrimeNGDropdownAndMoveNext();
+            System.out.println("Dropdown shows 'No results found' — skipping selection and moving to next field.");
+            return "";
+        }
         String optionText = getOptionText(option);
         clickElementWithFallback(option);
         wait.until(driver -> isAllPanelsClosed(activeDropdownPanel));
@@ -395,7 +448,15 @@ public class ElementUtils {
                     }
                 }
 
-                WebElement option = wait.until(driver -> findFirstVisibleDropdownOption(panel, searchText));
+                WebElement option = waitForDropdownOptionOrEmptyMessage(searchText);
+                if (option == null) {
+                    throw new IllegalStateException("No dropdown option became visible for search: " + searchText);
+                }
+                if (isPrimeNGNoResultsMessage(option)) {
+                    closePrimeNGDropdownAndMoveNext(filterInput);
+                    System.out.println("Dropdown shows 'No results found' — skipping selection and moving to next field.");
+                    return;
+                }
                 String optionText = getOptionText(option);
 
                 if (filterInput != null) {
@@ -455,7 +516,15 @@ public class ElementUtils {
                     }
                 }
 
-                WebElement option = wait.until(driver -> findFirstVisibleDropdownOption(panel, searchText));
+                WebElement option = waitForDropdownOptionOrEmptyMessage(searchText);
+                if (option == null) {
+                    throw new IllegalStateException("No dropdown option became visible for search: " + searchText);
+                }
+                if (isPrimeNGNoResultsMessage(option)) {
+                    closePrimeNGDropdownAndMoveNext(filterInput);
+                    System.out.println("Dropdown shows 'No results found' — skipping selection and moving to next field.");
+                    return;
+                }
                 String optionText = getOptionText(option);
 
                 if (filterInput != null) {
@@ -500,6 +569,11 @@ public class ElementUtils {
         for (int attempt = 1; attempt <= 3; attempt++) {
             try {
                 WebElement panel = openMultiSelectPanel(multiSelectLocator);
+                if (isPrimeNGNoResultsMessage(findPrimeNGMultiSelectEmptyMessage(panel))) {
+                    closePrimeNGMultiSelectAndMoveNext();
+                    System.out.println("Multiselect shows 'No results found' — skipping selection and moving to next field.");
+                    return "";
+                }
 
                 WebElement resolvedOption = findFirstMatchingMultiSelectOption(panel, preferredOptions);
                 if (resolvedOption == null) {
@@ -549,6 +623,11 @@ public class ElementUtils {
         for (int attempt = 1; attempt <= 3; attempt++) {
             try {
                 WebElement panel = openMultiSelectPanel(multiSelectLocator);
+                if (isPrimeNGNoResultsMessage(findPrimeNGMultiSelectEmptyMessage(panel))) {
+                    closePrimeNGMultiSelectAndMoveNext();
+                    System.out.println("Multiselect shows 'No results found' — skipping selection and moving to next field.");
+                    return;
+                }
                 WebElement option = wait.until(driver -> {
                     WebElement livePanel = getActiveMultiSelectPanel();
                     return livePanel == null ? null : findMatchingMultiSelectOption(livePanel, optionText);
@@ -593,22 +672,50 @@ public class ElementUtils {
 
         for (int attempt = 1; attempt <= 3; attempt++) {
             try {
-                WebElement option = getFirstVisibleMultiSelectOption(multiSelectLocator, searchText);
+                WebElement panel = openMultiSelectPanel(multiSelectLocator);
+
+                List<WebElement> filterInputs = panel
+                        .findElements(By.xpath(".//input[contains(@class,'p-multiselect-filter')]"));
+                if (!filterInputs.isEmpty() && filterInputs.get(0).isDisplayed() && searchText != null
+                        && !searchText.isBlank()) {
+                    clearAndTypeFilter(filterInputs.get(0), searchText);
+                    System.out.println("Searching multiselect with value: '" + searchText + "'");
+                }
+
+                WebElement emptyMessage = findPrimeNGMultiSelectEmptyMessage(panel);
+                if (isPrimeNGNoResultsMessage(emptyMessage)) {
+                    closePrimeNGMultiSelectAndMoveNext();
+                    System.out.println("Multiselect shows 'No results found' — skipping selection and moving to next field.");
+                    return;
+                }
+
+                WebElement option = wait.until(driver -> {
+                    WebElement livePanel = getActiveMultiSelectPanel();
+                    if (livePanel == null) {
+                        return null;
+                    }
+                    WebElement matched = findMatchingMultiSelectOption(livePanel, preferredText);
+                    if (matched != null) {
+                        return matched;
+                    }
+                    return findFirstVisibleMultiSelectOption(livePanel, searchText);
+                });
+
                 String optionText = getOptionText(option);
                 clickMultiSelectOption(option);
-                closeMultiSelectPanel();
 
-                String selectedText = getPrimeNGMultiSelectSelectedText(multiSelectLocator);
-                if (selectedText.toLowerCase().contains(preferredText.trim().toLowerCase())
-                        || selectedText.toLowerCase().contains(optionText.trim().toLowerCase())) {
+                if (waitForMultiSelectOptionSelection(optionText)) {
+                    closeMultiSelectPanel();
                     System.out.println("Selected multiselect option: '" + optionText + "'");
                     Thread.sleep(500);
                     return;
                 }
 
+                closeMultiSelectPanel();
                 System.out.println("Multiselect selection attempt " + attempt + " did not stick for '"
-                        + preferredText + "'. Current: '" + selectedText + "'");
+                        + preferredText + "'.");
             } catch (Exception e) {
+                closeMultiSelectPanel();
                 System.out.println("Could not select multiselect option '" + preferredText + "' on attempt "
                         + attempt + ". Error: " + e.getMessage());
             }
@@ -714,7 +821,14 @@ public class ElementUtils {
 
         return wait.until(driver -> {
             WebElement livePanel = getVisibleDropdownPanel();
-            return livePanel == null ? null : findFirstVisibleDropdownOption(livePanel, searchText);
+            if (livePanel == null) {
+                return null;
+            }
+            WebElement emptyMessage = findPrimeNGDropdownEmptyMessage(livePanel);
+            if (isPrimeNGNoResultsMessage(emptyMessage)) {
+                return emptyMessage;
+            }
+            return findFirstVisibleDropdownOption(livePanel, searchText);
         });
     }
 
@@ -731,8 +845,121 @@ public class ElementUtils {
 
         return wait.until(driver -> {
             WebElement livePanel = getVisibleDropdownPanel();
-            return livePanel == null ? null : findFirstVisibleDropdownOption(livePanel, searchText);
+            if (livePanel == null) {
+                return null;
+            }
+            WebElement emptyMessage = findPrimeNGDropdownEmptyMessage(livePanel);
+            if (isPrimeNGNoResultsMessage(emptyMessage)) {
+                return emptyMessage;
+            }
+            return findFirstVisibleDropdownOption(livePanel, searchText);
         });
+    }
+
+    private WebElement waitForDropdownOptionOrEmptyMessage(String searchText) {
+        WebDriverWait quickWait = new WebDriverWait(driver, Duration.ofSeconds(Constants.SHORT_WAIT));
+        try {
+            return quickWait.until(driver -> {
+                WebElement livePanel = getVisibleDropdownPanel();
+                if (livePanel == null) {
+                    return null;
+                }
+                WebElement emptyMessage = findPrimeNGDropdownEmptyMessage(livePanel);
+                if (isPrimeNGNoResultsMessage(emptyMessage)) {
+                    return emptyMessage;
+                }
+                return findFirstVisibleDropdownOption(livePanel, searchText);
+            });
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private WebElement findPrimeNGDropdownEmptyMessage(WebElement panel) {
+        if (panel == null) {
+            return null;
+        }
+        try {
+            List<WebElement> messages = panel.findElements(By.xpath(".//*[contains(@class,'p-dropdown-empty-message')]"));
+            for (WebElement message : messages) {
+                try {
+                    if (message.isDisplayed()) {
+                        return message;
+                    }
+                } catch (Exception ignored) {
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        return null;
+    }
+
+    private WebElement findPrimeNGMultiSelectEmptyMessage(WebElement panel) {
+        if (panel == null) {
+            return null;
+        }
+        try {
+            List<WebElement> messages = panel.findElements(By.xpath(".//*[contains(@class,'p-multiselect-empty-message')]"));
+            for (WebElement message : messages) {
+                try {
+                    if (message.isDisplayed()) {
+                        return message;
+                    }
+                } catch (Exception ignored) {
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        return null;
+    }
+
+    private boolean isPrimeNGNoResultsMessage(WebElement element) {
+        if (element == null) {
+            return false;
+        }
+        try {
+            String text = element.getText();
+            if (text == null) {
+                return false;
+            }
+            return text.trim().toLowerCase().contains(NO_RESULTS_FRAGMENT);
+        } catch (Exception ignored) {
+            return false;
+        }
+    }
+
+    private void closePrimeNGDropdownAndMoveNext() throws InterruptedException {
+        closePrimeNGDropdownAndMoveNext(null);
+    }
+
+    private void closePrimeNGDropdownAndMoveNext(WebElement filterInput) throws InterruptedException {
+        try {
+            if (filterInput != null) {
+                filterInput.click();
+                filterInput.sendKeys(Keys.TAB);
+            } else {
+                pressTabKey();
+            }
+        } catch (Exception ignored) {
+            pressEscapeKey();
+            Thread.sleep(200);
+            pressTabKey();
+        }
+        try {
+            waitForPrimeNGPanelsToClose();
+        } catch (Exception ignored) {
+        }
+    }
+
+    private void closePrimeNGMultiSelectAndMoveNext() throws InterruptedException {
+        try {
+            closeMultiSelectPanel();
+        } catch (Exception ignored) {
+        }
+        try {
+            pressTabKey();
+        } catch (Exception ignored) {
+        }
     }
 
     private WebElement findMatchingDropdownOption(WebElement panel, String optionText) {
@@ -814,7 +1041,8 @@ public class ElementUtils {
     private WebElement findMatchingMultiSelectOption(WebElement panel, String optionText) {
         String normalizedOptionText = optionText.trim().toLowerCase();
         List<WebElement> options = panel.findElements(By.xpath(
-                ".//li[contains(@class,'p-multiselect-item') and not(contains(@class,'p-disabled'))]"));
+                ".//*[ (self::li or self::div) and contains(@class,'p-multiselect-item')"
+                        + " and not(contains(@class,'p-disabled')) ]"));
         WebElement partialMatch = null;
 
         for (WebElement candidate : options) {
@@ -846,7 +1074,8 @@ public class ElementUtils {
     private WebElement findFirstVisibleMultiSelectOption(WebElement panel, String searchText) {
         String normalizedSearch = searchText == null ? "" : searchText.trim().toLowerCase();
         List<WebElement> options = panel.findElements(By.xpath(
-                ".//li[contains(@class,'p-multiselect-item') and not(contains(@class,'p-disabled'))]"));
+                ".//*[ (self::li or self::div) and contains(@class,'p-multiselect-item')"
+                        + " and not(contains(@class,'p-disabled')) ]"));
         WebElement firstVisible = null;
         for (WebElement candidate : options) {
             if (!candidate.isDisplayed()) {
@@ -943,21 +1172,48 @@ public class ElementUtils {
             return activePanel;
         }
 
-        safeClick(multiSelectLocator);
-        return waitForActiveMultiSelectPanel();
+        WebElement multiSelect = waitForInteractableElement(multiSelectLocator);
+        if (multiSelect == null) {
+            safeClick(multiSelectLocator);
+            return waitForActiveMultiSelectPanel();
+        }
+
+        WebElement clickTarget = findMultiSelectOpenTarget(multiSelect);
+        doClickWeBElement(clickTarget != null ? clickTarget : multiSelect);
+        WebElement panel = waitForActiveMultiSelectPanel();
+        try {
+            Thread.sleep(350);
+        } catch (InterruptedException ignored) {
+            Thread.currentThread().interrupt();
+        }
+        return panel;
     }
 
     private WebElement openDropdownPanel(By dropdownLocator) {
         WebElement dropdown = waitForInteractableElement(dropdownLocator);
-        doClickWeBElement(dropdown);
-        return wait.until(driver -> getVisibleDropdownPanel());
+        WebElement clickTarget = findDropdownOpenTarget(dropdown);
+        doClickWeBElement(clickTarget != null ? clickTarget : dropdown);
+        WebElement panel = wait.until(driver -> getVisibleDropdownPanel());
+        if (panel == null) {
+            pressEscapeKey();
+            doClickWeBElement(clickTarget != null ? clickTarget : dropdown);
+            panel = wait.until(driver -> getVisibleDropdownPanel());
+        }
+        return panel;
     }
 
     private WebElement openDropdownPanel(By openDropdownLocator, By fallbackDropdownLocator) {
         By clickLocator = findVisibleLocator(openDropdownLocator, fallbackDropdownLocator);
         WebElement dropdown = waitForInteractableElement(clickLocator);
-        doClickWeBElement(dropdown);
-        return wait.until(driver -> getVisibleDropdownPanel());
+        WebElement clickTarget = findDropdownOpenTarget(dropdown);
+        doClickWeBElement(clickTarget != null ? clickTarget : dropdown);
+        WebElement panel = wait.until(driver -> getVisibleDropdownPanel());
+        if (panel == null) {
+            pressEscapeKey();
+            doClickWeBElement(clickTarget != null ? clickTarget : dropdown);
+            panel = wait.until(driver -> getVisibleDropdownPanel());
+        }
+        return panel;
     }
 
     private WebElement getVisibleDropdownPanel() {
@@ -985,6 +1241,57 @@ public class ElementUtils {
             }
         }
         return null;
+    }
+
+    private WebElement findMultiSelectOpenTarget(WebElement multiSelect) {
+        try {
+            List<WebElement> openTargets = multiSelect.findElements(By.xpath(
+                    ".//div[contains(@class,'p-multiselect-trigger')]"
+                            + " | .//div[contains(@class,'p-multiselect-label-container')]"
+                            + " | .//div[contains(@class,'p-multiselect-label')]"));
+
+            for (WebElement openTarget : openTargets) {
+                try {
+                    if (openTarget.isDisplayed()) {
+                        return openTarget;
+                    }
+                } catch (Exception ignored) {
+                }
+            }
+        } catch (Exception ignored) {
+        }
+
+        return multiSelect;
+    }
+
+    private WebElement findDropdownOpenTarget(WebElement dropdown) {
+        if (dropdown == null) {
+            return null;
+        }
+
+        try {
+            String dropdownClass = getAttributeValue(dropdown, "class");
+            if (dropdownClass != null && dropdownClass.contains("p-dropdown")) {
+                return dropdown;
+            }
+
+            List<WebElement> openTargets = dropdown.findElements(By.xpath(
+                    ".//div[contains(@class,'p-dropdown') and contains(@class,'p-component')]"
+                            + " | .//*[contains(@class,'p-dropdown-trigger')]"
+                            + " | .//*[contains(@class,'p-dropdown-label')]"));
+
+            for (WebElement openTarget : openTargets) {
+                try {
+                    if (openTarget.isDisplayed()) {
+                        return openTarget;
+                    }
+                } catch (Exception ignored) {
+                }
+            }
+        } catch (Exception ignored) {
+        }
+
+        return dropdown;
     }
 
     private boolean isExcludedOption(String optionText, String... excludedOptions) {

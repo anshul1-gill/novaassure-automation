@@ -575,23 +575,7 @@ public class CustomerRevamp {
 
     public void selectDefaultAssetType(String assetType) throws InterruptedException {
         if (assetType == null || assetType.isEmpty()) return;
-
-        By assetTypeOption = By.xpath("//li[contains(@class,'p-dropdown-item') and (@aria-label="
-                + escapeXpathValue(assetType) + " or .//span[normalize-space()="
-                + escapeXpathValue(assetType) + "])]");
-
-        try {
-            WebElement dropdown = wait.until(ExpectedConditions.elementToBeClickable(dropdownAssetTypePlaceholder));
-            dropdown.click();
-            System.out.println("Opened Default Asset Type dropdown");
-
-            WebElement option = wait.until(ExpectedConditions.elementToBeClickable(assetTypeOption));
-            option.click();
-            System.out.println("Selected Default Asset Type: '" + assetType + "'");
-        } catch (Exception e) {
-            throw new IllegalStateException("Unable to select Default Asset Type: " + assetType, e);
-        }
-        Thread.sleep(500);
+        elementUtils.selectPrimeNGDropdownOption(dropdownAssetType, assetType);
     }
 
     public void selectRetention(String days) throws InterruptedException {
@@ -628,6 +612,11 @@ public class CustomerRevamp {
                 elementUtils.clearAndTypeFilter(filterInput, setting);
                 System.out.println("Searching Customer Setting: '" + setting + "'");
 
+                if (isCustomerSettingsPanelShowingNoResults()) {
+                    System.out.println("Customer Settings shows 'No results found' for '" + setting + "' — skipping.");
+                    continue;
+                }
+
                 By checkboxLocator = By.xpath(
                         "//ul[@role='listbox' and @aria-multiselectable='true' and contains(@class,'p-multiselect-items')]"
                                 + "//li[contains(@class,'p-multiselect-item') and @aria-label="
@@ -644,6 +633,27 @@ public class CustomerRevamp {
         } finally {
             elementUtils.pressEscapeKey();
         }
+    }
+
+    private boolean isCustomerSettingsPanelShowingNoResults() {
+        try {
+            List<WebElement> emptyMessages = driver.findElements(By.xpath(
+                    "//div[contains(@class,'p-multiselect-panel') and not(contains(@style,'display: none'))]"
+                            + "//*[contains(@class,'p-multiselect-empty-message')]"));
+            for (WebElement message : emptyMessages) {
+                try {
+                    if (message.isDisplayed()) {
+                        String text = message.getText();
+                        if (text != null && text.trim().toLowerCase().contains("no result")) {
+                            return true;
+                        }
+                    }
+                } catch (Exception ignored) {
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        return false;
     }
 
     public void uploadHeaderImage(String filePath) {

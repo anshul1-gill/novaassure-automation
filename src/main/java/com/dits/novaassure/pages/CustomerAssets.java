@@ -1,180 +1,176 @@
 package com.dits.novaassure.pages;
 
-import java.net.URI;
 import java.time.Duration;
-import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+
 import com.dits.novaassure.constants.Constants;
-import com.dits.novaassure.utilities.ElementUtils;
 
-public class CustomerAssets {
+public class CustomerAssets extends CustomerAssetsBase {
 
-    private WebDriver driver;
-    private ElementUtils elementUtils;
-    private WebDriverWait wait;
+    private static final String NO_RESULTS_FRAGMENT = "no result";
+    private final CustomerAssetsListing listing;
 
-    // ===== Sidebar Navigation =====
-    private By lnkAssets = By.xpath("//a[@href='/asset']");
-
-    // ===== Asset Listing Page =====
-    private By btnAddAsset = By.xpath(
-            "//button[.//span[contains(@class,'p-button-label') and normalize-space()='Asset']]"
-                    + " | //button[.//span[normalize-space()='Asset'] and contains(@class,'p-button')]");
-    private By inputSearchAssets = By.xpath(
-            "//input[contains(@placeholder,'Search') or contains(@placeholder,'search')]");
-    private By firstAssetRow = By.xpath("(//tr[contains(@class,'p-selectable-row')])[1]");
-
-    // ===== Add Asset Form — Asset Details Section =====
-    private By inputName = By.xpath("//input[@id='field-0']");
-    private By dropdownType = By.xpath(
-            "//label[contains(text(),'Type')]/following-sibling::p-dropdown"
-                    + " | //label[contains(text(),'Type')]/parent::div//p-dropdown");
-    private By dropdownTrackingClass = By.xpath(
+    // ─── Asset Details ───────────────────────────────────────────────────────────
+    private final By inputName = By.xpath("//input[@id='field-0']");
+    private final By dropdownType = By.xpath(
+            "//label[contains(normalize-space(),'Type')]/parent::div"
+                    + "//*[contains(@class,'p-dropdown') and contains(@class,'p-component')][1]"
+                    + " | //label[contains(normalize-space(),'Type')]/following-sibling::p-dropdown"
+                    + "//*[contains(@class,'p-dropdown') and contains(@class,'p-component')][1]");
+    private final By dropdownTrackingClass = By.xpath(
             "//label[contains(text(),'Tracking Class')]/following-sibling::p-dropdown"
                     + " | //label[contains(text(),'Tracking Class')]/parent::div//p-dropdown");
+    private final By multiSelectGroup = By.xpath(
+            "//p-multiselect[@id='field-9']"
+                    + " | //label[contains(normalize-space(),'Group') or contains(normalize-space(),'Groups')]"
+                    + "/following::p-multiselect[1]");
 
-    // Group
-    private By multiSelectGroup = By.id("field-9");
-    private By groupSelectAllCheckbox = By.xpath(
-            "(//div[contains(@class,'p-multiselect-panel') and not(contains(@style,'display: none'))]"
-                    + "//div[contains(@class,'p-multiselect-header')]"
-                    + "//div[@role='checkbox' and contains(@class,'p-checkbox-box')])[last()]");
+    private final By multiSelectDevices = By.xpath(
+            "//label[contains(normalize-space(),'Devices')]/following::p-multiselect[1]");
 
-    private By inputOdometer = By.xpath(
+    private final By visibleMultiSelectPanel = By.xpath(
+            "//div[contains(@class,'p-multiselect-panel')"
+                    + "      and not(contains(@style,'display: none'))"
+                    + "      and not(contains(@style,'display:none'))]");
+
+    private final By panelHeaderCheckboxBox = By.xpath(
+            ".//div[contains(@class,'p-multiselect-header')]"
+                    + "//div[@role='checkbox' and contains(@class,'p-checkbox-box')]");
+    private static final By MULTISELECT_TRIGGER = By.xpath(
+            ".//div[contains(@class,'p-multiselect-trigger')]"
+                    + " | .//span[contains(@class,'p-multiselect-trigger-icon')]");
+
+    private final By inputOdometer = By.xpath(
             "//input[@id='field-10']"
                     + " | //label[contains(normalize-space(),'Odometer')]/following-sibling::p-inputnumber//input"
-                    + " | //label[contains(normalize-space(),'Odometer')]/following-sibling::input"
                     + " | //label[contains(normalize-space(),'Odometer')]/parent::div//input[not(@type='hidden')]");
-
-    private By inputSerial = By.xpath("//input[@id='field-11']");
-
-    private By inputAccountId = By.xpath(
+    private final By inputSerial = By.xpath("//input[@id='field-11']");
+    private final By inputAccountId = By.xpath(
             "//input[@id='field-12']"
                     + " | //label[contains(normalize-space(),'Account ID')]/following-sibling::input"
                     + " | //label[contains(normalize-space(),'Account ID')]/parent::div//input[not(@type='hidden')]");
-
-    private By inputDescription = By.xpath(
+    private final By inputDescription = By.xpath(
             "//textarea[contains(@class,'rounded')]"
                     + " | //label[contains(text(),'Description')]/following-sibling::textarea"
                     + " | //label[contains(text(),'Description')]/parent::div//textarea");
-
-    private By dropdownDriver = By.xpath(
+    private final By dropdownDriver = By.xpath(
             "//label[contains(text(),'Driver')]/following-sibling::p-dropdown"
                     + " | //label[contains(text(),'Driver')]/parent::div//p-dropdown"
                     + " | //label[contains(text(),'Driver')]/parent::div//*[contains(@class,'p-dropdown')]");
-
-    private By inputVIN = By.xpath("//input[@id='field-17']");
-    private By inputOperator = By.xpath("//input[@id='field-18']");
-
-    private By inputYear = By.xpath(
-            "//label[contains(normalize-space(),'Year')]/parent::div//input[@type='text' and @autocomplete='off'"
-                    + " and contains(@class,'p-inputtext') and contains(@class,'p-component')]"
+    private final By inputVIN = By.xpath("//input[@id='field-17']");
+    private final By inputOperator = By.xpath("//input[@id='field-18']");
+    private final By inputYear = By.xpath(
+            "//label[contains(normalize-space(),'Year')]/parent::div"
+                    + "//input[@type='text' and @autocomplete='off' and contains(@class,'p-inputtext')]"
                     + " | //label[contains(text(),'Year')]/following-sibling::p-inputnumber//input"
                     + " | //label[contains(text(),'Year')]/parent::div//p-inputnumber//input");
-
-    private By inputMake = By.xpath("//input[@id='field-20']");
-    private By inputModel = By.xpath("//input[@id='field-21']");
-    private By inputColor = By.xpath("//input[@id='field-22']");
-
-    private By multiSelectDevices = By.xpath(
-            "//label[contains(normalize-space(),'Devices')]/parent::div"
-                    + "//*[contains(@class,'p-multiselect') and contains(@class,'p-component')][1]");
-
-    private By activeDropdownPanel = By.xpath(
-            "//div[contains(@class,'p-dropdown-panel') and not(contains(@style,'display: none'))]");
-    private By activeMultiSelectPanel = By.xpath(
-            "//div[contains(@class,'p-multiselect-panel') and not(contains(@style,'display: none'))]");
-
-    private By inputFuelEfficiency = By.xpath("//input[@id='field-24']");
-
-    private By dropdownMaintenanceTemplate = By.xpath(
+    private final By inputMake = By.xpath("//input[@id='field-20']");
+    private final By inputModel = By.xpath("//input[@id='field-21']");
+    private final By inputColor = By.xpath("//input[@id='field-22']");
+    private final By inputFuelEfficiency = By.xpath("//input[@id='field-24']");
+    private final By dropdownMaintenanceTemplate = By.xpath(
             "//label[contains(text(),'Maintenance Template')]/following-sibling::p-dropdown"
                     + " | //label[contains(text(),'Maintenance Template')]/parent::div//p-dropdown"
                     + " | //label[contains(text(),'Maintenance Template')]/parent::div//*[contains(@class,'p-dropdown')]");
 
-    // ===== Fixed/Mobile Only — Min/Max Fields =====
-    private By inputMin = By.xpath("//input[@id='field-14']");
-    private By inputMax = By.xpath("//input[@id='field-15']");
-
-    // ===== Fixed/Mobile Only — Address Details Section =====
-    private By inputCountry = By.xpath("//input[@id='field-26']");
-    private By inputState = By.xpath("//input[@id='field-27']");
-    private By inputCity = By.xpath("//input[@id='field-28']");
-    private By inputZipCode = By.xpath(
+    // ─── Fixed/Mobile only ───────────────────────────────────────────────────────
+    private final By inputMin = By.xpath("//input[@id='field-14']");
+    private final By inputMax = By.xpath("//input[@id='field-15']");
+    private final By inputCountry = By.xpath("//input[@id='field-26']");
+    private final By inputState = By.xpath("//input[@id='field-27']");
+    private final By inputCity = By.xpath("//input[@id='field-28']");
+    private final By inputZipCode = By.xpath(
             "//label[contains(text(),'Zip Code')]/following-sibling::p-inputnumber//input"
                     + " | //label[contains(text(),'Zip Code')]/parent::div//p-inputnumber//input");
-    private By inputZone = By.xpath("//input[@id='field-30']");
-    private By inputLat = By.xpath("//input[@id='field-31']");
-    private By inputLng = By.xpath("//input[@id='field-32']");
-    private By inputAddress1 = By.xpath("//input[@id='field-33']");
-    private By inputAddress2 = By.xpath("//input[@id='field-34']");
+    private final By inputZone = By.xpath("//input[@id='field-30']");
+    private final By inputLat = By.xpath("//input[@id='field-31']");
+    private final By inputLng = By.xpath("//input[@id='field-32']");
+    private final By inputAddress1 = By.xpath("//input[@id='field-33']");
+    private final By inputAddress2 = By.xpath("//input[@id='field-34']");
 
-    // ===== Organization Hierarchy Section =====
-    private By dropdownArea = By.xpath(
+    // ─── Custom Fields ─────────────────────────────────────────────────────────
+    private final By inputPowerUnitMake = By.xpath("//input[@id='field-35']");
+    private final By inputPowerUnitSerial = By.xpath("//input[@id='field-36']");
+    private final By inputCustomerName = By.xpath("//input[@id='field-37']");
+    private final By inputCompactorMfgr = By.xpath("//input[@id='field-38']");
+    private final By inputCustomBusinessUnit = By.xpath("//input[@id='field-39']");
+    private final By inputDivisionOrganization = By.xpath("//input[@id='field-40']");
+    private final By inputRoute = By.xpath("//input[@id='field-41']");
+    private final By inputSize = By.xpath("//input[@id='field-42']");
+    private final By inputCustomArea = By.xpath("//input[@id='field-43']");
+
+    // ─── Organisation Hierarchy ──────────────────────────────────────────────────
+    private final By dropdownArea = By.xpath(
             "//label[contains(normalize-space(),'Area')]/parent::div//*[contains(@class,'p-dropdown')][1]");
-    private By dropdownAreaOpen = By.xpath(
-            "//div[contains(@class,'p-dropdown')][.//span[normalize-space()='Select Area']]");
-    private By dropdownBusinessUnit = By.xpath(
+    private final By dropdownBusinessUnit = By.xpath(
             "//label[contains(normalize-space(),'Business Unit')]/parent::div//*[contains(@class,'p-dropdown')][1]");
-    private By dropdownBusinessUnitOpen = By.xpath(
-            "//div[contains(@class,'p-dropdown')][.//span[normalize-space()='Select Business Unit']]");
-    private By dropdownDivision = By.xpath(
+    private final By dropdownDivision = By.xpath(
             "//label[contains(normalize-space(),'Division')]/parent::div"
                     + "//*[contains(@class,'p-multiselect') and contains(@class,'p-component')][1]");
-    private By hierarchyDivisionControl = By.xpath(
+    private final By hierarchyDivisionControl = By.xpath(
             "(//*[normalize-space()='Organization Hierarchy'])[1]"
                     + "/following::label[contains(normalize-space(),'Division')][1]"
                     + "/parent::div//*[contains(@class,'p-dropdown') or contains(@class,'p-multiselect')][1]");
 
-    // ===== Image Upload =====
-    private By inputAssetImage = By.xpath("//p-fileupload//input[@type='file']");
+    // ─── Asset Detail Page — Accordion sections ─────────────────────────────────
+    private final By accordionGeneralInfo = By.xpath("//a[@id='p-accordiontab-0']");
+    private final By accordionVehicleDetails = By.xpath("//a[@id='p-accordiontab-1']");
+    private final By accordionCustomFields = By.xpath("//a[@id='p-accordiontab-2']");
 
-    // ===== Action Buttons =====
-    private By btnAdd = By.xpath(
+    // ─── Other ───────────────────────────────────────────────────────────────────
+    private final By inputAssetImage = By.xpath("//p-fileupload//input[@type='file']");
+    private final By btnAdd = By.xpath(
             "//button[.//span[normalize-space()='Add'] and contains(@class,'p-button')]"
                     + " | //button[normalize-space()='Add' and contains(@class,'p-button')]");
-    private By btnCancel = By.xpath(
+    private final By btnEdit = By.xpath("//button[.//span[normalize-space()='Edit']]"
+            + " | //span[normalize-space()='Edit']/ancestor::button[1]");
+    private final By btnUpdate = By.xpath("//button[.//span[normalize-space()='Update']]"
+            + " | //span[normalize-space()='Update']/ancestor::button[1]"
+            + " | //button[@type='submit' and normalize-space()='Update']");
+    private final By btnDelete = By.xpath("//button[.//span[normalize-space()='Delete']]"
+            + " | //span[normalize-space()='Delete']/ancestor::button[1]"
+            + " | //button[@title='Delete']");
+    private final By confirmYesButton = By.xpath(
+            "(//div[contains(@class,'p-dialog') or contains(@class,'p-confirm-dialog') or contains(@class,'p-confirmdialog') or contains(@class,'p-confirmdialog')]"
+                    + "//button[.//span[normalize-space()='Yes'] or normalize-space()='Yes'"
+                    + " or .//span[normalize-space()='Confirm'] or normalize-space()='Confirm'"
+                    + " or .//span[normalize-space()='Delete'] or normalize-space()='Delete'])[last()]");
+    private final By btnCancel = By.xpath(
             "//button[.//span[normalize-space()='Cancel'] and contains(@class,'p-button-outlined')]"
                     + " | //button[normalize-space()='Cancel']");
-
-    // ===== Toast / Success Message =====
-    private By toastMessage = By.xpath(
+    private final By toastMessage = By.xpath(
             "//p-toast//div[contains(@class,'p-toast-message')]"
                     + " | //div[contains(@class,'p-toast')]//div[contains(@class,'p-toast-detail')]");
+    private final By activeDropdownPanel = By.xpath(
+            "//div[contains(@class,'p-dropdown-panel') and not(contains(@style,'display: none'))]");
+
+    // ════════════════════════════════════════════════════════════════════════════
+    // Constructor
+    // ════════════════════════════════════════════════════════════════════════════
 
     public CustomerAssets(WebDriver driver) {
-        this.driver = driver;
-        this.elementUtils = new ElementUtils(driver);
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(Constants.DEFAULT_WAIT));
+        super(driver);
+        this.listing = new CustomerAssetsListing(driver);
     }
 
-    // ===== Navigation Methods =====
-
     public void navigateToAssets() throws InterruptedException {
-        elementUtils.safeClick(lnkAssets);
-        elementUtils.waitForDocumentReady();
-        if (!driver.getCurrentUrl().contains("/asset")) {
-            driver.navigate().to(resolveBaseUrl() + "/asset");
-            elementUtils.waitForDocumentReady();
-        }
-        waitForAssetsPageReady();
-        System.out.println("Navigated to Assets page. URL: " + driver.getCurrentUrl());
+        listing.navigateToAssets();
     }
 
     public void clickAddAsset() throws InterruptedException {
-        waitForAssetsPageReady();
-        wait.until(ExpectedConditions.elementToBeClickable(btnAddAsset));
-        elementUtils.safeClick(btnAddAsset);
+        listing.clickAddAsset();
         waitForAddAssetFormReady();
-        System.out.println("Clicked Add Asset button. URL: " + driver.getCurrentUrl());
     }
 
     public void openFreshAddAssetForm() throws InterruptedException {
@@ -182,40 +178,21 @@ public class CustomerAssets {
         clickAddAsset();
     }
 
-    // ===== Form Fill Methods — Asset Details =====
+    // ════════════════════════════════════════════════════════════════════════════
+    // Asset Details fields
+    // ════════════════════════════════════════════════════════════════════════════
 
     public void enterName(String name) {
         elementUtils.doSendKeysWithClear(inputName, name);
-        System.out.println("Entered asset name: " + name);
+        log("Entered asset name: " + name);
     }
 
     public void selectType(String type) throws InterruptedException {
-        for (int i = 1; i <= 3; i++) {
-            try {
-                System.out.println("Selecting type: " + type + " (attempt " + i + ")");
-
-                WebElement dropdown = wait.until(ExpectedConditions.elementToBeClickable(dropdownType));
-                elementUtils.doClickWeBElement(dropdown);
-
-                WebElement panel = wait.until(ExpectedConditions.visibilityOfElementLocated(
-                        By.xpath(
-                                "//div[contains(@class,'p-dropdown-panel') and not(contains(@style,'display: none'))]")));
-
-                WebElement option = panel
-                        .findElement(By.xpath(".//li[normalize-space()=" + escapeXpathValue(type) + "]"));
-                elementUtils.doClickWeBElement(option);
-
-                waitForTypeSelectionToStabilize(type);
-                System.out.println("Selected type: " + type);
-                return;
-
-            } catch (Exception e) {
-                System.out.println("Retry selecting type '" + type + "': " + e.getMessage());
-                Thread.sleep(1000);
-            }
-        }
-
-        throw new RuntimeException("Unable to select type: " + type);
+        log("Selecting type: " + type);
+        elementUtils.waitForPrimeNGPanelsToClose();
+        elementUtils.selectPrimeNGDropdownOption(dropdownType, type);
+        waitForTypeSelectionToStabilize(type);
+        log("Selected type: " + type);
     }
 
     public void selectTrackingClass(String trackingClass) throws InterruptedException {
@@ -232,171 +209,371 @@ public class CustomerAssets {
 
     public void enterOdometer(String odometer) {
         elementUtils.setInputValueWithFallback(inputOdometer, odometer, "odometer");
-        System.out.println("Entered odometer: " + odometer);
+        log("Entered odometer: " + odometer);
     }
 
     public void enterSerial(String serial) {
         elementUtils.doSendKeysWithClear(inputSerial, serial);
-        System.out.println("Entered serial: " + serial);
+        log("Entered serial: " + serial);
     }
 
     public void enterAccountId(String accountId) {
         elementUtils.setInputValueWithFallback(inputAccountId, accountId, "account ID");
-        System.out.println("Entered account ID: " + accountId);
+        log("Entered account ID: " + accountId);
     }
 
     public void enterDescription(String description) {
         elementUtils.doSendKeysWithClear(inputDescription, description);
-        System.out.println("Entered description: " + description);
+        log("Entered description: " + description);
     }
 
     public void selectDriver(String driverName) throws InterruptedException {
-        elementUtils.selectPrimeNGDropdownOption(dropdownDriver, driverName);
+        elementUtils.selectSearchablePrimeNGDropdownOption(dropdownDriver, driverName, driverName);
     }
 
     public String selectFirstAvailableDriver(String... preferredDrivers) throws InterruptedException {
-        return elementUtils.selectFirstAvailablePrimeNGDropdownOption(dropdownDriver, preferredDrivers);
-    }
-
-    public String selectFirstAvailableArea(String... preferredAreas) throws InterruptedException {
-        return elementUtils.selectFirstAvailableSearchablePrimeNGDropdownOption(dropdownAreaOpen,
-                dropdownArea, preferredAreas);
-    }
-
-    public String selectFirstAvailableBusinessUnit(String... preferredBusinessUnits) throws InterruptedException {
-        return elementUtils.selectFirstAvailableSearchablePrimeNGDropdownOption(dropdownBusinessUnitOpen,
-                dropdownBusinessUnit, preferredBusinessUnits);
-    }
-
-    public String selectFirstAvailableDivision(String... preferredDivisions) throws InterruptedException {
-        selectAllFromMultiSelect(dropdownDivision, "division", "Select Division");
-        return "All Divisions";
+        return elementUtils.selectFirstAvailableSearchablePrimeNGDropdownOption(dropdownDriver, preferredDrivers);
     }
 
     public void enterVIN(String vin) {
         elementUtils.doSendKeysWithClear(inputVIN, vin);
-        System.out.println("Entered VIN: " + vin);
+        log("Entered VIN: " + vin);
     }
 
     public void enterOperator(String operator) {
         elementUtils.doSendKeysWithClear(inputOperator, operator);
-        System.out.println("Entered operator: " + operator);
+        log("Entered operator: " + operator);
     }
 
     public void enterYear(String year) {
         elementUtils.setInputValueWithFallback(inputYear, year, "year");
-        System.out.println("Entered year: " + year);
+        log("Entered year: " + year);
     }
 
     public void enterMake(String make) {
         elementUtils.doSendKeysWithClear(inputMake, make);
-        System.out.println("Entered make: " + make);
+        log("Entered make: " + make);
     }
 
     public void enterModel(String model) {
         elementUtils.doSendKeysWithClear(inputModel, model);
-        System.out.println("Entered model: " + model);
+        log("Entered model: " + model);
     }
 
     public void enterColor(String color) {
         elementUtils.doSendKeysWithClear(inputColor, color);
-        System.out.println("Entered color: " + color);
+        log("Entered color: " + color);
     }
 
     public void enterFuelEfficiency(String mpg) {
         elementUtils.doSendKeysWithClear(inputFuelEfficiency, mpg);
-        System.out.println("Entered fuel efficiency: " + mpg);
+        log("Entered fuel efficiency: " + mpg);
     }
 
-    // ===== GROUP METHODS =====
-
     public void selectGroup(String groupName) throws InterruptedException {
+        if (groupName == null || groupName.isBlank()) {
+            return;
+        }
+        log("selectGroup: using stable select-all Group logic (ignoring specific group name). Requested: " + groupName);
         selectAllGroups();
     }
 
     public String selectFirstAvailableGroup(String... preferredGroups) throws InterruptedException {
-        selectAllGroups();
-        return "All Groups";
+        if (trySelectAllGroups()) {
+            return "All Groups";
+        }
+        return "N/A";
     }
 
     public void selectAllGroups() throws InterruptedException {
-        waitForInteractableIfVisible(multiSelectGroup);
-
-        WebElement dropdown = wait.until(ExpectedConditions.elementToBeClickable(multiSelectGroup));
-        WebElement clickTarget = findMultiSelectOpenTarget(dropdown);
-
-        elementUtils.doClickWeBElement(clickTarget != null ? clickTarget : dropdown);
-
-        WebElement selectAll = wait.until(ExpectedConditions.visibilityOfElementLocated(groupSelectAllCheckbox));
-
-        if (!"true".equalsIgnoreCase(selectAll.getAttribute("aria-checked"))) {
-            try {
-                elementUtils.doClickWeBElement(selectAll);
-            } catch (Exception e) {
-                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", selectAll);
-            }
-            Thread.sleep(500);
-        }
-
-        closeVisibleMultiSelectPanel();
-        System.out.println("Selected all groups successfully.");
+        trySelectAllGroups();
     }
 
-    // ===== DEVICE METHODS =====
+    private boolean trySelectAllGroups() throws InterruptedException {
+        By groupDropdownTrigger = By.xpath(
+                "//label[normalize-space()='Group']/following-sibling::p-multiselect"
+                        + "//div[contains(@class,'p-multiselect-trigger')]");
+        By groupDropdownTriggerFallback = By.xpath(
+                "//label[normalize-space()='Group']/parent::div//p-multiselect"
+                        + "//div[contains(@class,'p-multiselect-trigger')]");
+
+        By clickTarget = isVisible(groupDropdownTrigger)
+                ? groupDropdownTrigger
+                : (isVisible(groupDropdownTriggerFallback) ? groupDropdownTriggerFallback : multiSelectGroup);
+        if (!isVisible(clickTarget)) {
+            log("Group multiselect not visible — skipping.");
+            return false;
+        }
+
+        try {
+            closeVisiblePanel();
+
+            WebElement trigger = wait.until(ExpectedConditions.elementToBeClickable(clickTarget));
+            jsClick(trigger);
+
+            // Wait for overlay (PrimeNG renders it outside the host DOM)
+            WebElement panel = wait.until(driver -> getVisiblePanel());
+            if (panel == null) {
+                log("Group multiselect panel did not open — skipping.");
+                return false;
+            }
+            sleep(350);
+
+            if (panelShowsNoResults(panel)) {
+                log("Group shows 'No results found' — skipping and moving to next field.");
+                closeVisiblePanel();
+                elementUtils.pressTabKey();
+                return false;
+            }
+
+            By selectAllCheckbox = By.xpath(
+                    ".//div[contains(@class,'p-multiselect-header')]//div[@role='checkbox']");
+            WebElement checkbox = waitUntilChildVisible(panel, selectAllCheckbox,
+                    "Select-all checkbox not found in Group panel header");
+
+            if (!isChecked(checkbox)) {
+                jsClick(checkbox);
+                wait.until(driver -> {
+                    try {
+                        WebElement livePanel = getVisiblePanel();
+                        if (livePanel == null) {
+                            return true;
+                        }
+                        List<WebElement> boxes = livePanel.findElements(selectAllCheckbox);
+                        return !boxes.isEmpty() && isChecked(boxes.get(0));
+                    } catch (StaleElementReferenceException e) {
+                        return false;
+                    }
+                });
+                sleep(350);
+            } else {
+                log("Group select-all already checked.");
+            }
+
+            closeVisiblePanel();
+            waitForMultiSelectFilled(multiSelectGroup, "Group");
+            log("Selected all Group successfully.");
+            return true;
+        } catch (Exception e) {
+            closeVisiblePanel();
+            log("Group select-all failed — proceeding without Group selection. " + e.getMessage());
+            return false;
+        }
+    }
 
     public void selectDevice(String deviceName) throws InterruptedException {
-        selectFirstAvailableDevice();
+        log("selectDevice: selecting all (individual device selection not yet supported).");
+        selectAllDevices();
     }
 
+    /** Selects all devices and returns the sentinel "All Devices". */
     public String selectFirstAvailableDevice(String... preferredDevices) throws InterruptedException {
-        WebElement dropdown = wait.until(ExpectedConditions.elementToBeClickable(multiSelectDevices));
-        WebElement clickTarget = findMultiSelectOpenTarget(dropdown);
-        elementUtils.doClickWeBElement(clickTarget != null ? clickTarget : dropdown);
-
-        WebElement panel = wait.until(ExpectedConditions.visibilityOfElementLocated(
-                By.xpath("//div[contains(@class,'p-multiselect-panel') and not(contains(@style,'display: none'))]")));
-
-        Thread.sleep(1000);
-
-        List<WebElement> options = panel.findElements(By.xpath(
-                ".//li[contains(@class,'p-multiselect-item') and not(contains(@class,'p-disabled'))]"
-                        + " | .//div[contains(@class,'p-multiselect-item') and not(contains(@class,'p-disabled'))]"));
-
-        if (preferredDevices != null && preferredDevices.length > 0) {
-            for (String preferred : preferredDevices) {
-                for (WebElement opt : options) {
-                    try {
-                        String txt = opt.getText().trim();
-                        if (txt.equalsIgnoreCase(preferred.trim())) {
-                            elementUtils.doClickWeBElement(opt);
-                            closeVisibleMultiSelectPanel();
-                            System.out.println("Selected Device: " + txt);
-                            return txt;
-                        }
-                    } catch (Exception ignored) {
-                    }
-                }
-            }
-        }
-
-        for (WebElement opt : options) {
-            try {
-                String txt = opt.getText().trim();
-                if (!txt.isEmpty()
-                        && !txt.equalsIgnoreCase("Select All")
-                        && !txt.equalsIgnoreCase("All")) {
-                    elementUtils.doClickWeBElement(opt);
-                    closeVisibleMultiSelectPanel();
-                    System.out.println("Selected fallback Device: " + txt);
-                    return txt;
-                }
-            } catch (Exception ignored) {
-            }
-        }
-
-        closeVisibleMultiSelectPanel();
-        throw new RuntimeException("No device option available");
+        selectAllDevices();
+        return "All Devices";
     }
+
+    /** Clicks select-all in the Device multiselect panel. */
+    public void selectAllDevices() throws InterruptedException {
+        if (!isVisible(multiSelectDevices)) {
+            log("Device multiselect not visible — skipping.");
+            return;
+        }
+        selectAllInMultiSelect(multiSelectDevices, "Devices");
+    }
+
+    private void selectAllInMultiSelect(By multiSelectLocator, String fieldName) throws InterruptedException {
+
+        for (int attempt = 1; attempt <= 3; attempt++) {
+            try {
+                WebElement panel = openMultiSelectPanel(multiSelectLocator, fieldName);
+                if (panelShowsNoResults(panel)) {
+                    log(fieldName + " shows 'No results found' — skipping and moving to next field.");
+                    closeVisiblePanel();
+                    elementUtils.pressTabKey();
+                    return;
+                }
+
+                WebElement checkboxBox = waitUntilChildVisible(panel, panelHeaderCheckboxBox,
+                        "Select-all checkbox not found in " + fieldName + " panel header");
+
+                if (isChecked(checkboxBox)) {
+                    log(fieldName + " select-all already checked.");
+                    closeVisiblePanel();
+                    return;
+                }
+
+                jsClick(checkboxBox);
+
+                wait.until(driver -> {
+                    try {
+                        WebElement livePanel = getVisiblePanel();
+                        if (livePanel == null)
+                            return true; // panel closed = done
+                        List<WebElement> boxes = livePanel.findElements(panelHeaderCheckboxBox);
+                        return !boxes.isEmpty() && isChecked(boxes.get(0));
+                    } catch (StaleElementReferenceException e) {
+                        return false;
+                    }
+                });
+
+                sleep(350);
+
+                closeVisiblePanel();
+
+                waitForMultiSelectFilled(multiSelectLocator, fieldName);
+                log("Selected all " + fieldName + " successfully.");
+                return;
+
+            } catch (Exception e) {
+                closeVisiblePanel();
+                log("Attempt " + attempt + " failed selecting all " + fieldName + ": " + e.getMessage());
+                sleep(500);
+            }
+        }
+        throw new IllegalStateException("Unable to select all " + fieldName + " after 3 attempts.");
+    }
+
+    private boolean panelShowsNoResults(WebElement panel) {
+        if (panel == null) {
+            return false;
+        }
+        try {
+            List<WebElement> messages = panel.findElements(By.xpath(
+                    ".//*[contains(@class,'p-multiselect-empty-message') or contains(@class,'p-dropdown-empty-message')]"));
+            for (WebElement message : messages) {
+                try {
+                    if (!message.isDisplayed()) {
+                        continue;
+                    }
+                    String text = message.getText();
+                    if (text != null && text.trim().toLowerCase().contains(NO_RESULTS_FRAGMENT)) {
+                        return true;
+                    }
+                } catch (StaleElementReferenceException ignored) {
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        return false;
+    }
+
+    private WebElement openMultiSelectPanel(By multiSelectLocator, String fieldName)
+            throws InterruptedException {
+
+        // Dismiss any stray panel first
+        closeVisiblePanel();
+
+        WebElement host = waitForVisible(multiSelectLocator,
+                "Multiselect host not visible: " + fieldName);
+
+        // Prefer the trigger chevron; fall back to label-container, then host
+        WebElement trigger = findFirstVisible(host, MULTISELECT_TRIGGER);
+        if (trigger == null) {
+            trigger = findFirstVisible(host, By.xpath(
+                    ".//div[contains(@class,'p-multiselect-label-container')]"));
+        }
+
+        WebElement clickTarget = (trigger != null) ? trigger : host;
+        jsClick(clickTarget); // JS click avoids "element not interactable" edge cases
+
+        // Wait for the panel to appear
+        WebElement panel = wait.until(driver -> getVisiblePanel());
+        if (panel == null) {
+            throw new IllegalStateException(
+                    "Multiselect panel did not open for: " + fieldName);
+        }
+        sleep(200); // brief settle for Angular animation
+        return panel;
+    }
+
+    // ════════════════════════════════════════════════════════════════════════════
+    // Panel helpers
+    // ════════════════════════════════════════════════════════════════════════════
+    private WebElement getVisiblePanel() {
+        List<WebElement> panels = driver.findElements(visibleMultiSelectPanel);
+        for (int i = panels.size() - 1; i >= 0; i--) {
+            try {
+                if (panels.get(i).isDisplayed())
+                    return panels.get(i);
+            } catch (StaleElementReferenceException ignored) {
+            }
+        }
+        return null;
+    }
+
+    private void closeVisiblePanel() {
+        try {
+            WebElement panel = getVisiblePanel();
+            if (panel == null)
+                return;
+
+            List<WebElement> closeButtons = panel.findElements(
+                    By.xpath(".//button[contains(@class,'p-multiselect-close')]"));
+
+            for (WebElement btn : closeButtons) {
+                try {
+                    if (btn.isDisplayed()) {
+                        jsClick(btn);
+
+                        shortWait.until(driver -> getVisiblePanel() == null);
+                        return;
+                    }
+                } catch (Exception ignored) {
+                }
+            }
+        } catch (Exception ignored) {
+        }
+
+        try {
+            elementUtils.pressEscapeKey();
+            shortWait.until(driver -> getVisiblePanel() == null);
+        } catch (Exception ignored) {
+        }
+    }
+
+    private void waitForMultiSelectFilled(By multiSelectLocator, String fieldName) {
+        WebDriverWait quickWait = new WebDriverWait(driver, Duration.ofSeconds(2));
+        try {
+            quickWait.until(driver -> {
+                try {
+                    WebElement host = findFirstVisible(null, multiSelectLocator);
+                    if (host == null)
+                        return true;
+                    List<WebElement> labels = host.findElements(By.xpath(
+                            ".//*[contains(@class,'p-multiselect-token-label')"
+                                    + "   or contains(@class,'p-multiselect-label')]"));
+                    for (WebElement lbl : labels) {
+                        try {
+                            if (!lbl.isDisplayed())
+                                continue;
+                            String cls = lbl.getAttribute("class");
+                            String text = lbl.getText().trim();
+                            boolean isPlaceholder = cls != null && cls.contains("p-placeholder");
+                            if (!isPlaceholder && !text.isEmpty()
+                                    && !text.equalsIgnoreCase("Select")
+                                    && !text.toLowerCase().startsWith("select ")) {
+                                return true;
+                            }
+                            // "N items selected" pattern
+                            if (text.matches(".*\\d+.*"))
+                                return true;
+                        } catch (StaleElementReferenceException e) {
+                            return false;
+                        }
+                    }
+                    return false;
+                } catch (Exception e) {
+                    return false;
+                }
+            });
+        } catch (Exception e) {
+            log("waitForMultiSelectFilled timed out for " + fieldName + " — proceeding.");
+        }
+    }
+
+    // ════════════════════════════════════════════════════════════════════════════
+    // Maintenance Template
+    // ════════════════════════════════════════════════════════════════════════════
 
     public void selectMaintenanceTemplate(String templateName) throws InterruptedException {
         elementUtils.selectPrimeNGDropdownOption(dropdownMaintenanceTemplate, templateName);
@@ -409,75 +586,236 @@ public class CustomerAssets {
     public String selectFirstAvailableMaintenanceTemplateIfVisible(String... preferredTemplates)
             throws InterruptedException {
         if (!isVisible(dropdownMaintenanceTemplate)) {
-            System.out.println("Maintenance Template dropdown is not visible on the current asset form.");
+            log("Maintenance Template dropdown not visible — skipping.");
             return "";
         }
-
-        String selectedTemplate = selectFirstAvailableMaintenanceTemplate(preferredTemplates);
-        System.out.println("Selected maintenance template: " + selectedTemplate);
-        return selectedTemplate;
+        String selected = selectFirstAvailableMaintenanceTemplate(preferredTemplates);
+        log("Selected maintenance template: " + selected);
+        return selected;
     }
 
-    // ===== Fixed/Mobile Only — Min/Max Methods =====
+    // ════════════════════════════════════════════════════════════════════════════
+    // Fixed / Mobile only
+    // ════════════════════════════════════════════════════════════════════════════
 
     public void enterMin(String min) {
-        elementUtils.doSendKeysWithClear(inputMin, min);
-        System.out.println("Entered min: " + min);
+        elementUtils.setInputValueWithFallback(inputMin, min, "min");
+        log("Entered min: " + min);
     }
 
     public void enterMax(String max) {
-        elementUtils.doSendKeysWithClear(inputMax, max);
-        System.out.println("Entered max: " + max);
+        elementUtils.setInputValueWithFallback(inputMax, max, "max");
+        log("Entered max: " + max);
     }
-
-    // ===== Fixed/Mobile Only — Address Details Methods =====
 
     public void enterCountry(String country) {
         elementUtils.doSendKeysWithClear(inputCountry, country);
-        System.out.println("Entered country: " + country);
     }
 
     public void enterState(String state) {
         elementUtils.doSendKeysWithClear(inputState, state);
-        System.out.println("Entered state: " + state);
     }
 
     public void enterCity(String city) {
         elementUtils.doSendKeysWithClear(inputCity, city);
-        System.out.println("Entered city: " + city);
     }
 
-    public void enterZipCode(String zipCode) {
-        elementUtils.doSendKeysWithClear(inputZipCode, zipCode);
-        System.out.println("Entered zip code: " + zipCode);
+    public void enterZipCode(String zip) {
+        elementUtils.doSendKeysWithClear(inputZipCode, zip);
     }
 
     public void enterZone(String zone) {
         elementUtils.doSendKeysWithClear(inputZone, zone);
-        System.out.println("Entered zone: " + zone);
     }
 
     public void enterLat(String lat) {
         elementUtils.doSendKeysWithClear(inputLat, lat);
-        System.out.println("Entered latitude: " + lat);
     }
 
     public void enterLng(String lng) {
         elementUtils.doSendKeysWithClear(inputLng, lng);
-        System.out.println("Entered longitude: " + lng);
     }
 
-    public void enterAddress1(String address1) {
-        elementUtils.doSendKeysWithClear(inputAddress1, address1);
-        System.out.println("Entered address 1: " + address1);
+    public void enterAddress1(String addr) {
+        elementUtils.doSendKeysWithClear(inputAddress1, addr);
     }
 
-    public void enterAddress2(String address2) {
-        elementUtils.doSendKeysWithClear(inputAddress2, address2);
-        System.out.println("Entered address 2: " + address2);
+    public void enterAddress2(String addr) {
+        elementUtils.doSendKeysWithClear(inputAddress2, addr);
     }
 
-    // ===== Organization Hierarchy Methods =====
+    public void fillCustomFieldsIfAvailable(
+            String powerUnitMake,
+            String powerUnitSerial,
+            String customerName,
+            String compactorMfgr,
+            String businessUnit,
+            String divisionOrganization,
+            String route,
+            String size,
+            String area) {
+        fillCustomFieldsDynamically(
+                powerUnitMake,
+                powerUnitSerial,
+                customerName,
+                compactorMfgr,
+                businessUnit,
+                divisionOrganization,
+                route,
+                size,
+                area);
+    }
+
+    /**
+     * Fills whatever Custom Fields are present on the form (min 1, max ~10) without
+     * hardcoding each field locator. It detects visible inputs/textarea with
+     * id='field-XX' where XX >= 35 (Custom Fields section), then fills in order
+     * using the provided values.
+     */
+    public void fillCustomFieldsDynamically(String... values) {
+        try {
+            expandAccordionIfCollapsed(accordionCustomFields, "Custom Fields");
+        } catch (Exception ignored) {
+        }
+
+        List<WebElement> customInputs = getVisibleCustomFieldInputs();
+        if (customInputs.isEmpty()) {
+            log("Custom Fields not visible — skipping.");
+            return;
+        }
+
+        int filled = 0;
+        int valueIndex = 0;
+        for (WebElement input : customInputs) {
+            String next = null;
+            while (valueIndex < (values == null ? 0 : values.length)) {
+                String candidate = values[valueIndex++];
+                if (candidate != null && !candidate.isBlank()) {
+                    next = candidate;
+                    break;
+                }
+            }
+
+            if (next == null) {
+                break;
+            }
+
+            if (!isInteractable(input)) {
+                continue;
+            }
+
+            forceSetTextInput(input, next);
+            filled++;
+        }
+
+        log("Filled Custom Fields dynamically. Found=" + customInputs.size() + ", Filled=" + filled);
+    }
+
+    private List<WebElement> getVisibleCustomFieldInputs() {
+        List<WebElement> found = new ArrayList<>();
+        try {
+            List<WebElement> candidates = driver.findElements(
+                    By.cssSelector("input[id^='field-'], textarea[id^='field-']"));
+            for (WebElement el : candidates) {
+                try {
+                    if (el == null || !el.isDisplayed()) continue;
+                    Integer idx = parseFieldIndex(el.getAttribute("id"));
+                    if (idx == null) continue;
+                    if (idx < 35) continue; // Custom Fields start at field-35
+                    found.add(el);
+                } catch (Exception ignored) {
+                }
+            }
+        } catch (Exception ignored) {
+        }
+
+        found.sort(Comparator.comparingInt(el -> {
+            Integer idx = parseFieldIndex(safeAttr(el, "id"));
+            return idx == null ? Integer.MAX_VALUE : idx;
+        }));
+        return found;
+    }
+
+    private Integer parseFieldIndex(String id) {
+        try {
+            if (id == null) return null;
+            String trimmed = id.trim();
+            if (!trimmed.startsWith("field-")) return null;
+            return Integer.parseInt(trimmed.substring("field-".length()));
+        } catch (Exception ignored) {
+        }
+        return null;
+    }
+
+    private String safeAttr(WebElement el, String name) {
+        try {
+            return el.getAttribute(name);
+        } catch (Exception ignored) {
+        }
+        return "";
+    }
+
+    private boolean isInteractable(WebElement el) {
+        try {
+            if (el == null || !el.isDisplayed()) return false;
+            if (!el.isEnabled()) return false;
+            String disabled = el.getAttribute("disabled");
+            if (disabled != null) return false;
+            String ariaDisabled = el.getAttribute("aria-disabled");
+            return !"true".equalsIgnoreCase(ariaDisabled);
+        } catch (Exception ignored) {
+        }
+        return false;
+    }
+
+    private void forceSetTextInput(WebElement input, String value) {
+        try {
+            elementUtils.scrollToElement(input);
+        } catch (Exception ignored) {
+        }
+
+        String next = value == null ? "" : value;
+        try {
+            ((JavascriptExecutor) driver).executeScript(
+                    "arguments[0].value = arguments[1];"
+                            + "arguments[0].dispatchEvent(new Event('input', {bubbles:true}));"
+                            + "arguments[0].dispatchEvent(new Event('change', {bubbles:true}));",
+                    input, next);
+        } catch (Exception ignored) {
+            try {
+                input.sendKeys(Keys.chord(Keys.COMMAND, "a"));
+                input.sendKeys(Keys.DELETE);
+                input.sendKeys(next);
+            } catch (Exception ignored2) {
+            }
+        }
+
+        try {
+            input.sendKeys(Keys.TAB);
+        } catch (Exception ignored) {
+        }
+        try {
+            sleep(Constants.Waits.BRIEF);
+        } catch (Exception ignored) {
+        }
+    }
+
+    // ════════════════════════════════════════════════════════════════════════════
+    // Organisation Hierarchy
+    // ════════════════════════════════════════════════════════════════════════════
+
+    public String selectFirstAvailableArea(String... preferred) throws InterruptedException {
+        return elementUtils.selectFirstAvailableSearchablePrimeNGDropdownOption(dropdownArea, preferred);
+    }
+
+    public String selectFirstAvailableBusinessUnit(String... preferred) throws InterruptedException {
+        return elementUtils.selectFirstAvailableSearchablePrimeNGDropdownOption(dropdownBusinessUnit, preferred);
+    }
+
+    public String selectFirstAvailableDivision(String... preferred) throws InterruptedException {
+        selectAllInMultiSelect(dropdownDivision, "Division");
+        return "All Divisions";
+    }
 
     public void selectArea(String area) throws InterruptedException {
         elementUtils.selectPrimeNGDropdownOption(dropdownArea, area);
@@ -488,44 +826,40 @@ public class CustomerAssets {
     }
 
     public void selectDivision(String division) throws InterruptedException {
-        selectAllFromMultiSelect(dropdownDivision, "division", "Select Division");
+        selectAllInMultiSelect(dropdownDivision, "Division");
     }
 
     public void selectOrganizationHierarchyIfAvailable() throws InterruptedException {
         selectOrganizationHierarchyIfAvailable(new String[0], new String[0]);
     }
 
-    public void selectOrganizationHierarchyIfAvailable(String[] preferredAreas, String[] preferredBusinessUnits)
-            throws InterruptedException {
-        if (!isVisible(dropdownArea)
-                && !isVisible(dropdownBusinessUnit)
-                && !isVisible(dropdownDivision)) {
-            System.out.println("Organization hierarchy section is not visible on the current asset form.");
+    public void selectOrganizationHierarchyIfAvailable(String[] preferredAreas,
+            String[] preferredBusinessUnits) throws InterruptedException {
+
+        if (!isVisible(dropdownArea) && !isVisible(dropdownBusinessUnit) && !isVisible(dropdownDivision)) {
+            log("Organization hierarchy section not visible — skipping.");
             return;
         }
+        elementUtils.waitForPrimeNGPanelsToClose();
 
         if (isVisible(dropdownArea)) {
-            String selectedArea = getSelectedDropdownValue(dropdownArea);
-            if (selectedArea.isBlank() || selectedArea.equalsIgnoreCase("Select Area")) {
-                selectedArea = selectFirstAvailableArea(preferredAreas);
-            }
-            System.out.println("Selected area: " + selectedArea);
-            waitForInteractableIfVisible(dropdownBusinessUnit);
+            String v = getDropdownValue(dropdownArea);
+            if (v.isBlank() || v.equalsIgnoreCase("Select Area"))
+                v = selectFirstAvailableArea(preferredAreas);
+            log("Selected area: " + v);
+            waitForVisibleIfPresent(dropdownBusinessUnit);
         }
 
         if (isVisible(dropdownBusinessUnit)) {
-            String selectedBusinessUnit = getSelectedDropdownValue(dropdownBusinessUnit);
-            if (selectedBusinessUnit.isBlank()
-                    || selectedBusinessUnit.equalsIgnoreCase("Select Business Unit")) {
-                selectedBusinessUnit = selectFirstAvailableBusinessUnit(preferredBusinessUnits);
-            }
-            System.out.println("Selected business unit: " + selectedBusinessUnit);
+            String v = getDropdownValue(dropdownBusinessUnit);
+            if (v.isBlank() || v.equalsIgnoreCase("Select Business Unit"))
+                v = selectFirstAvailableBusinessUnit(preferredBusinessUnits);
+            log("Selected business unit: " + v);
             waitForHierarchyDivisionIfVisible();
         }
 
         if (isVisible(dropdownDivision)) {
-            String selectedDivision = selectFirstAvailableDivision();
-            System.out.println("Selected division: " + selectedDivision);
+            log("Selected division: " + selectFirstAvailableDivision());
         }
     }
 
@@ -535,80 +869,395 @@ public class CustomerAssets {
 
     public void selectOrganizationHierarchyForFixedAndMobileIfAvailable(String[] preferredAreas,
             String[] preferredBusinessUnits) throws InterruptedException {
-        if (!isVisible(dropdownArea)
-                && !isVisible(dropdownBusinessUnit)
-                && !isVisible(hierarchyDivisionControl)) {
-            System.out.println("Fixed/Mobile organization hierarchy section is not visible on the current asset form.");
+
+        if (!isVisible(dropdownArea) && !isVisible(dropdownBusinessUnit) && !isVisible(hierarchyDivisionControl)) {
+            log("Fixed/Mobile hierarchy section not visible — skipping.");
             return;
         }
+        elementUtils.waitForPrimeNGPanelsToClose();
 
         if (isVisible(dropdownArea)) {
-            String selectedArea = getSelectedDropdownValue(dropdownArea);
-            if (selectedArea.isBlank() || selectedArea.equalsIgnoreCase("Select Area")) {
-                selectedArea = selectFirstAvailableArea(preferredAreas);
-            }
-            System.out.println("Selected area for Fixed/Mobile: " + selectedArea);
-            waitForInteractableIfVisible(dropdownBusinessUnit);
+            String v = getDropdownValue(dropdownArea);
+            if (v.isBlank() || v.equalsIgnoreCase("Select Area"))
+                v = selectFirstAvailableArea(preferredAreas);
+            log("Selected area (Fixed/Mobile): " + v);
+            waitForVisibleIfPresent(dropdownBusinessUnit);
         }
 
         if (isVisible(dropdownBusinessUnit)) {
-            String selectedBusinessUnit = getSelectedDropdownValue(dropdownBusinessUnit);
-            if (selectedBusinessUnit.isBlank()
-                    || selectedBusinessUnit.equalsIgnoreCase("Select Business Unit")) {
-                selectedBusinessUnit = selectFirstAvailableBusinessUnit(preferredBusinessUnits);
-            }
-            System.out.println("Selected business unit for Fixed/Mobile: " + selectedBusinessUnit);
+            String v = getDropdownValue(dropdownBusinessUnit);
+            if (v.isBlank() || v.equalsIgnoreCase("Select Business Unit"))
+                v = selectFirstAvailableBusinessUnit(preferredBusinessUnits);
+            log("Selected business unit (Fixed/Mobile): " + v);
             waitForHierarchyDivisionIfVisible();
         }
 
         if (isVisible(hierarchyDivisionControl)) {
-            String selectedDivision = selectFirstAvailableHierarchyDivisionForFixedAndMobile();
-            System.out.println("Selected division for Fixed/Mobile: " + selectedDivision);
+            log("Selected division (Fixed/Mobile): " + selectFirstAvailableHierarchyDivisionForFixedAndMobile());
         }
     }
 
-    // ===== Image Upload =====
+    // ════════════════════════════════════════════════════════════════════════════
+    // Image / Buttons
+    // ════════════════════════════════════════════════════════════════════════════
 
     public void uploadAssetImage(String filePath) {
         if (filePath == null || filePath.isEmpty())
             return;
         try {
-            WebElement fileInput = driver.findElement(inputAssetImage);
-            fileInput.sendKeys(filePath);
-            Thread.sleep(1000);
-            System.out.println("Asset image uploaded: " + filePath);
+            driver.findElement(inputAssetImage).sendKeys(filePath);
+            sleep(1000);
+            log("Asset image uploaded: " + filePath);
         } catch (Exception e) {
-            System.out.println("uploadAssetImage failed: " + e.getMessage());
+            log("uploadAssetImage failed: " + e.getMessage());
         }
     }
-
-    // ===== Action Buttons =====
 
     public void clickAddButton() throws InterruptedException {
         waitForAddAssetFormReady();
         elementUtils.waitForPrimeNGPanelsToClose();
         elementUtils.safeClick(btnAdd);
-        Thread.sleep(2000);
+        sleep(2000);
         waitForSubmitToComplete();
-        System.out.println("Clicked Add button. URL: " + driver.getCurrentUrl());
+        log("Clicked Add button. URL: " + driver.getCurrentUrl());
+    }
+
+    public boolean isAssetDetailPageDisplayed() {
+        try {
+            return driver.getCurrentUrl().contains("/asset/assets-detail")
+                    && (isVisible(btnEdit) || isVisible(btnDelete));
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public void waitForAssetDetailPageReady() {
+        wait.until(driver -> driver.getCurrentUrl().contains("/asset/assets-detail")
+                || (isVisible(btnEdit) && isVisible(btnDelete)));
+        elementUtils.waitForDocumentReady();
+        elementUtils.waitForPrimeNGPanelsToClose();
+    }
+
+    public void expandAllDetailSections() throws InterruptedException {
+        waitForAssetDetailPageReady();
+        expandAccordionIfCollapsed(accordionGeneralInfo, "General Information");
+        expandAccordionIfCollapsed(accordionVehicleDetails, "Vehicle Details");
+        expandAccordionIfCollapsed(accordionCustomFields, "Custom Fields");
+        sleep(Constants.Waits.MEDIUM);
+        log("Expanded all detail accordion sections.");
+    }
+
+    private void expandAccordionIfCollapsed(By accordionLocator, String sectionName) {
+        try {
+            WebElement tab = driver.findElement(accordionLocator);
+            if (!tab.isDisplayed()) {
+                log(sectionName + " accordion not visible — skipping.");
+                return;
+            }
+            String ariaExpanded = tab.getAttribute("aria-expanded");
+            if (!"true".equalsIgnoreCase(ariaExpanded)) {
+                jsClick(tab);
+                log("Expanded section: " + sectionName);
+            } else {
+                log("Section already expanded: " + sectionName);
+            }
+        } catch (Exception e) {
+            log(sectionName + " accordion not found — skipping. " + e.getMessage());
+        }
+    }
+
+    public void clickEditButton() throws InterruptedException {
+        elementUtils.waitForPrimeNGPanelsToClose();
+        wait.until(ExpectedConditions.elementToBeClickable(btnEdit));
+        elementUtils.safeClick(btnEdit);
+        elementUtils.waitForDocumentReady();
+        elementUtils.waitForPrimeNGPanelsToClose();
+        log("Clicked Edit button. URL: " + driver.getCurrentUrl());
+    }
+
+    public void clickUpdateButton() throws InterruptedException {
+        elementUtils.waitForPrimeNGPanelsToClose();
+        wait.until(ExpectedConditions.presenceOfElementLocated(btnUpdate));
+
+        // Wait briefly for the Update button to become enabled (it can be disabled while validations run).
+        try {
+            shortWait.until(driver -> !isUpdateButtonDisabled());
+        } catch (Exception ignored) {
+        }
+
+        if (isUpdateButtonDisabled()) {
+            throw new IllegalStateException(
+                    "Update button is disabled; cannot submit update. URL: " + driver.getCurrentUrl());
+        }
+
+        WebElement updateBtn = null;
+        try {
+            updateBtn = wait.until(ExpectedConditions.visibilityOfElementLocated(btnUpdate));
+            elementUtils.scrollToElement(updateBtn);
+            updateBtn.click();
+        } catch (Exception clickEx) {
+            try {
+                if (updateBtn == null) {
+                    updateBtn = driver.findElement(btnUpdate);
+                }
+                elementUtils.scrollToElement(updateBtn);
+                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", updateBtn);
+            } catch (Exception jsEx) {
+                throw new IllegalStateException(
+                        "Failed to click Update button. URL: " + driver.getCurrentUrl() + " | " + jsEx.getMessage(),
+                        jsEx);
+            }
+        }
+        sleep(1200);
+        waitForSaveToComplete();
+        log("Clicked Update button. URL: " + driver.getCurrentUrl());
+    }
+
+    public void clickUpdateExpectValidationError() throws InterruptedException {
+        elementUtils.waitForPrimeNGPanelsToClose();
+        wait.until(ExpectedConditions.presenceOfElementLocated(btnUpdate));
+
+        if (isUpdateButtonDisabled()) {
+            log("Update button disabled — treating as validation-blocked update.");
+            sleep(Constants.Waits.BRIEF);
+            return;
+        }
+
+        elementUtils.safeClick(btnUpdate);
+        sleep(Constants.Waits.BRIEF);
+
+        // If update succeeded unexpectedly, fail fast (we expected a validation failure).
+        if (isAssetDetailPageDisplayed()) {
+            throw new IllegalStateException(
+                    "Expected validation failure, but Update appears to have succeeded. URL: " + driver.getCurrentUrl());
+        }
+
+        try {
+            shortWait.until(driver -> hasAnyValidationError() || isToastMessageDisplayed());
+        } catch (Exception ignored) {
+        }
+    }
+
+    public boolean isUpdateButtonDisabled() {
+        try {
+            WebElement btn = findFirstVisible(null, btnUpdate);
+            if (btn == null) {
+                return true;
+            }
+
+            if (!btn.isEnabled()) {
+                return true;
+            }
+
+            String disabledAttr = btn.getAttribute("disabled");
+            if (disabledAttr != null) {
+                return true;
+            }
+
+            String ariaDisabled = btn.getAttribute("aria-disabled");
+            if ("true".equalsIgnoreCase(ariaDisabled)) {
+                return true;
+            }
+
+            String cls = btn.getAttribute("class");
+            if (cls != null) {
+                String lower = cls.toLowerCase();
+                if (lower.contains("p-disabled") || lower.contains("disabled")) {
+                    return true;
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        return false;
+    }
+
+    public void clickAddExpectValidationError() throws InterruptedException {
+        waitForAddAssetFormReady();
+        elementUtils.waitForPrimeNGPanelsToClose();
+        wait.until(ExpectedConditions.elementToBeClickable(btnAdd));
+        elementUtils.safeClick(btnAdd);
+        sleep(Constants.Waits.BRIEF);
+
+        if (isAssetDetailPageDisplayed()) {
+            throw new IllegalStateException(
+                    "Expected validation failure, but Add appears to have succeeded. URL: " + driver.getCurrentUrl());
+        }
+
+        try {
+            shortWait.until(driver -> hasAnyValidationError() || isToastMessageDisplayed());
+        } catch (Exception ignored) {
+        }
+    }
+
+    public void forceSetName(String value) throws InterruptedException {
+        forceSetTextInput(inputName, value);
+    }
+
+    public void forceSetAddress1(String value) throws InterruptedException {
+        forceSetTextInput(inputAddress1, value);
+    }
+
+    public void forceSetZipCode(String value) throws InterruptedException {
+        forceSetTextInput(inputZipCode, value);
+    }
+
+    public void forceSetLat(String value) throws InterruptedException {
+        forceSetTextInput(inputLat, value);
+    }
+
+    public void forceSetLng(String value) throws InterruptedException {
+        forceSetTextInput(inputLng, value);
+    }
+
+    public void forceSetVIN(String value) throws InterruptedException {
+        forceSetTextInput(inputVIN, value);
+    }
+
+    public void forceSetYear(String value) throws InterruptedException {
+        forceSetTextInput(inputYear, value);
+    }
+
+    public Integer getNameMaxLength() {
+        return getMaxLength(inputName);
+    }
+
+    public String getNameValue() {
+        return getInputValue(inputName);
+    }
+
+    private void forceSetTextInput(By locator, String value) throws InterruptedException {
+        WebElement input = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+        try {
+            jsClick(input);
+        } catch (Exception ignored) {
+        }
+
+        try {
+            input.sendKeys(Keys.chord(Keys.COMMAND, "a"));
+            input.sendKeys(Keys.DELETE);
+        } catch (Exception ignored) {
+        }
+
+        // Always set value via JS + events (works even when app prevents normal clearing).
+        String next = value == null ? "" : value;
+        ((org.openqa.selenium.JavascriptExecutor) driver).executeScript(
+                "arguments[0].value = arguments[1];"
+                        + "arguments[0].dispatchEvent(new Event('input', {bubbles:true}));"
+                        + "arguments[0].dispatchEvent(new Event('change', {bubbles:true}));",
+                input, next);
+
+        // Blur to trigger validation
+        try {
+            input.sendKeys(Keys.TAB);
+        } catch (Exception ignored) {
+        }
+        sleep(Constants.Waits.BRIEF);
+    }
+
+    private Integer getMaxLength(By locator) {
+        try {
+            WebElement el = wait.until(ExpectedConditions.presenceOfElementLocated(locator));
+            String raw = el.getAttribute("maxlength");
+            if (raw == null || raw.isBlank()) return null;
+            return Integer.parseInt(raw.trim());
+        } catch (Exception ignored) {
+        }
+        return null;
+    }
+
+    private String getInputValue(By locator) {
+        try {
+            WebElement el = wait.until(ExpectedConditions.presenceOfElementLocated(locator));
+            String v = el.getAttribute("value");
+            return v == null ? "" : v;
+        } catch (Exception ignored) {
+        }
+        return "";
+    }
+
+    public boolean hasAnyValidationError() {
+        try {
+            List<WebElement> errorText = driver.findElements(By.cssSelector(
+                    ".p-error, .p-inline-message-error, .p-message-error, .p-inline-message-text"));
+            for (WebElement el : errorText) {
+                try {
+                    if (el.isDisplayed()) {
+                        String t = el.getText();
+                        if (t != null && !t.trim().isEmpty()) {
+                            return true;
+                        }
+                    }
+                } catch (Exception ignored) {
+                }
+            }
+
+            List<WebElement> ariaInvalid = driver.findElements(By.cssSelector(
+                    "input[aria-invalid='true'], textarea[aria-invalid='true'], select[aria-invalid='true']"));
+            for (WebElement el : ariaInvalid) {
+                try {
+                    if (el.isDisplayed()) {
+                        return true;
+                    }
+                } catch (Exception ignored) {
+                }
+            }
+
+            List<WebElement> ngInvalidTouched = driver.findElements(By.cssSelector(
+                    "input.ng-invalid.ng-touched, textarea.ng-invalid.ng-touched,"
+                            + " input.ng-invalid.ng-dirty, textarea.ng-invalid.ng-dirty,"
+                            + " .p-invalid"));
+            for (WebElement el : ngInvalidTouched) {
+                try {
+                    if (el.isDisplayed()) {
+                        return true;
+                    }
+                } catch (Exception ignored) {
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        return false;
+    }
+
+    public void clickDeleteButtonAndConfirmIfPresent() throws InterruptedException {
+        elementUtils.waitForPrimeNGPanelsToClose();
+        wait.until(ExpectedConditions.elementToBeClickable(btnDelete));
+        elementUtils.safeClick(btnDelete);
+        sleep(300);
+
+        // Browser alert confirm (if any)
+        try {
+            driver.switchTo().alert().accept();
+            log("Accepted browser alert for Delete.");
+            elementUtils.waitForDocumentReady();
+            return;
+        } catch (Exception ignored) {
+        }
+
+        // PrimeNG confirm dialog
+        try {
+            if (isVisible(confirmYesButton)) {
+                elementUtils.safeClick(confirmYesButton);
+                log("Confirmed Delete in dialog.");
+            }
+        } catch (Exception ignored) {
+        }
+
+        waitForSaveToComplete();
     }
 
     public void clickCancelButton() throws InterruptedException {
         elementUtils.safeClick(btnCancel);
-        waitForAssetsPageReady();
-        System.out.println("Clicked Cancel button. URL: " + driver.getCurrentUrl());
+        listing.waitForAssetsPageReady();
+        log("Clicked Cancel button. URL: " + driver.getCurrentUrl());
     }
 
-    // ===== Verification Methods =====
+    // ════════════════════════════════════════════════════════════════════════════
+    // Verification / Query
+    // ════════════════════════════════════════════════════════════════════════════
 
     public boolean isAssetListPageDisplayed() {
-        try {
-            return driver.getCurrentUrl().contains("/asset")
-                    && (elementUtils.isElementDisplayed(btnAddAsset)
-                            || elementUtils.isElementDisplayed(firstAssetRow));
-        } catch (Exception e) {
-            return false;
-        }
+        return listing.isAssetListPageDisplayed();
     }
 
     public boolean isAddAssetFormDisplayed() {
@@ -622,9 +1271,7 @@ public class CustomerAssets {
 
     public boolean isToastMessageDisplayed() {
         try {
-            WebElement toast = new WebDriverWait(driver, Duration.ofSeconds(Constants.SHORT_WAIT))
-                    .until(ExpectedConditions.visibilityOfElementLocated(toastMessage));
-            return toast.isDisplayed();
+            return shortWait.until(ExpectedConditions.visibilityOfElementLocated(toastMessage)).isDisplayed();
         } catch (Exception e) {
             return false;
         }
@@ -632,468 +1279,132 @@ public class CustomerAssets {
 
     public String getToastMessageText() {
         try {
-            WebElement toast = new WebDriverWait(driver, Duration.ofSeconds(Constants.SHORT_WAIT))
-                    .until(ExpectedConditions.visibilityOfElementLocated(toastMessage));
-            return toast.getText().trim();
+            return shortWait.until(ExpectedConditions.visibilityOfElementLocated(toastMessage))
+                    .getText().trim();
         } catch (Exception e) {
-            System.out.println("getToastMessageText failed: " + e.getMessage());
+            log("getToastMessageText failed: " + e.getMessage());
             return "";
         }
     }
 
     public boolean isAssetVisibleInList(String assetName) {
-        if (assetName == null || assetName.isBlank())
-            return false;
-
-        By assetByName = By.xpath(
-                "//tr[contains(@class,'p-selectable-row')]//*[normalize-space()="
-                        + escapeXpathValue(assetName) + "]");
-        try {
-            List<WebElement> matches = driver.findElements(assetByName);
-            for (WebElement match : matches) {
-                if (match.isDisplayed())
-                    return true;
-            }
-        } catch (Exception e) {
-            System.out.println("isAssetVisibleInList failed: " + e.getMessage());
-        }
-        return false;
+        return listing.isAssetVisibleInList(assetName);
     }
 
     public void searchAsset(String searchText) throws InterruptedException {
-        elementUtils.doSendKeysWithClear(inputSearchAssets, searchText);
-        wait.until(driver -> driver.getCurrentUrl().contains("/asset"));
-        System.out.println("Searched for asset: " + searchText);
+        listing.searchAsset(searchText);
     }
 
-    // =============================
-    // GENERIC MULTISELECT HELPERS
-    // =============================
-
-    private void selectMultiSelectOption(By multiSelectLocator, String optionText, String fieldName, String placeholder)
-            throws InterruptedException {
-
-        if (optionText == null || optionText.trim().isEmpty()) {
-            throw new IllegalArgumentException("Option text cannot be blank for " + fieldName);
-        }
-
-        for (int attempt = 1; attempt <= 3; attempt++) {
-            try {
-                waitForInteractableIfVisible(multiSelectLocator);
-                openMultiSelectPanel(multiSelectLocator);
-
-                WebElement panel = wait.until(driver -> getVisibleMultiSelectPanel());
-                if (panel == null) {
-                    throw new IllegalStateException("Multi-select panel did not open for " + fieldName);
-                }
-
-                By optionLocator = By.xpath(
-                        ".//*[contains(@class,'p-multiselect-item') and not(contains(@class,'p-disabled'))]"
-                                + "[.//span[normalize-space()=" + escapeXpathValue(optionText) + "]"
-                                + " or normalize-space()=" + escapeXpathValue(optionText) + "]");
-
-                WebElement option = wait.until(driver -> {
-                    try {
-                        List<WebElement> options = panel.findElements(optionLocator);
-                        for (WebElement opt : options) {
-                            if (opt.isDisplayed()) {
-                                return opt;
-                            }
-                        }
-                        return null;
-                    } catch (StaleElementReferenceException e) {
-                        return null;
-                    }
-                });
-
-                if (option == null) {
-                    throw new IllegalStateException("Option not found in " + fieldName + " dropdown: " + optionText);
-                }
-
-                elementUtils.doClickWeBElement(option);
-                Thread.sleep(400);
-                closeVisibleMultiSelectPanel();
-
-                wait.until(driver -> isMultiSelectSelectionApplied(multiSelectLocator, placeholder));
-                System.out.println("Selected " + fieldName + ": " + optionText);
-                return;
-
-            } catch (Exception e) {
-                closeVisibleMultiSelectPanel();
-                System.out.println("Attempt " + attempt + " failed while selecting " + fieldName
-                        + " option '" + optionText + "'. Error: " + e.getMessage());
-                Thread.sleep(500);
-            }
-        }
-
-        throw new IllegalStateException("Unable to select " + fieldName + " option: " + optionText);
+    public int getDisplayedAssetRowCount() {
+        return listing.getDisplayedAssetRowCount();
     }
 
-    private String selectFirstMatchingMultiSelectOption(By multiSelectLocator, String fieldName, String placeholder,
-            String... preferredOptions) throws InterruptedException {
+    // ════════════════════════════════════════════════════════════════════════════
+    // Listing Page Actions (Active toggle, checkbox select, Actions menu)
+    // ════════════════════════════════════════════════════════════════════════════
 
-        if (preferredOptions == null || preferredOptions.length == 0) {
-            throw new IllegalArgumentException("Preferred options list is empty for " + fieldName);
-        }
-
-        openMultiSelectPanel(multiSelectLocator);
-        WebElement panel = wait.until(driver -> getVisibleMultiSelectPanel());
-
-        List<WebElement> options = panel.findElements(By.xpath(
-                ".//*[contains(@class,'p-multiselect-item') and not(contains(@class,'p-disabled'))]"));
-
-        for (String preferred : preferredOptions) {
-            for (WebElement option : options) {
-                try {
-                    String text = option.getText().trim();
-                    if (text.equalsIgnoreCase(preferred.trim())) {
-                        elementUtils.doClickWeBElement(option);
-                        Thread.sleep(400);
-                        closeVisibleMultiSelectPanel();
-                        wait.until(driver -> isMultiSelectSelectionApplied(multiSelectLocator, placeholder));
-                        System.out.println("Selected " + fieldName + ": " + text);
-                        return text;
-                    }
-                } catch (Exception ignored) {
-                }
-            }
-        }
-
-        for (WebElement option : options) {
-            try {
-                String text = option.getText().trim();
-                if (!text.isEmpty()
-                        && !text.equalsIgnoreCase("Select All")
-                        && !text.equalsIgnoreCase("All")) {
-                    elementUtils.doClickWeBElement(option);
-                    Thread.sleep(400);
-                    closeVisibleMultiSelectPanel();
-                    wait.until(driver -> isMultiSelectSelectionApplied(multiSelectLocator, placeholder));
-                    System.out.println("Selected fallback " + fieldName + ": " + text);
-                    return text;
-                }
-            } catch (Exception ignored) {
-            }
-        }
-
-        closeVisibleMultiSelectPanel();
-        throw new IllegalStateException(
-                "No selectable option found for " + fieldName + ". Preferred: " + Arrays.toString(preferredOptions));
+    public void toggleAssetActiveFromListing(String assetName, boolean confirmYes) throws InterruptedException {
+        listing.toggleAssetActiveFromListing(assetName, confirmYes);
     }
 
-    private void selectAllFromMultiSelect(By multiSelectLocator, String fieldName, String placeholderText)
-            throws InterruptedException {
-        if (isMultiSelectSelectionApplied(multiSelectLocator, placeholderText)) {
-            System.out.println("Selection already applied for " + fieldName + ".");
-            return;
+    public void selectAssetCheckboxFromListing(String assetName) throws InterruptedException {
+        listing.selectAssetCheckboxFromListing(assetName);
+    }
+
+    public void selectAssetsForBulkActions(String... assetNames) throws InterruptedException {
+        listing.selectAssetsForBulkActions(assetNames);
+    }
+
+    public void searchAndSelectAssetsFromListing(String searchText, int minCount) throws InterruptedException {
+        listing.searchAndSelectAssetsFromListing(searchText, minCount);
+    }
+
+    public void searchAndSelectAllAssetsFromListing(String searchText, int minCount) throws InterruptedException {
+        listing.searchAndSelectAllAssetsFromListing(searchText, minCount);
+    }
+
+    public void bulkDeleteAssetsBySearch(String searchText, int minCount) throws InterruptedException {
+        listing.bulkDeleteAssetsBySearch(searchText, minCount);
+    }
+
+    public void openActionsMenu() throws InterruptedException {
+        listing.openActionsMenu();
+    }
+
+    public boolean isActionsMenuDisplayed() {
+        return listing.isActionsMenuDisplayed();
+    }
+
+    public void openViewGroupedAssetsFromActions() throws InterruptedException {
+        listing.openViewGroupedAssetsFromActions();
+    }
+
+    public void openBulkActionRequestFromActions() throws InterruptedException {
+        listing.openBulkActionRequestFromActions();
+    }
+
+    public void openBulkActionUploadFromActions() throws InterruptedException {
+        listing.openBulkActionUploadFromActions();
+    }
+
+    public void bulkUploadFile(String absoluteFilePath) throws InterruptedException {
+        listing.bulkUploadFile(absoluteFilePath);
+    }
+
+    public void bulkDeleteSelectedAssetsFromActions() throws InterruptedException {
+        listing.bulkDeleteSelectedAssetsFromActions();
+    }
+
+    public void submitRequestSelectAllNotifyUsers() throws InterruptedException {
+        listing.submitRequestSelectAllNotifyUsers();
+    }
+
+    public void openAssetRowFromList(String assetName) throws InterruptedException {
+        listing.openAssetRowFromList(assetName);
+    }
+
+    public void openEditForAsset(String assetName) throws InterruptedException {
+        openAssetRowFromList(assetName);
+        clickEditButton();
+        waitForAddAssetFormReady();
+    }
+
+    public void deleteAssetFromList(String assetName) throws InterruptedException {
+        openAssetRowFromList(assetName);
+        clickDeleteButtonAndConfirmIfPresent();
+        navigateToAssets();
+        searchAsset(assetName);
+        sleep(600);
+        if (isAssetVisibleInList(assetName)) {
+            throw new IllegalStateException("Asset still visible after delete: " + assetName);
         }
-
-        for (int attempt = 1; attempt <= 3; attempt++) {
-            try {
-                openMultiSelectPanel(multiSelectLocator);
-
-                WebElement selectAllCheckbox = wait.until(driver -> {
-                    WebElement livePanel = getVisibleMultiSelectPanel();
-                    return livePanel == null ? null : findHeaderSelectAllCheckbox(livePanel);
-                });
-
-                if (selectAllCheckbox == null) {
-                    throw new IllegalStateException("Select-all checkbox not visible in " + fieldName + " dropdown");
-                }
-
-                if (!isCheckboxChecked(selectAllCheckbox)) {
-                    elementUtils.doClickWeBElement(selectAllCheckbox);
-                    wait.until(driver -> {
-                        WebElement livePanel = getVisibleMultiSelectPanel();
-                        if (livePanel == null) {
-                            return false;
-                        }
-                        WebElement liveCheckbox = findHeaderSelectAllCheckbox(livePanel);
-                        return liveCheckbox != null && isCheckboxChecked(liveCheckbox);
-                    });
-                }
-
-                Thread.sleep(400);
-                closeVisibleMultiSelectPanel();
-                wait.until(driver -> isMultiSelectSelectionApplied(multiSelectLocator, placeholderText));
-                System.out.println("Selected all " + fieldName + " options.");
-                return;
-
-            } catch (Exception e) {
-                closeVisibleMultiSelectPanel();
-                System.out.println("Could not select all " + fieldName + " on attempt "
-                        + attempt + ". Error: " + e.getMessage());
-                Thread.sleep(400);
-            }
-        }
-
-        throw new IllegalStateException("Unable to select all " + fieldName + " options.");
+        log("Deleted asset: " + assetName);
     }
 
-    private WebElement openMultiSelectPanel(By multiSelectLocator) throws InterruptedException {
-        closeVisibleMultiSelectPanel();
-
-        WebElement multiSelect = waitForInteractableElement(multiSelectLocator);
-        if (multiSelect == null) {
-            throw new IllegalStateException("Multiselect is not interactable: " + multiSelectLocator);
-        }
-
-        WebElement clickTarget = findMultiSelectOpenTarget(multiSelect);
-        elementUtils.doClickWeBElement(clickTarget != null ? clickTarget : multiSelect);
-
-        return wait.until(driver -> getVisibleMultiSelectPanel());
-    }
-
-    private WebElement waitForVisibleElement(By locator) {
-        return wait.until(driver -> findVisibleElement(locator));
-    }
-
-    private WebElement waitForInteractableElement(By locator) {
-        return wait.until(driver -> {
-            WebElement element = findVisibleElement(locator);
-            if (element == null) {
-                return null;
-            }
-            return isElementInteractable(element) ? element : null;
-        });
-    }
-
-    private WebElement findVisibleElement(By locator) {
-        List<WebElement> elements = driver.findElements(locator);
-        for (WebElement element : elements) {
-            try {
-                if (element.isDisplayed()) {
-                    return element;
-                }
-            } catch (Exception ignored) {
-            }
-        }
-        return null;
-    }
-
-    private WebElement findMultiSelectOpenTarget(WebElement multiSelect) {
-        List<WebElement> openTargets = multiSelect.findElements(By.xpath(
-                ".//div[contains(@class,'p-multiselect-trigger')]"
-                        + " | .//div[contains(@class,'p-multiselect-label-container')]"
-                        + " | .//div[contains(@class,'p-multiselect-label')]"));
-
-        for (WebElement openTarget : openTargets) {
-            try {
-                if (openTarget.isDisplayed()) {
-                    return openTarget;
-                }
-            } catch (Exception ignored) {
-            }
-        }
-
-        return multiSelect;
-    }
-
-    private WebElement getVisibleMultiSelectPanel() {
-        List<WebElement> panels = driver.findElements(activeMultiSelectPanel);
-        for (int index = panels.size() - 1; index >= 0; index--) {
-            WebElement panel = panels.get(index);
-            try {
-                if (panel.isDisplayed()) {
-                    return panel;
-                }
-            } catch (Exception ignored) {
-            }
-        }
-        return null;
-    }
-
-    private WebElement findHeaderSelectAllCheckbox(WebElement panel) {
-        List<WebElement> checkboxes = panel.findElements(By.xpath(
-                ".//div[contains(@class,'p-multiselect-header')]//*[@role='checkbox']"));
-        for (WebElement checkbox : checkboxes) {
-            try {
-                if (checkbox.isDisplayed()) {
-                    return checkbox;
-                }
-            } catch (Exception ignored) {
-            }
-        }
-        return null;
-    }
-
-    private boolean isCheckboxChecked(WebElement checkbox) {
+    private String getDropdownValue(By locator) {
         try {
-            String ariaChecked = checkbox.getAttribute("aria-checked");
-            if ("true".equalsIgnoreCase(ariaChecked)) {
-                return true;
-            }
-
-            String checkboxClass = checkbox.getAttribute("class");
-            return checkboxClass != null && checkboxClass.contains("p-highlight");
-        } catch (Exception e) {
-            return false;
-        }
-    }
-
-    private boolean isElementInteractable(WebElement element) {
-        try {
-            if (!element.isDisplayed() || !element.isEnabled()) {
-                return false;
-            }
-
-            String ariaDisabled = element.getAttribute("aria-disabled");
-            if ("true".equalsIgnoreCase(ariaDisabled)) {
-                return false;
-            }
-
-            String elementClass = element.getAttribute("class");
-            return elementClass == null || !elementClass.contains("p-disabled");
-        } catch (Exception e) {
-            return false;
-        }
-    }
-
-    private String selectFirstAvailableHierarchyDivisionForFixedAndMobile() throws InterruptedException {
-        WebElement divisionControl = waitForVisibleElement(hierarchyDivisionControl);
-        if (divisionControl == null) {
-            throw new IllegalStateException("Division control is not visible in Organization Hierarchy");
-        }
-
-        String controlClass = divisionControl.getAttribute("class");
-        if (controlClass != null && controlClass.contains("p-multiselect")) {
-            if (!isMultiSelectSelectionApplied(hierarchyDivisionControl, "Select Division")) {
-                selectAllFromMultiSelect(hierarchyDivisionControl, "division", "Select Division");
-            }
-            return "All Divisions";
-        }
-
-        String selectedDivision = getSelectedDropdownValue(hierarchyDivisionControl);
-        if (selectedDivision.isBlank() || selectedDivision.equalsIgnoreCase("Select Division")) {
-            return elementUtils.selectFirstAvailableSearchablePrimeNGDropdownOption(hierarchyDivisionControl);
-        }
-        return selectedDivision;
-    }
-
-    private String getSelectedDropdownValue(By dropdownLocator) {
-        try {
-            String selectedText = elementUtils.getPrimeNGDropdownSelectedText(dropdownLocator);
-            return selectedText == null ? "" : selectedText.trim();
+            String text = elementUtils.getPrimeNGDropdownSelectedText(locator);
+            return text == null ? "" : text.trim();
         } catch (Exception e) {
             return "";
         }
     }
 
-    private boolean isMultiSelectSelectionApplied(By multiSelectLocator, String placeholderText) {
-        try {
-            WebElement multiSelect = waitForVisibleElement(multiSelectLocator);
-            if (multiSelect == null) {
-                return false;
-            }
+    private String selectFirstAvailableHierarchyDivisionForFixedAndMobile() throws InterruptedException {
+        WebElement ctrl = findFirstVisible(null, hierarchyDivisionControl);
+        if (ctrl == null)
+            throw new IllegalStateException("Division control not visible in Organization Hierarchy");
 
-            List<WebElement> labels = multiSelect.findElements(
-                    By.xpath(".//div[contains(@class,'p-multiselect-label')]"));
-            for (WebElement label : labels) {
-                if (!label.isDisplayed()) {
-                    continue;
-                }
-
-                String labelText = label.getText() == null ? "" : label.getText().trim();
-                String labelClass = label.getAttribute("class");
-                boolean isPlaceholder = labelClass != null && labelClass.contains("p-placeholder");
-
-                if (!isPlaceholder
-                        && !labelText.isEmpty()
-                        && !labelText.equalsIgnoreCase(placeholderText)
-                        && !labelText.equalsIgnoreCase("Select")) {
-                    return true;
-                }
-
-                if (labelText.matches(".*\\d+.*selected.*")) {
-                    return true;
-                }
-            }
-        } catch (Exception e) {
-            return false;
+        String cls = ctrl.getAttribute("class");
+        if (cls != null && cls.contains("p-multiselect")) {
+            selectAllInMultiSelect(hierarchyDivisionControl, "Division");
+            return "All Divisions";
         }
-        return false;
-    }
-
-    private void closeVisibleMultiSelectPanel() {
-        try {
-            List<WebElement> closeButtons = driver.findElements(By.xpath(
-                    "//div[contains(@class,'p-multiselect-panel') and not(contains(@style,'display: none'))]"
-                            + "//button[contains(@class,'p-multiselect-close')]"));
-            for (WebElement closeButton : closeButtons) {
-                if (closeButton.isDisplayed()) {
-                    elementUtils.doClickWeBElement(closeButton);
-                    wait.until(ExpectedConditions.invisibilityOf(closeButton));
-                    return;
-                }
-            }
-        } catch (Exception ignored) {
+        String selected = getDropdownValue(hierarchyDivisionControl);
+        if (selected.isBlank() || selected.equalsIgnoreCase("Select Division")) {
+            return elementUtils.selectFirstAvailableSearchablePrimeNGDropdownOption(hierarchyDivisionControl);
         }
-
-        try {
-            elementUtils.pressEscapeKey();
-            wait.until(driver -> driver.findElements(activeMultiSelectPanel).isEmpty()
-                    || driver.findElements(activeMultiSelectPanel).stream().noneMatch(element -> {
-                        try {
-                            return element.isDisplayed();
-                        } catch (Exception e) {
-                            return false;
-                        }
-                    }));
-        } catch (Exception ignored) {
-        }
-    }
-
-    private String escapeXpathValue(String value) {
-        if (!value.contains("'")) {
-            return "'" + value + "'";
-        }
-        if (!value.contains("\"")) {
-            return "\"" + value + "\"";
-        }
-
-        StringBuilder xpathValue = new StringBuilder("concat(");
-        String[] parts = value.split("'");
-        for (int i = 0; i < parts.length; i++) {
-            if (i > 0) {
-                xpathValue.append(", \"'\", ");
-            }
-            xpathValue.append("'").append(parts[i]).append("'");
-        }
-        xpathValue.append(")");
-        return xpathValue.toString();
-    }
-
-    private String resolveBaseUrl() {
-        URI currentUri = URI.create(driver.getCurrentUrl());
-        StringBuilder baseUrl = new StringBuilder(currentUri.getScheme())
-                .append("://")
-                .append(currentUri.getHost());
-        if (currentUri.getPort() != -1) {
-            baseUrl.append(":").append(currentUri.getPort());
-        }
-        return baseUrl.toString();
-    }
-
-    private boolean isVisible(By locator) {
-        try {
-            List<WebElement> elements = driver.findElements(locator);
-            for (WebElement element : elements) {
-                if (element.isDisplayed()) {
-                    return true;
-                }
-            }
-        } catch (Exception e) {
-            System.out.println("isVisible check failed for locator " + locator + ": " + e.getMessage());
-        }
-        return false;
-    }
-
-    private void waitForAssetsPageReady() {
-        elementUtils.waitForDocumentReady();
-        wait.until(driver -> driver.getCurrentUrl().contains("/asset")
-                && !driver.getCurrentUrl().contains("/asset/asset-add")
-                && (isVisible(btnAddAsset) || isVisible(firstAssetRow) || isVisible(inputSearchAssets)));
-        elementUtils.waitForPrimeNGPanelsToClose();
+        return selected;
     }
 
     private void waitForAddAssetFormReady() {
@@ -1102,23 +1413,21 @@ public class CustomerAssets {
                 && isVisible(inputName)
                 && isVisible(dropdownType)
                 && isVisible(dropdownTrackingClass));
-        waitForInteractableElement(dropdownType);
-        waitForInteractableIfVisible(multiSelectGroup);
+        waitForVisibleIfPresent(dropdownType);
+        waitForVisibleIfPresent(multiSelectGroup);
         elementUtils.waitForPrimeNGPanelsToClose();
     }
 
     private void waitForTypeSelectionToStabilize(String type) {
         wait.until(driver -> type.equalsIgnoreCase(elementUtils.getPrimeNGDropdownSelectedText(dropdownType)));
         elementUtils.waitForDocumentReady();
-
         if ("Vehicle".equalsIgnoreCase(type)) {
             wait.until(driver -> isVisible(inputVIN) || isVisible(inputFuelEfficiency) || isVisible(dropdownDriver));
         } else if ("Fixed".equalsIgnoreCase(type) || "Mobile".equalsIgnoreCase(type)) {
             wait.until(driver -> isVisible(inputMin) && isVisible(inputMax) && isVisible(inputAddress1));
         }
-
-        waitForInteractableIfVisible(multiSelectGroup);
-        waitForInteractableIfVisible(dropdownTrackingClass);
+        waitForVisibleIfPresent(multiSelectGroup);
+        waitForVisibleIfPresent(dropdownTrackingClass);
         elementUtils.waitForPrimeNGPanelsToClose();
     }
 
@@ -1127,18 +1436,18 @@ public class CustomerAssets {
                 || !isVisible(inputName)
                 || isVisible(toastMessage));
         elementUtils.waitForDocumentReady();
-        wait.until(driver -> !isVisible(activeDropdownPanel) && !isVisible(activeMultiSelectPanel));
+        wait.until(driver -> !isVisible(activeDropdownPanel) && getVisiblePanel() == null);
     }
 
-    private void waitForInteractableIfVisible(By locator) {
-        if (!isVisible(locator)) {
-            return;
-        }
-        waitForInteractableElement(locator);
+    private void waitForSaveToComplete() {
+        elementUtils.waitForDocumentReady();
+        wait.until(driver -> isVisible(toastMessage) || isAssetListPageDisplayed() || !isVisible(inputName));
+        elementUtils.waitForDocumentReady();
+        elementUtils.waitForPrimeNGPanelsToClose();
     }
 
     private void waitForHierarchyDivisionIfVisible() {
-        By divisionLocator = isVisible(hierarchyDivisionControl) ? hierarchyDivisionControl : dropdownDivision;
-        waitForInteractableIfVisible(divisionLocator);
+        By loc = isVisible(hierarchyDivisionControl) ? hierarchyDivisionControl : dropdownDivision;
+        waitForVisibleIfPresent(loc);
     }
 }

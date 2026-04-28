@@ -32,4 +32,13 @@
         </classes>
     </test>
 
+    <test name="UI - Customer Assets Tests">
+        <classes>
+            <class name="com.dits.novaassure.CSAssets.tests.AddAssetsFixed"/>
+            <class name="com.dits.novaassure.CSAssets.tests.AddAssetsMobile"/>
+            <class name="com.dits.novaassure.CSAssets.tests.AddAssetsVehicle"/>
+            <class name="com.dits.novaassure.CSAssets.tests.AssetsListingPageTest"/>
+        </classes>
+    </test>
+
 </suite>
