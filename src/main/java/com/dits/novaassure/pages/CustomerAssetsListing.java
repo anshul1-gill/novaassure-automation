@@ -26,15 +26,6 @@ class CustomerAssetsListing extends CustomerAssetsBase {
                     + " | //a[normalize-space()='Actions' or .//span[normalize-space()='Actions']]");
     private final By menuViewGroupedAssets = By.xpath("//a[.//span[normalize-space()='View Grouped Assets']]");
     private final By menuBulkAction = By.xpath("//a[.//span[contains(text(),'Bulk Action')]]");
-    private final By menuRequestSecond = By.xpath("(//a[.//span[contains(text(),'Request')]])[2]");
-    private final By menuBulkUpload = By.xpath(
-            "(//div[(contains(@class,'p-menu') or contains(@class,'p-tieredmenu') or contains(@class,'p-contextmenu'))"
-                    + " and not(contains(@style,'display: none')) and not(contains(@style,'display:none'))]"
-                    + "//a[.//span[contains(translate(normalize-space(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'upload')]])[last()]");
-    private final By menuBulkDeleteLast = By.xpath(
-            "(//div[(contains(@class,'p-menu') or contains(@class,'p-tieredmenu') or contains(@class,'p-contextmenu'))"
-                    + " and not(contains(@style,'display: none')) and not(contains(@style,'display:none'))]"
-                    + "//a[.//span[contains(translate(normalize-space(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'delete')]])[last()]");
     private final By btnProceed = By.xpath("//button[.//span[contains(text(),'Proceed')]]");
 
     private final By headerSelectAllCheckbox = By.xpath(
@@ -258,6 +249,39 @@ class CustomerAssetsListing extends CustomerAssetsBase {
         log("Selected " + selected + " assets from listing for filter: " + searchText);
     }
 
+    /**
+     * Selects all currently-visible asset rows via the header select-all checkbox.
+     * Does NOT apply any search filter, so it works when no filter variable is available
+     * (e.g., when @BeforeClass setup is skipped/commented-out for an isolated test run).
+     *
+     * @param minCount minimum number of rows that must be visible; throws if fewer are found
+     */
+    void selectAllVisibleAssetsFromListing(int minCount) throws InterruptedException {
+        if (minCount < 1) {
+            throw new IllegalArgumentException("minCount must be >= 1");
+        }
+
+        navigateToAssets();
+        sleep(900);
+
+        By rowsLocator = By.xpath("//tr[contains(@class,'p-selectable-row')]");
+        wait.until(driver -> driver.findElements(rowsLocator).stream().anyMatch(WebElement::isDisplayed));
+
+        int visibleRows = getDisplayedAssetRowCount();
+        if (visibleRows < minCount) {
+            throw new IllegalStateException(
+                    "Expected at least " + minCount + " visible assets on the listing, but found " + visibleRows);
+        }
+
+        WebElement selectAll = waitForClickable(headerSelectAllCheckbox);
+        if (!isChecked(selectAll)) {
+            jsClick(selectAll);
+            sleep(300);
+        }
+
+        log("Selected all visible assets from listing (rows=" + visibleRows + ")");
+    }
+
     void searchAndSelectAllAssetsFromListing(String searchText, int minCount) throws InterruptedException {
         if (searchText == null || searchText.isBlank()) {
             throw new IllegalArgumentException("searchText is required");
@@ -337,16 +361,8 @@ class CustomerAssetsListing extends CustomerAssetsBase {
     }
 
     void openBulkActionRequestFromActions() throws InterruptedException {
-        openActionsMenu();
-        WebElement bulkAction = wait.until(ExpectedConditions.visibilityOfElementLocated(menuBulkAction));
-        try {
-            new Actions(driver).moveToElement(bulkAction).pause(Duration.ofMillis(250)).perform();
-        } catch (Exception e) {
-            jsClick(bulkAction);
-            sleep(200);
-        }
-
-        WebElement request = waitForClickable(menuRequestSecond);
+        openBulkActionSubmenu();
+        WebElement request = waitForMenuItem("request");
         elementUtils.doClickWeBElement(request);
 
         wait.until(driver -> isVisible(requestDialog));
@@ -355,16 +371,8 @@ class CustomerAssetsListing extends CustomerAssetsBase {
     }
 
     void openBulkActionUploadFromActions() throws InterruptedException {
-        openActionsMenu();
-        WebElement bulkAction = wait.until(ExpectedConditions.visibilityOfElementLocated(menuBulkAction));
-        try {
-            new Actions(driver).moveToElement(bulkAction).pause(Duration.ofMillis(250)).perform();
-        } catch (Exception e) {
-            jsClick(bulkAction);
-            sleep(200);
-        }
-
-        WebElement upload = waitForClickable(menuBulkUpload);
+        openBulkActionSubmenu();
+        WebElement upload = waitForMenuItem("upload");
         elementUtils.doClickWeBElement(upload);
         sleep(Constants.Waits.MEDIUM);
         elementUtils.waitForDocumentReady();
@@ -412,16 +420,8 @@ class CustomerAssetsListing extends CustomerAssetsBase {
     }
 
     void bulkDeleteSelectedAssetsFromActions() throws InterruptedException {
-        openActionsMenu();
-        WebElement bulkAction = wait.until(ExpectedConditions.visibilityOfElementLocated(menuBulkAction));
-        try {
-            new Actions(driver).moveToElement(bulkAction).pause(Duration.ofMillis(250)).perform();
-        } catch (Exception e) {
-            jsClick(bulkAction);
-            sleep(200);
-        }
-
-        WebElement delete = waitForClickable(menuBulkDeleteLast);
+        openBulkActionSubmenu();
+        WebElement delete = waitForMenuItem("delete");
         elementUtils.doClickWeBElement(delete);
         sleep(400);
 
@@ -532,6 +532,124 @@ class CustomerAssetsListing extends CustomerAssetsBase {
         return null;
     }
 
+    private void openBulkActionSubmenu() throws InterruptedException {
+        openActionsMenu();
+        WebElement bulkAction = wait.until(ExpectedConditions.visibilityOfElementLocated(menuBulkAction));
+
+        for (int attempt = 1; attempt <= 3; attempt++) {
+            try {
+                new Actions(driver).moveToElement(bulkAction).pause(Duration.ofMillis(250)).perform();
+            } catch (Exception hoverFailure) {
+                log("Bulk Action hover attempt " + attempt + " failed: " + hoverFailure.getMessage());
+            }
+
+            if (findVisibleMenuItem("request", "upload", "delete") != null) {
+                return;
+            }
+
+            jsClick(bulkAction);
+            sleep(200);
+
+            if (findVisibleMenuItem("request", "upload", "delete") != null) {
+                return;
+            }
+        }
+
+        throw new IllegalStateException("Bulk Action submenu did not open. Visible menu items: "
+                + describeVisibleMenuItems());
+    }
+
+    private WebElement waitForMenuItem(String... textOptions) {
+        try {
+            return wait.until(driver -> {
+                WebElement menuItem = findVisibleMenuItem(textOptions);
+                if (menuItem == null) {
+                    return null;
+                }
+                try {
+                    return (menuItem.isDisplayed() && menuItem.isEnabled()) ? menuItem : null;
+                } catch (Exception e) {
+                    return null;
+                }
+            });
+        } catch (Exception e) {
+            throw new IllegalStateException("Could not find menu item " + String.join(", ", textOptions)
+                    + ". Visible menu items: " + describeVisibleMenuItems(), e);
+        }
+    }
+
+    private WebElement findVisibleMenuItem(String... textOptions) {
+        List<WebElement> overlays = driver.findElements(visibleMenuOverlay);
+        for (int i = overlays.size() - 1; i >= 0; i--) {
+            WebElement overlay = overlays.get(i);
+            try {
+                if (!overlay.isDisplayed()) {
+                    continue;
+                }
+            } catch (StaleElementReferenceException ignored) {
+                continue;
+            }
+
+            List<WebElement> links = overlay.findElements(By.xpath(".//a[normalize-space() or .//span[normalize-space()]]"));
+            for (WebElement link : links) {
+                try {
+                    if (!link.isDisplayed()) {
+                        continue;
+                    }
+                    String text = normalizeMenuText(link.getText());
+                    if (text.isEmpty()) {
+                        continue;
+                    }
+                    for (String option : textOptions) {
+                        if (text.contains(normalizeMenuText(option))) {
+                            return link;
+                        }
+                    }
+                } catch (StaleElementReferenceException ignored) {
+                }
+            }
+        }
+        return null;
+    }
+
+    private String describeVisibleMenuItems() {
+        StringBuilder items = new StringBuilder();
+        List<WebElement> overlays = driver.findElements(visibleMenuOverlay);
+        for (int i = overlays.size() - 1; i >= 0; i--) {
+            WebElement overlay = overlays.get(i);
+            try {
+                if (!overlay.isDisplayed()) {
+                    continue;
+                }
+            } catch (StaleElementReferenceException ignored) {
+                continue;
+            }
+
+            List<WebElement> links = overlay.findElements(By.xpath(".//a[normalize-space() or .//span[normalize-space()]]"));
+            for (WebElement link : links) {
+                try {
+                    if (!link.isDisplayed()) {
+                        continue;
+                    }
+                    String text = link.getText();
+                    if (text == null || text.isBlank()) {
+                        continue;
+                    }
+                    if (items.length() > 0) {
+                        items.append(" | ");
+                    }
+                    items.append(text.trim());
+                } catch (StaleElementReferenceException ignored) {
+                }
+            }
+        }
+        return items.length() == 0 ? "<none>" : items.toString();
+    }
+
+    private String normalizeMenuText(String text) {
+        return text == null ? "" : text.trim().toLowerCase();
+    }
+
     private void clickConfirmYesIfPresent() throws InterruptedException {
         try {
             if (isVisible(confirmYesButtonGeneric)) {
@@ -599,4 +717,3 @@ class CustomerAssetsListing extends CustomerAssetsBase {
         return (uri.getPort() != -1) ? base + ":" + uri.getPort() : base;
     }
 }
-

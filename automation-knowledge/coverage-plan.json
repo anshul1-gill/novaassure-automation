@@ -1,0 +1,874 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-07-04T20:08:48.241Z",
+  "purpose": "Coverage Agent output: decide reuse vs generate before Codex edits or n8n execution.",
+  "input": {
+    "source": {
+      "type": "default-status-exceptions"
+    },
+    "mentionedEndpoints": [
+      "api/asset-status/exceptions",
+      "api/asset-status/{id}"
+    ]
+  },
+  "matchedCapabilities": [
+    {
+      "id": "status-exceptions",
+      "name": "Status & Exceptions",
+      "score": 1021,
+      "owners": [
+        "Backend",
+        "Frontend",
+        "QA"
+      ],
+      "relatedCapabilities": [
+        "activity-feed",
+        "alerts",
+        "haul-requests",
+        "assets",
+        "fill-level"
+      ],
+      "regressionSuites": [
+        "testng-api.xml",
+        "testng-ui.xml",
+        "testng-tracking-regression.xml"
+      ],
+      "coverage": {
+        "endpointCount": 15,
+        "endpointsWithJavaTests": 0,
+        "endpointsWithPostman": 13,
+        "apiTestClassCount": 0,
+        "uiTestClassCount": 2,
+        "pageObjectCount": 0
+      }
+    }
+  ],
+  "matchedEndpoints": [
+    {
+      "endpoint": "api/asset-status/{id}",
+      "methods": [
+        "GET"
+      ],
+      "score": 47,
+      "javaTestCount": 0,
+      "postmanRequestCount": 1,
+      "docsCount": 0,
+      "javaTests": [],
+      "postmanRequests": [
+        {
+          "collection": "Nova Assure",
+          "folder": "Events and Exceptions",
+          "name": "Get Status & Exceptions for a Single Asset",
+          "method": "GET",
+          "url": "{{base_url}}api/asset-status/{assetId}",
+          "hasBody": false
+        }
+      ],
+      "docs": []
+    },
+    {
+      "endpoint": "api/asset-status/exceptions",
+      "methods": [
+        "GET"
+      ],
+      "score": 47,
+      "javaTestCount": 0,
+      "postmanRequestCount": 1,
+      "docsCount": 0,
+      "javaTests": [],
+      "postmanRequests": [
+        {
+          "collection": "Nova Assure",
+          "folder": "Events and Exceptions",
+          "name": "Get All Exceptions for the Authenticated User's Customer",
+          "method": "GET",
+          "url": "{{base_url}}api/asset-status/exceptions",
+          "hasBody": false
+        }
+      ],
+      "docs": []
+    },
+    {
+      "endpoint": "row.\n\n### Good Candidates For Automation Next\n\n- verify request creation actually adds/updates a row in the correct section\n- validate selected request type in the modal\n- validate request date field interaction and persistence\n- validate Notify User(s) selection behavior\n- validate confirmation dialog behavior when status changes\n- validate success toast text/content, not only absence of error toast\n- validate HAUL and MAINTENANCE column filter behavior using existing page helpers\n- validate sorting behavior for key columns\n- validate empty-state behavior when environment has no records\n- validate duplicate/rapid repeated submit handling\n\n### Lower Priority Or More Environment-Dependent\n\n- cross-user notification delivery verification\n- exact backend side effects beyond UI confirmation\n- deep date edge cases if the widget behavior is unstable across environments\n\n## Current Automated vs Pending Coverage\n\n### Automated Now\n\n-",
+      "methods": [],
+      "score": 19,
+      "javaTestCount": 0,
+      "postmanRequestCount": 0,
+      "docsCount": 1,
+      "javaTests": [],
+      "postmanRequests": [],
+      "docs": [
+        {
+          "file": "docs/request-module-coverage.md",
+          "title": "Request Module Coverage"
+        }
+      ]
+    },
+    {
+      "endpoint": "api/devices/status",
+      "methods": [
+        "POST"
+      ],
+      "score": 17,
+      "javaTestCount": 0,
+      "postmanRequestCount": 2,
+      "docsCount": 1,
+      "javaTests": [],
+      "postmanRequests": [
+        {
+          "collection": "Nova Assure",
+          "folder": "Remote Device Management",
+          "name": "Get Status",
+          "method": "POST",
+          "url": "{{dev_listener_url}}api/devices/status",
+          "hasBody": true
+        },
+        {
+          "collection": "Nova Assure",
+          "folder": "Remote Device Management",
+          "name": "Get Status",
+          "method": "POST",
+          "url": "{{dev_listener_url}}api/devices/status",
+          "hasBody": true
+        }
+      ],
+      "docs": [
+        {
+          "file": "docs/api-test-matrix.md",
+          "title": "NovaAssure — API Test Matrix"
+        }
+      ]
+    },
+    {
+      "endpoint": "api/exception",
+      "methods": [
+        "GET"
+      ],
+      "score": 17,
+      "javaTestCount": 0,
+      "postmanRequestCount": 2,
+      "docsCount": 0,
+      "javaTests": [],
+      "postmanRequests": [
+        {
+          "collection": "Nova Assure",
+          "folder": "Events and Exceptions",
+          "name": "List All Exceptions",
+          "method": "GET",
+          "url": "{{base_url}}api/exception",
+          "hasBody": false
+        },
+        {
+          "collection": "Nova Assure",
+          "folder": "Events and Exceptions",
+          "name": "With Date range",
+          "method": "GET",
+          "url": "{{base_url}}api/exception?startDate=2026-06-01T00:00:00.000Z&endDate=2026-06-30T23:59:59.999Z",
+          "hasBody": false
+        }
+      ],
+      "docs": []
+    },
+    {
+      "endpoint": "api/exception/{id}",
+      "methods": [
+        "GET"
+      ],
+      "score": 17,
+      "javaTestCount": 0,
+      "postmanRequestCount": 1,
+      "docsCount": 0,
+      "javaTests": [],
+      "postmanRequests": [
+        {
+          "collection": "Nova Assure",
+          "folder": "Events and Exceptions",
+          "name": "Get Exceptions by Id",
+          "method": "GET",
+          "url": "{{base_url}}api/exception/1",
+          "hasBody": false
+        }
+      ],
+      "docs": []
+    },
+    {
+      "endpoint": "api/v1/tutorial/status",
+      "methods": [
+        "GET"
+      ],
+      "score": 17,
+      "javaTestCount": 0,
+      "postmanRequestCount": 2,
+      "docsCount": 1,
+      "javaTests": [],
+      "postmanRequests": [
+        {
+          "collection": "Nova Assure",
+          "folder": "Tutorial",
+          "name": "Check tutorial status",
+          "method": "GET",
+          "url": "{{base_url}}api/v1/tutorial/status?page=ASSET_PAGE",
+          "hasBody": false
+        },
+        {
+          "collection": "Nova Assure",
+          "folder": "Tutorial",
+          "name": "Check tutorial status",
+          "method": "GET",
+          "url": "{{base_url}}api/v1/tutorial/status?page=ASSET_PAGE",
+          "hasBody": false
+        }
+      ],
+      "docs": [
+        {
+          "file": "docs/api-test-matrix.md",
+          "title": "NovaAssure — API Test Matrix"
+        }
+      ]
+    },
+    {
+      "endpoint": "api/activity/events/list",
+      "methods": [
+        "GET"
+      ],
+      "score": 16,
+      "javaTestCount": 0,
+      "postmanRequestCount": 2,
+      "docsCount": 0,
+      "javaTests": [],
+      "postmanRequests": [
+        {
+          "collection": "Nova Assure",
+          "folder": "Activity",
+          "name": "Event List Dropdown",
+          "method": "GET",
+          "url": "{{dev_base_url}}api/activity/events/list",
+          "hasBody": false
+        },
+        {
+          "collection": "Nova Assure",
+          "folder": "Activity",
+          "name": "Event List Dropdown",
+          "method": "GET",
+          "url": "{{dev_base_url}}api/activity/events/list",
+          "hasBody": false
+        }
+      ],
+      "docs": []
+    },
+    {
+      "endpoint": "api/alerts/events",
+      "methods": [
+        "GET"
+      ],
+      "score": 16,
+      "javaTestCount": 0,
+      "postmanRequestCount": 2,
+      "docsCount": 0,
+      "javaTests": [],
+      "postmanRequests": [
+        {
+          "collection": "Nova Assure",
+          "folder": "Alerts",
+          "name": "Events",
+          "method": "GET",
+          "url": "{{base_url}}api/alerts/events",
+          "hasBody": false
+        },
+        {
+          "collection": "Nova Assure",
+          "folder": "Alerts",
+          "name": "Events",
+          "method": "GET",
+          "url": "{{base_url}}api/alerts/events",
+          "hasBody": false
+        }
+      ],
+      "docs": []
+    },
+    {
+      "endpoint": "api/tracking/dnp/latest-gps-event/{id}",
+      "methods": [
+        "GET"
+      ],
+      "score": 16,
+      "javaTestCount": 0,
+      "postmanRequestCount": 2,
+      "docsCount": 0,
+      "javaTests": [],
+      "postmanRequests": [
+        {
+          "collection": "Nova Assure",
+          "folder": "TrackingV1 / DNP3 Generator",
+          "name": "Fetch latest GPS Event By asset Id",
+          "method": "GET",
+          "url": "{{dev_base_url}}api/tracking/dnp/latest-gps-event/9811",
+          "hasBody": false
+        },
+        {
+          "collection": "Nova Assure",
+          "folder": "TrackingV1 / DNP3 Generator",
+          "name": "Fetch latest GPS Event By asset Id",
+          "method": "GET",
+          "url": "{{dev_base_url}}api/tracking/dnp/latest-gps-event/9811",
+          "hasBody": false
+        }
+      ],
+      "docs": []
+    },
+    {
+      "endpoint": "- test validates:\n  - request created successfully\n  - no error toast\n  - expected request status visible on Request page\n\n## API Story Mapping\n\nFor API stories, convert the story into:\n\n- endpoint under test\n- auth requirement\n- positive case assertions\n- negative case assertions\n- required reusable request setup\n- documentation update in API matrix\n\n## Acceptance Criteria To Assertions\n\nEach acceptance criterion should map to at least one assertion or one explicit documented non-automated limitation.\n\nGood example:\n\n- AC: Request page should show canceled status after update\n- Assertion:",
+      "methods": [],
+      "score": 15,
+      "javaTestCount": 0,
+      "postmanRequestCount": 0,
+      "docsCount": 1,
+      "javaTests": [],
+      "postmanRequests": [],
+      "docs": [
+        {
+          "file": "docs/STORY_TO_TEST_GUIDE.md",
+          "title": "Jira Story To Test Guide"
+        }
+      ]
+    },
+    {
+      "endpoint": "api/admin/organizations/changeOrgStatus/{id}",
+      "methods": [
+        "PUT"
+      ],
+      "score": 15,
+      "javaTestCount": 0,
+      "postmanRequestCount": 1,
+      "docsCount": 0,
+      "javaTests": [],
+      "postmanRequests": [
+        {
+          "collection": "Nova Assure",
+          "folder": "Org Revamp",
+          "name": "changeOrgStatus/5",
+          "method": "PUT",
+          "url": "{{base_url}}api/admin/organizations/changeOrgStatus/63",
+          "hasBody": false
+        }
+      ],
+      "docs": []
+    },
+    {
+      "endpoint": "api/tracking/dnp/gps-events/{id}",
+      "methods": [
+        "GET"
+      ],
+      "score": 15,
+      "javaTestCount": 0,
+      "postmanRequestCount": 2,
+      "docsCount": 1,
+      "javaTests": [],
+      "postmanRequests": [
+        {
+          "collection": "Nova Assure",
+          "folder": "DNP3",
+          "name": "Get GpsEvents",
+          "method": "GET",
+          "url": "{{dev_base_url}}api/tracking/dnp/gps-events/9946",
+          "hasBody": false
+        },
+        {
+          "collection": "Nova Assure",
+          "folder": "DNP3",
+          "name": "Get GpsEvents",
+          "method": "GET",
+          "url": "{{dev_base_url}}api/tracking/dnp/gps-events/9946",
+          "hasBody": false
+        }
+      ],
+      "docs": [
+        {
+          "file": "docs/api-test-matrix.md",
+          "title": "NovaAssure — API Test Matrix"
+        }
+      ]
+    },
+    {
+      "endpoint": "api/view/status/{id}",
+      "methods": [
+        "PUT"
+      ],
+      "score": 15,
+      "javaTestCount": 0,
+      "postmanRequestCount": 2,
+      "docsCount": 0,
+      "javaTests": [],
+      "postmanRequests": [
+        {
+          "collection": "Nova Assure",
+          "folder": "Filters",
+          "name": "Update the Default View",
+          "method": "PUT",
+          "url": "{{dev_base_url}}api/view/status/244?searchType=Tracking",
+          "hasBody": false
+        },
+        {
+          "collection": "Nova Assure",
+          "folder": "Filters",
+          "name": "Update the Default View",
+          "method": "PUT",
+          "url": "{{dev_base_url}}api/view/status/244?searchType=Tracking",
+          "hasBody": false
+        }
+      ],
+      "docs": []
+    },
+    {
+      "endpoint": "events/loadLast",
+      "methods": [
+        "GET"
+      ],
+      "score": 14,
+      "javaTestCount": 0,
+      "postmanRequestCount": 2,
+      "docsCount": 0,
+      "javaTests": [],
+      "postmanRequests": [
+        {
+          "collection": "Nova Assure",
+          "folder": "Activity",
+          "name": "Get Old Activity",
+          "method": "GET",
+          "url": "{{dev_base_url}}events/loadLast?assetIds=",
+          "hasBody": false
+        },
+        {
+          "collection": "Nova Assure",
+          "folder": "Activity",
+          "name": "Get Old Activity",
+          "method": "GET",
+          "url": "{{dev_base_url}}events/loadLast?assetIds=",
+          "hasBody": false
+        }
+      ],
+      "docs": []
+    }
+  ],
+  "coverageSummary": {
+    "matchedEndpointCount": 15,
+    "endpointsWithJavaCoverage": 0,
+    "endpointsWithPostmanCoverage": 13,
+    "missingJavaCoverage": 13,
+    "javaCoveragePercent": 0
+  },
+  "reuseCandidates": {
+    "apiTests": [],
+    "postmanRequests": [
+      {
+        "endpoint": "api/asset-status/{id}",
+        "collection": "Nova Assure",
+        "folder": "Events and Exceptions",
+        "name": "Get Status & Exceptions for a Single Asset",
+        "method": "GET",
+        "hasBody": false
+      },
+      {
+        "endpoint": "api/asset-status/exceptions",
+        "collection": "Nova Assure",
+        "folder": "Events and Exceptions",
+        "name": "Get All Exceptions for the Authenticated User's Customer",
+        "method": "GET",
+        "hasBody": false
+      },
+      {
+        "endpoint": "api/devices/status",
+        "collection": "Nova Assure",
+        "folder": "Remote Device Management",
+        "name": "Get Status",
+        "method": "POST",
+        "hasBody": true
+      },
+      {
+        "endpoint": "api/exception",
+        "collection": "Nova Assure",
+        "folder": "Events and Exceptions",
+        "name": "List All Exceptions",
+        "method": "GET",
+        "hasBody": false
+      },
+      {
+        "endpoint": "api/exception",
+        "collection": "Nova Assure",
+        "folder": "Events and Exceptions",
+        "name": "With Date range",
+        "method": "GET",
+        "hasBody": false
+      },
+      {
+        "endpoint": "api/exception/{id}",
+        "collection": "Nova Assure",
+        "folder": "Events and Exceptions",
+        "name": "Get Exceptions by Id",
+        "method": "GET",
+        "hasBody": false
+      },
+      {
+        "endpoint": "api/v1/tutorial/status",
+        "collection": "Nova Assure",
+        "folder": "Tutorial",
+        "name": "Check tutorial status",
+        "method": "GET",
+        "hasBody": false
+      },
+      {
+        "endpoint": "api/activity/events/list",
+        "collection": "Nova Assure",
+        "folder": "Activity",
+        "name": "Event List Dropdown",
+        "method": "GET",
+        "hasBody": false
+      },
+      {
+        "endpoint": "api/alerts/events",
+        "collection": "Nova Assure",
+        "folder": "Alerts",
+        "name": "Events",
+        "method": "GET",
+        "hasBody": false
+      },
+      {
+        "endpoint": "api/tracking/dnp/latest-gps-event/{id}",
+        "collection": "Nova Assure",
+        "folder": "TrackingV1 / DNP3 Generator",
+        "name": "Fetch latest GPS Event By asset Id",
+        "method": "GET",
+        "hasBody": false
+      },
+      {
+        "endpoint": "api/admin/organizations/changeOrgStatus/{id}",
+        "collection": "Nova Assure",
+        "folder": "Org Revamp",
+        "name": "changeOrgStatus/5",
+        "method": "PUT",
+        "hasBody": false
+      },
+      {
+        "endpoint": "api/tracking/dnp/gps-events/{id}",
+        "collection": "Nova Assure",
+        "folder": "DNP3",
+        "name": "Get GpsEvents",
+        "method": "GET",
+        "hasBody": false
+      },
+      {
+        "endpoint": "api/view/status/{id}",
+        "collection": "Nova Assure",
+        "folder": "Filters",
+        "name": "Update the Default View",
+        "method": "PUT",
+        "hasBody": false
+      },
+      {
+        "endpoint": "events/loadLast",
+        "collection": "Nova Assure",
+        "folder": "Activity",
+        "name": "Get Old Activity",
+        "method": "GET",
+        "hasBody": false
+      }
+    ],
+    "pageObjects": [],
+    "testngSuites": [
+      {
+        "capability": "Status & Exceptions",
+        "file": "testng-api.xml",
+        "suiteName": "NovaAssure API Test Suite"
+      },
+      {
+        "capability": "Status & Exceptions",
+        "file": "testng-tracking-regression.xml",
+        "suiteName": "NovaAssure Tracking Page Regression Suite"
+      },
+      {
+        "capability": "Status & Exceptions",
+        "file": "testng-ui.xml",
+        "suiteName": "NovaAssure UI Test Suite"
+      }
+    ],
+    "frameworkDefaults": [
+      {
+        "name": "BaseApiTest",
+        "file": "src/main/java/com/dits/novaassure/api/BaseApiTest.java",
+        "useFor": "REST Assured authentication and doGet/doPost/doPut/doDelete helpers"
+      }
+    ]
+  },
+  "missingCoverage": [
+    {
+      "endpoint": "api/asset-status/{id}",
+      "methods": [
+        "GET"
+      ],
+      "reason": "Postman request exists but no Java REST Assured test was found.",
+      "recommendedAction": "Generate or extend a BaseApiTest-backed REST Assured test class.",
+      "priority": "High"
+    },
+    {
+      "endpoint": "api/asset-status/exceptions",
+      "methods": [
+        "GET"
+      ],
+      "reason": "Postman request exists but no Java REST Assured test was found.",
+      "recommendedAction": "Generate or extend a BaseApiTest-backed REST Assured test class.",
+      "priority": "High"
+    },
+    {
+      "endpoint": "api/devices/status",
+      "methods": [
+        "POST"
+      ],
+      "reason": "Postman request exists but no Java REST Assured test was found.",
+      "recommendedAction": "Generate or extend a BaseApiTest-backed REST Assured test class.",
+      "priority": "Medium"
+    },
+    {
+      "endpoint": "api/exception",
+      "methods": [
+        "GET"
+      ],
+      "reason": "Postman request exists but no Java REST Assured test was found.",
+      "recommendedAction": "Generate or extend a BaseApiTest-backed REST Assured test class.",
+      "priority": "High"
+    },
+    {
+      "endpoint": "api/exception/{id}",
+      "methods": [
+        "GET"
+      ],
+      "reason": "Postman request exists but no Java REST Assured test was found.",
+      "recommendedAction": "Generate or extend a BaseApiTest-backed REST Assured test class.",
+      "priority": "High"
+    },
+    {
+      "endpoint": "api/v1/tutorial/status",
+      "methods": [
+        "GET"
+      ],
+      "reason": "Postman request exists but no Java REST Assured test was found.",
+      "recommendedAction": "Generate or extend a BaseApiTest-backed REST Assured test class.",
+      "priority": "Medium"
+    },
+    {
+      "endpoint": "api/activity/events/list",
+      "methods": [
+        "GET"
+      ],
+      "reason": "Postman request exists but no Java REST Assured test was found.",
+      "recommendedAction": "Generate or extend a BaseApiTest-backed REST Assured test class.",
+      "priority": "High"
+    },
+    {
+      "endpoint": "api/alerts/events",
+      "methods": [
+        "GET"
+      ],
+      "reason": "Postman request exists but no Java REST Assured test was found.",
+      "recommendedAction": "Generate or extend a BaseApiTest-backed REST Assured test class.",
+      "priority": "High"
+    },
+    {
+      "endpoint": "api/tracking/dnp/latest-gps-event/{id}",
+      "methods": [
+        "GET"
+      ],
+      "reason": "Postman request exists but no Java REST Assured test was found.",
+      "recommendedAction": "Generate or extend a BaseApiTest-backed REST Assured test class.",
+      "priority": "Medium"
+    },
+    {
+      "endpoint": "api/admin/organizations/changeOrgStatus/{id}",
+      "methods": [
+        "PUT"
+      ],
+      "reason": "Postman request exists but no Java REST Assured test was found.",
+      "recommendedAction": "Generate or extend a BaseApiTest-backed REST Assured test class.",
+      "priority": "Medium"
+    },
+    {
+      "endpoint": "api/tracking/dnp/gps-events/{id}",
+      "methods": [
+        "GET"
+      ],
+      "reason": "Postman request exists but no Java REST Assured test was found.",
+      "recommendedAction": "Generate or extend a BaseApiTest-backed REST Assured test class.",
+      "priority": "Medium"
+    },
+    {
+      "endpoint": "api/view/status/{id}",
+      "methods": [
+        "PUT"
+      ],
+      "reason": "Postman request exists but no Java REST Assured test was found.",
+      "recommendedAction": "Generate or extend a BaseApiTest-backed REST Assured test class.",
+      "priority": "Medium"
+    },
+    {
+      "endpoint": "events/loadLast",
+      "methods": [
+        "GET"
+      ],
+      "reason": "Postman request exists but no Java REST Assured test was found.",
+      "recommendedAction": "Generate or extend a BaseApiTest-backed REST Assured test class.",
+      "priority": "Medium"
+    }
+  ],
+  "automationPlan": {
+    "strategy": "reuse-and-generate-missing-coverage",
+    "primaryCapability": "Status & Exceptions",
+    "recommendedSuites": [
+      "testng-api.xml",
+      "testng-ui.xml",
+      "testng-tracking-regression.xml",
+      "testng-request.xml"
+    ],
+    "reuseFirst": [
+      "Use BaseApiTest for API auth and HTTP helpers.",
+      "Reuse existing REST Assured test classes when endpoint coverage exists.",
+      "Reuse existing page objects for UI verification flows.",
+      "Add only missing high-value coverage."
+    ],
+    "createApiTests": [
+      {
+        "endpoint": "api/asset-status/{id}",
+        "methods": [
+          "GET"
+        ],
+        "targetBaseClass": "BaseApiTest",
+        "suggestedClassName": "StatusExceptionsApiTest",
+        "suite": "testng-api.xml",
+        "reason": "Postman request exists but no Java REST Assured test was found."
+      },
+      {
+        "endpoint": "api/asset-status/exceptions",
+        "methods": [
+          "GET"
+        ],
+        "targetBaseClass": "BaseApiTest",
+        "suggestedClassName": "StatusExceptionsApiTest",
+        "suite": "testng-api.xml",
+        "reason": "Postman request exists but no Java REST Assured test was found."
+      },
+      {
+        "endpoint": "api/devices/status",
+        "methods": [
+          "POST"
+        ],
+        "targetBaseClass": "BaseApiTest",
+        "suggestedClassName": "StatusExceptionsApiTest",
+        "suite": "testng-api.xml",
+        "reason": "Postman request exists but no Java REST Assured test was found."
+      },
+      {
+        "endpoint": "api/exception",
+        "methods": [
+          "GET"
+        ],
+        "targetBaseClass": "BaseApiTest",
+        "suggestedClassName": "StatusExceptionsApiTest",
+        "suite": "testng-api.xml",
+        "reason": "Postman request exists but no Java REST Assured test was found."
+      },
+      {
+        "endpoint": "api/exception/{id}",
+        "methods": [
+          "GET"
+        ],
+        "targetBaseClass": "BaseApiTest",
+        "suggestedClassName": "StatusExceptionsApiTest",
+        "suite": "testng-api.xml",
+        "reason": "Postman request exists but no Java REST Assured test was found."
+      },
+      {
+        "endpoint": "api/v1/tutorial/status",
+        "methods": [
+          "GET"
+        ],
+        "targetBaseClass": "BaseApiTest",
+        "suggestedClassName": "StatusExceptionsApiTest",
+        "suite": "testng-api.xml",
+        "reason": "Postman request exists but no Java REST Assured test was found."
+      },
+      {
+        "endpoint": "api/activity/events/list",
+        "methods": [
+          "GET"
+        ],
+        "targetBaseClass": "BaseApiTest",
+        "suggestedClassName": "StatusExceptionsApiTest",
+        "suite": "testng-api.xml",
+        "reason": "Postman request exists but no Java REST Assured test was found."
+      },
+      {
+        "endpoint": "api/alerts/events",
+        "methods": [
+          "GET"
+        ],
+        "targetBaseClass": "BaseApiTest",
+        "suggestedClassName": "StatusExceptionsApiTest",
+        "suite": "testng-api.xml",
+        "reason": "Postman request exists but no Java REST Assured test was found."
+      },
+      {
+        "endpoint": "api/tracking/dnp/latest-gps-event/{id}",
+        "methods": [
+          "GET"
+        ],
+        "targetBaseClass": "BaseApiTest",
+        "suggestedClassName": "StatusExceptionsApiTest",
+        "suite": "testng-api.xml",
+        "reason": "Postman request exists but no Java REST Assured test was found."
+      },
+      {
+        "endpoint": "api/admin/organizations/changeOrgStatus/{id}",
+        "methods": [
+          "PUT"
+        ],
+        "targetBaseClass": "BaseApiTest",
+        "suggestedClassName": "StatusExceptionsApiTest",
+        "suite": "testng-api.xml",
+        "reason": "Postman request exists but no Java REST Assured test was found."
+      },
+      {
+        "endpoint": "api/tracking/dnp/gps-events/{id}",
+        "methods": [
+          "GET"
+        ],
+        "targetBaseClass": "BaseApiTest",
+        "suggestedClassName": "StatusExceptionsApiTest",
+        "suite": "testng-api.xml",
+        "reason": "Postman request exists but no Java REST Assured test was found."
+      },
+      {
+        "endpoint": "api/view/status/{id}",
+        "methods": [
+          "PUT"
+        ],
+        "targetBaseClass": "BaseApiTest",
+        "suggestedClassName": "StatusExceptionsApiTest",
+        "suite": "testng-api.xml",
+        "reason": "Postman request exists but no Java REST Assured test was found."
+      }
+    ],
+    "extendExistingTests": [],
+    "uiReuse": [],
+    "riskNotes": [
+      "13 endpoint(s) have Postman coverage but no Java REST Assured coverage.",
+      "Status & Exceptions changes can affect activity feed, alerts, haul requests, assets, and fill-level regression.",
+      "Side-effect validation should include events/activity/alerts, not only HTTP status codes."
+    ],
+    "inputSource": {
+      "type": "default-status-exceptions"
+    }
+  },
+  "nextAgentHandoff": {
+    "automationEngineer": "Use automationPlan to edit or create Java/Selenium automation.",
+    "executionEngineer": "Use automationPlan.recommendedSuites to run targeted Maven/TestNG suites.",
+    "validationEngineer": "Use matchedCapabilities and riskNotes to validate side effects."
+  }
+}

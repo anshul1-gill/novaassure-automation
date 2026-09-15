@@ -7,6 +7,7 @@ import java.nio.file.Paths;
 import java.util.Calendar;
 import java.util.Date;
 
+import com.dits.novaassure.jira.JiraExecutionPublisher;
 import com.dits.novaassure.utilities.ScreenshotUtils;
 import com.dits.novaassure.driverfactory.DriverFactory;
 
@@ -55,6 +56,7 @@ public class ExtentReportListener implements ITestListener {
     public synchronized void onFinish(ITestContext context) {
         System.out.println("Test Suite is ending!");
         extent.flush();
+        JiraExecutionPublisher.publishRunReport();
         test.remove();
     }
 
@@ -81,6 +83,7 @@ public class ExtentReportListener implements ITestListener {
         System.out.println(methodName + " passed!");
         test.get().pass("Test passed");
         test.get().getModel().setEndTime(getTime(result.getEndMillis()));
+        JiraExecutionPublisher.publishSuccess(result);
     }
 
     @Override
@@ -98,10 +101,11 @@ public class ExtentReportListener implements ITestListener {
             test.get().fail(throwable);
         }
 
+        String screenshotPath = null;
         try {
             org.openqa.selenium.WebDriver driver = DriverFactory.getDriver();
             if (driver != null) {
-                String screenshotPath = ScreenshotUtils.captureScreenshot(
+                screenshotPath = ScreenshotUtils.captureScreenshot(
                         driver, result.getMethod().getMethodName());
                 if (screenshotPath != null) {
                     test.get().addScreenCaptureFromPath(screenshotPath);
@@ -114,12 +118,14 @@ public class ExtentReportListener implements ITestListener {
         }
 
         test.get().getModel().setEndTime(getTime(result.getEndMillis()));
+        JiraExecutionPublisher.publishFailure(result, screenshotPath);
     }
 
     public synchronized void onTestSkipped(ITestResult result) {
         System.out.println(result.getMethod().getMethodName() + " skipped!");
         test.get().skip("Test skipped");
         test.get().getModel().setEndTime(getTime(result.getEndMillis()));
+        JiraExecutionPublisher.publishSkipped(result);
     }
 
     public synchronized void onTestFailedButWithinSuccessPercentage(ITestResult result) {

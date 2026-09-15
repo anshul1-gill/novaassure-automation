@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+    TRACKING PAGE REGRESSION SUITE
+    Run with: mvn test -DsuiteXmlFile=testng-tracking-regression.xml
+-->
+
+<suite name="NovaAssure Tracking Page Regression Suite" verbose="1">
+
+    <listeners>
+        <listener class-name="com.dits.novaassure.listener.ExtentReportListener"/>
+    </listeners>
+
+    <test name="Tracking Page Regression Tests">
+        <classes>
+            <class name="com.dits.novaassure.TrackingPage.tests.TrackingPageFiltersTest"/>
+            <class name="com.dits.novaassure.TrackingPage.tests.IndividualTrackingPage"/>
+            <class name="com.dits.novaassure.TrackingPage.tests.DevicePannelFilters"/>
+            <class name="com.dits.novaassure.TrackingPage.tests.DynamicMonitoringFiltersTest"/>
+            <class name="com.dits.novaassure.TrackingPage.tests.TrackingDNPFilters"/>
+            <class name="com.dits.novaassure.TrackingPage.tests.CampusTrackingFilters"/>
+        </classes>
+    </test>
+
+</suite>

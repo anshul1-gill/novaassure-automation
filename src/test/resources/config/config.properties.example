@@ -9,3 +9,6 @@ smtp.password=replace-with-smtp-password
 # Optional: Remote WebDriver endpoint (for Docker/Selenium Grid)
 # Example: http://localhost:4444  OR  http://selenium:4444/wd/hub
 selenium.remoteUrl=
+
+# Optional: Jira Phase 1 integration
+

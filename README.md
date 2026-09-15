@@ -23,6 +23,10 @@ The above command runs the default `testng-all.xml` suite.
 - `testng-ui.xml` - UI test suite
 - `src/test/resources/config/config.properties.example` - sample runtime configuration
 - `reports/TestExecutionReport.html` - Execution report generated after test run
+- `docs/AUTOMATION_STANDARDS.md` - framework authoring standards
+- `docs/STORY_TO_TEST_GUIDE.md` - Jira story to automation workflow
+- `docs/REUSE_RULES.md` - shared code placement rules
+- `docs/MODULE_COMPLETION_TEMPLATE.md` - standard module QA coverage output template
 
 ## Quick Start
 
@@ -64,6 +68,11 @@ mvn clean test -Durl=https://fleet.your-environment.com/ -Demail=user@example.co
 - `-Dheadless`
 - `-Dapi.baseUrl`
 - `-Dsmtp.password`
+- `-Djira.enabled`
+- `-Djira.baseUrl`
+- `-Djira.email`
+- `-Djira.apiToken`
+- `-Djira.issueKey`
 - `-Dconfig.file=/absolute/path/to/config.properties`
 
 ### Environment Variable Support
@@ -75,6 +84,11 @@ mvn clean test -Durl=https://fleet.your-environment.com/ -Demail=user@example.co
 - `NOVAASSURE_HEADLESS`
 - `NOVAASSURE_API_BASE_URL`
 - `NOVAASSURE_SMTP_PASSWORD`
+- `NOVAASSURE_JIRA_ENABLED`
+- `NOVAASSURE_JIRA_BASE_URL`
+- `NOVAASSURE_JIRA_EMAIL`
+- `NOVAASSURE_JIRA_API_TOKEN`
+- `NOVAASSURE_JIRA_ISSUE_KEY`
 - `NOVAASSURE_CONFIG_FILE`
 
 ### Optional `.env` (Local Only)
@@ -122,6 +136,34 @@ After execution, reports are available at:
 - `reports/TestExecutionReport.html`
 - `target/surefire-reports/`
 - `test-output/`
+
+## Authoring Standards
+
+For new automation work, use the repo standards:
+
+- `docs/AUTOMATION_STANDARDS.md`
+- `docs/STORY_TO_TEST_GUIDE.md`
+- `docs/REUSE_RULES.md`
+- `docs/MODULE_COMPLETION_TEMPLATE.md`
+
+These documents define how new Jira stories should be converted into tests, how to keep the same code architecture, and when to reuse logic through page objects, utilities, or constants.
+
+## Jira Integration
+
+Phase 1 Jira integration is optional and disabled by default.
+
+Current Phase 1 capabilities:
+
+- publish per-test result comments to a Jira issue
+- attach failure screenshots
+- attach the final Extent report at suite finish
+
+Ways to map a test to Jira:
+
+- set a global `jira.issueKey` in config for the whole run
+- or annotate a test class/method with `@JiraIssue("PROJECT-123")`
+
+When `jira.enabled=true`, the listener publishes through Jira automatically after each test result.
 
 ## Docker (One-Command Execution)
 

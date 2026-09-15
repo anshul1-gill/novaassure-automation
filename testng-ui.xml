@@ -39,4 +39,26 @@
         </classes>
     </test>
 
+    <test name="Tracking Page Tests">
+        <classes>
+            <class name="com.dits.novaassure.TrackingPage.tests.TrackingPageFiltersTest"/>
+            <class name="com.dits.novaassure.TrackingPage.tests.DynamicMonitoringFiltersTest"/>
+            <class name="com.dits.novaassure.TrackingPage.tests.DevicePannelFilters"/>
+            <class name="com.dits.novaassure.TrackingPage.tests.TrackingDNPFilters"/>
+            <class name="com.dits.novaassure.TrackingPage.tests.CampusTrackingFilters"/>
+        </classes>
+    </test>
+
+    <test name="Request Module Tests">
+        <classes>
+            <class name="com.dits.novaassure.request.tests.RequestPageTest"/>
+        </classes>
+    </test>
+
+    <test name="Reports Module Tests">
+        <classes>
+            <class name="com.dits.novaassure.ReportsModule.ReportsTest"/>
+        </classes>
+    </test>
+
 </suite>

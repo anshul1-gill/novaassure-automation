@@ -1,0 +1,60 @@
+--- src/main/java/com/dits/novaassure/pages/AdminUserRevamp.java
++++ src/main/java/com/dits/novaassure/pages/AdminUserRevamp.java
+@@ -53,6 +53,10 @@
+     // Buttons
+     private By btnSubmit = By.xpath("//button[@type='submit' or .//span[normalize-space()='Add'] or .//span[normalize-space()='Save']]");
+     
++    // TOAST (success / error)
++    private By toastSuccess = By.xpath("//div[contains(@class,'p-toast-message-success')]");
++    private By toastError = By.xpath("//div[contains(@class,'p-toast-message-error')]");
++
+     // File upload
+     private By fileProfilePic = By.xpath("//input[@type='file' and @accept='image/*']");
+ 
+@@ -104,6 +108,39 @@
+             return false;
+         }
+     }
++
++    public boolean isSuccessMessageDisplayed() {
++        try {
++            WebDriverWait shortWait = new WebDriverWait(driver, Duration.ofSeconds(Constants.SHORT_WAIT));
++            return shortWait.until(
++                    ExpectedConditions.visibilityOfElementLocated(toastSuccess)).isDisplayed();
++        } catch (Exception e) {
++            return false;
++        }
++    }
++
++    public boolean isErrorMessageDisplayed() {
++        try {
++            WebDriverWait shortWait = new WebDriverWait(driver, Duration.ofSeconds(Constants.SHORT_WAIT));
++            return shortWait.until(
++                    ExpectedConditions.visibilityOfElementLocated(toastError)).isDisplayed();
++        } catch (Exception e) {
++            return false;
++        }
++    }
++
++    public String getErrorMessageText() {
++        try {
++            return driver.findElement(toastError).getText();
++        } catch (Exception e) {
++            return "No error text found in toast";
++        }
++    }
++
++    public void dumpInvalidFields() {
++        java.util.List<WebElement> invalidFields = driver.findElements(By.xpath("//*[contains(@class, 'ng-invalid') and not(self::form)]"));
++        System.out.println("Invalid fields count: " + invalidFields.size());
++        for (WebElement el : invalidFields) {
++            String tagName = el.getTagName();
++            String name = el.getAttribute("name");
++            String id = el.getAttribute("id");
++            String placeholder = el.getAttribute("placeholder");
++            String text = el.getText();
++            System.out.println("Invalid field: tag=" + tagName + ", name=" + name + ", id=" + id + ", placeholder=" + placeholder + ", text(snippet)=" + (text.length() > 30 ? text.substring(0, 30) : text));
++        }
++    }
+ 
+     public void fillUserInformation(String firstName, String lastName, String email) {

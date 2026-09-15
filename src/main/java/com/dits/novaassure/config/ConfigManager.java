@@ -42,6 +42,15 @@ public final class ConfigManager {
         ENV_MAPPING.put("smtp.password", "NOVAASSURE_SMTP_PASSWORD");
         // When set, UI tests will use RemoteWebDriver (Selenium Grid/Standalone container)
         ENV_MAPPING.put("selenium.remoteUrl", "NOVAASSURE_SELENIUM_REMOTE_URL");
+        ENV_MAPPING.put("jira.enabled", "NOVAASSURE_JIRA_ENABLED");
+        ENV_MAPPING.put("jira.baseUrl", "NOVAASSURE_JIRA_BASE_URL");
+        ENV_MAPPING.put("jira.email", "NOVAASSURE_JIRA_EMAIL");
+        ENV_MAPPING.put("jira.apiToken", "NOVAASSURE_JIRA_API_TOKEN");
+        ENV_MAPPING.put("jira.issueKey", "NOVAASSURE_JIRA_ISSUE_KEY");
+        ENV_MAPPING.put("jira.projectKey", "NOVAASSURE_JIRA_PROJECT_KEY");
+        ENV_MAPPING.put("jira.jql", "NOVAASSURE_JIRA_JQL");
+        ENV_MAPPING.put("jira.attachReport", "NOVAASSURE_JIRA_ATTACH_REPORT");
+        ENV_MAPPING.put("jira.attachScreenshotOnFailure", "NOVAASSURE_JIRA_ATTACH_SCREENSHOT_ON_FAILURE");
     }
 
     private ConfigManager() {
@@ -117,6 +126,9 @@ public final class ConfigManager {
     private static void applyDefaults(Properties properties) {
         properties.putIfAbsent("browser", "chrome");
         properties.putIfAbsent("headless", "false");
+        properties.putIfAbsent("jira.enabled", "false");
+        properties.putIfAbsent("jira.attachReport", "true");
+        properties.putIfAbsent("jira.attachScreenshotOnFailure", "true");
     }
 
     private static String firstNonBlank(String... values) {

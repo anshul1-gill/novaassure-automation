@@ -34,10 +34,21 @@
 
     <test name="UI - Customer Assets Tests">
         <classes>
-            <class name="com.dits.novaassure.CSAssets.tests.AddAssetsFixed"/>
-            <class name="com.dits.novaassure.CSAssets.tests.AddAssetsMobile"/>
-            <class name="com.dits.novaassure.CSAssets.tests.AddAssetsVehicle"/>
+            <class name="com.dits.novaassure.CSAssets.tests.CrudFixed"/>
+            <class name="com.dits.novaassure.CSAssets.tests.CrudMobile"/>
+            <class name="com.dits.novaassure.CSAssets.tests.CrudVehicle"/>
+            <class name="com.dits.novaassure.CSAssets.tests.AddAsset"/>
             <class name="com.dits.novaassure.CSAssets.tests.AssetsListingPageTest"/>
+        </classes>
+    </test>
+
+    <test name="UI - Tracking Page Tests">
+        <classes>
+            <class name="com.dits.novaassure.TrackingPage.tests.TrackingPageFiltersTest"/>
+            <class name="com.dits.novaassure.TrackingPage.tests.DynamicMonitoringFiltersTest"/>
+            <class name="com.dits.novaassure.TrackingPage.tests.DevicePannelFilters"/>
+            <class name="com.dits.novaassure.TrackingPage.tests.TrackingDNPFilters"/>
+            <class name="com.dits.novaassure.TrackingPage.tests.CampusTrackingFilters"/>
         </classes>
     </test>
 

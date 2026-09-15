@@ -25,7 +25,11 @@ public class ElementUtils {
     private By activeDropdownPanel = By.xpath(
             "//div[contains(@class,'p-dropdown-panel') and not(contains(@style,'display: none'))]");
     private By activeMultiSelectPanel = By.xpath(
-            "//div[contains(@class,'p-multiselect-panel') and not(contains(@style,'display: none'))]");
+            "//div[(contains(@class,'p-multiselect-panel') or contains(@class,'p-multiselect-overlay'))"
+                    + " and not(contains(@style,'display: none'))]"
+                    + " | //ul[@role='listbox' and @aria-multiselectable='true'"
+                    + " and contains(@class,'p-multiselect-items')"
+                    + " and not(contains(@style,'display: none'))]");
 
     public ElementUtils(WebDriver driver) {
         this.driver = driver;
@@ -51,12 +55,13 @@ public class ElementUtils {
 
     // Clear field and type text
     public void doSendKeysWithClear(By locator, String text) {
-        if (text == null || text.isEmpty()) return;
         try {
             WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
             scrollToElement(element);
             element.clear();
-            element.sendKeys(text);
+            if (text != null && !text.isEmpty()) {
+                element.sendKeys(text);
+            }
         } catch (Exception e) {
             System.out.println("doSendKeysWithClear failed for: " + locator + " — " + e.getMessage());
         }
@@ -615,6 +620,93 @@ public class ElementUtils {
         throw new IllegalStateException("Unable to select first available multiselect option");
     }
 
+    public List<String> selectFirstNAvailablePrimeNGMultiSelectOptions(By multiSelectLocator, int count)
+            throws InterruptedException {
+        List<String> selected = new ArrayList<>();
+        if (count <= 0) {
+            return selected;
+        }
+
+        for (int attempt = 1; attempt <= 3; attempt++) {
+            try {
+                String beforeText = "";
+                try {
+                    beforeText = getPrimeNGMultiSelectSelectedText(multiSelectLocator);
+                } catch (Exception ignored) {
+                }
+                WebElement panel = openMultiSelectPanel(multiSelectLocator);
+                if (isPrimeNGNoResultsMessage(findPrimeNGMultiSelectEmptyMessage(panel))) {
+                    closePrimeNGMultiSelectAndMoveNext();
+                    return selected;
+                }
+
+                while (selected.size() < count) {
+                    WebElement livePanel = getActiveMultiSelectPanel();
+                    if (livePanel == null) {
+                        livePanel = panel;
+                    }
+
+                    List<WebElement> options = livePanel.findElements(By.xpath(
+                            ".//*[ (self::li or self::div)"
+                                    + " and contains(concat(' ', normalize-space(@class), ' '), ' p-multiselect-item ')"
+                                    + " and not(contains(concat(' ', normalize-space(@class), ' '), ' p-disabled ')) ]"));
+
+                    WebElement candidate = null;
+                    for (WebElement option : options) {
+                        try {
+                            if (!option.isDisplayed()) {
+                                continue;
+                            }
+                            if (!isMultiSelectOptionSelected(option)) {
+                                candidate = option;
+                                break;
+                            }
+                        } catch (Exception ignored) {
+                        }
+                    }
+
+                    if (candidate == null) {
+                        break;
+                    }
+
+                    String optionText = getOptionText(candidate);
+                    clickMultiSelectOption(candidate);
+                    if (!waitForMultiSelectOptionSelection(optionText)) {
+                        // Fallback: click the entire option row (some templates don't toggle via checkbox click).
+                        try {
+                            doClickWeBElement(candidate);
+                        } catch (Exception ignored) {
+                        }
+                        if (!waitForMultiSelectOptionSelection(optionText)) {
+                            break;
+                        }
+                    }
+
+                    selected.add(optionText);
+                }
+
+                closeMultiSelectPanel();
+                Thread.sleep(500);
+                try {
+                    String afterText = getPrimeNGMultiSelectSelectedText(multiSelectLocator);
+                    System.out.println("MultiSelect selection: before='" + beforeText + "' after='" + afterText
+                            + "' picked=" + selected);
+                } catch (Exception ignored) {
+                }
+                return selected;
+            } catch (Exception e) {
+                try {
+                    closeMultiSelectPanel();
+                } catch (Exception ignored) {
+                }
+                pressEscapeKey();
+                Thread.sleep(300);
+            }
+        }
+
+        throw new IllegalStateException("Unable to select " + count + " multiselect option(s)");
+    }
+
     public void selectPrimeNGMultiSelectOption(By multiSelectLocator, String optionText) throws InterruptedException {
         if (optionText == null || optionText.isBlank()) {
             return;
@@ -623,6 +715,7 @@ public class ElementUtils {
         for (int attempt = 1; attempt <= 3; attempt++) {
             try {
                 WebElement panel = openMultiSelectPanel(multiSelectLocator);
+                typeIntoMultiSelectFilterIfPresent(panel, optionText);
                 if (isPrimeNGNoResultsMessage(findPrimeNGMultiSelectEmptyMessage(panel))) {
                     closePrimeNGMultiSelectAndMoveNext();
                     System.out.println("Multiselect shows 'No results found' — skipping selection and moving to next field.");
@@ -1041,11 +1134,20 @@ public class ElementUtils {
     private WebElement findMatchingMultiSelectOption(WebElement panel, String optionText) {
         String normalizedOptionText = optionText.trim().toLowerCase();
         List<WebElement> options = panel.findElements(By.xpath(
-                ".//*[ (self::li or self::div) and contains(@class,'p-multiselect-item')"
-                        + " and not(contains(@class,'p-disabled')) ]"));
+                ".//*[ (self::li or self::div)"
+                        + " and contains(concat(' ', normalize-space(@class), ' '), ' p-multiselect-item ')"
+                        + " and not(contains(concat(' ', normalize-space(@class), ' '), ' p-disabled ')) ]"));
         WebElement partialMatch = null;
 
         for (WebElement candidate : options) {
+            try {
+                if (!candidate.isDisplayed()) {
+                    continue;
+                }
+            } catch (Exception ignored) {
+                continue;
+            }
+
             String candidateText = getOptionText(candidate).trim();
             String ariaLabel = getAttributeValue(candidate, "aria-label").trim();
             String normalizedCandidateText = candidateText.toLowerCase();
@@ -1074,8 +1176,9 @@ public class ElementUtils {
     private WebElement findFirstVisibleMultiSelectOption(WebElement panel, String searchText) {
         String normalizedSearch = searchText == null ? "" : searchText.trim().toLowerCase();
         List<WebElement> options = panel.findElements(By.xpath(
-                ".//*[ (self::li or self::div) and contains(@class,'p-multiselect-item')"
-                        + " and not(contains(@class,'p-disabled')) ]"));
+                ".//*[ (self::li or self::div)"
+                        + " and contains(concat(' ', normalize-space(@class), ' '), ' p-multiselect-item ')"
+                        + " and not(contains(concat(' ', normalize-space(@class), ' '), ' p-disabled ')) ]"));
         WebElement firstVisible = null;
         for (WebElement candidate : options) {
             if (!candidate.isDisplayed()) {
@@ -1124,16 +1227,24 @@ public class ElementUtils {
             }
 
             String optionClasses = getAttributeValue(option, "class").toLowerCase();
-            if (optionClasses.contains("p-highlight")) {
-                return true;
+            if (optionClasses.contains("p-highlight") || optionClasses.contains("p-focus")) {
+                // p-focus sometimes accompanies selection in certain PrimeNG templates
+                // but we should be careful. Usually p-highlight is the key.
+                if (optionClasses.contains("p-highlight")) return true;
             }
 
-            List<WebElement> checkedBoxes = option.findElements(By.xpath(
+            // Check for any checked checkbox or highlighted box within the option
+            List<WebElement> checkIndicators = option.findElements(By.xpath(
                     ".//*[contains(@class,'p-checkbox-box') and contains(@class,'p-highlight')]"
-                            + " | .//input[@type='checkbox' and (@checked or @aria-checked='true')]"));
-            for (WebElement checkedBox : checkedBoxes) {
-                if (checkedBox.isDisplayed()) {
-                    return true;
+                            + " | .//*[@role='checkbox' and (@aria-checked='true' or @aria-checked='mixed')]"
+                            + " | .//input[@type='checkbox' and (@checked or @aria-checked='true')]"
+                            + " | .//*[contains(@class,'p-checkbox-icon') and (contains(@class,'pi-check') or contains(@class,'p-icon'))]"));
+            for (WebElement indicator : checkIndicators) {
+                try {
+                    if (indicator.isDisplayed()) {
+                        return true;
+                    }
+                } catch (Exception ignored) {
                 }
             }
         } catch (Exception ignored) {
@@ -1163,23 +1274,57 @@ public class ElementUtils {
     }
 
     private WebElement waitForActiveMultiSelectPanel() {
-        return wait.until(driver -> getActiveMultiSelectPanel());
+        return wait.until(driver -> {
+            WebElement panel = getActiveMultiSelectPanel();
+            if (panel != null) {
+                return panel;
+            }
+            // Fallback: some PrimeNG versions render the live options directly in the listbox.
+            List<WebElement> visibleListboxes = driver.findElements(By.xpath(
+                    "//ul[@role='listbox' and @aria-multiselectable='true'"
+                            + " and contains(@class,'p-multiselect-items')]"));
+            for (int index = visibleListboxes.size() - 1; index >= 0; index--) {
+                WebElement listbox = visibleListboxes.get(index);
+                try {
+                    if (!listbox.isDisplayed()) {
+                        continue;
+                    }
+                    WebElement container = listbox.findElement(By.xpath(
+                            "./ancestor::div[contains(@class,'p-multiselect-panel')"
+                                    + " or contains(@class,'p-multiselect-overlay')"
+                                    + " or contains(@class,'p-overlay')"
+                                    + " or contains(@class,'p-overlay-content')][1]"));
+                    if (container != null && container.isDisplayed()) {
+                        return container;
+                    }
+                } catch (Exception ignored) {
+                }
+                return listbox;
+            }
+            return null;
+        });
     }
 
     private WebElement openMultiSelectPanel(By multiSelectLocator) {
-        WebElement activePanel = getActiveMultiSelectPanel();
-        if (activePanel != null) {
-            return activePanel;
-        }
-
         WebElement multiSelect = waitForInteractableElement(multiSelectLocator);
         if (multiSelect == null) {
             safeClick(multiSelectLocator);
             return waitForActiveMultiSelectPanel();
         }
 
+        if (!isMultiSelectExpanded(multiSelect)) {
+            try {
+                if (getActiveMultiSelectPanel() != null) {
+                    closeMultiSelectPanel();
+                }
+            } catch (Exception ignored) {
+            }
+        }
+
         WebElement clickTarget = findMultiSelectOpenTarget(multiSelect);
-        doClickWeBElement(clickTarget != null ? clickTarget : multiSelect);
+        if (!isMultiSelectExpanded(multiSelect)) {
+            doClickWeBElement(clickTarget != null ? clickTarget : multiSelect);
+        }
         WebElement panel = waitForActiveMultiSelectPanel();
         try {
             Thread.sleep(350);
@@ -1232,7 +1377,8 @@ public class ElementUtils {
 
     private WebElement getActiveMultiSelectPanel() {
         List<WebElement> panels = driver.findElements(activeMultiSelectPanel);
-        for (WebElement panel : panels) {
+        for (int index = panels.size() - 1; index >= 0; index--) {
+            WebElement panel = panels.get(index);
             try {
                 if (panel.isDisplayed()) {
                     return panel;
@@ -1341,6 +1487,50 @@ public class ElementUtils {
         });
     }
 
+    private boolean isMultiSelectExpanded(WebElement multiSelect) {
+        if (multiSelect == null) {
+            return false;
+        }
+
+        try {
+            String ariaExpanded = getAttributeValue(multiSelect, "aria-expanded");
+            if ("true".equalsIgnoreCase(ariaExpanded)) {
+                return true;
+            }
+
+            List<WebElement> expandableNodes = multiSelect.findElements(By.xpath(".//*[@aria-expanded]"));
+            for (WebElement node : expandableNodes) {
+                try {
+                    if ("true".equalsIgnoreCase(node.getAttribute("aria-expanded"))) {
+                        return true;
+                    }
+                } catch (Exception ignored) {
+                }
+            }
+        } catch (Exception ignored) {
+        }
+
+        return false;
+    }
+
+    private void typeIntoMultiSelectFilterIfPresent(WebElement panel, String value) throws InterruptedException {
+        if (panel == null || value == null || value.isBlank()) {
+            return;
+        }
+
+        try {
+            List<WebElement> filterInputs = panel.findElements(By.xpath(".//input[contains(@class,'p-multiselect-filter')]"));
+            for (WebElement filterInput : filterInputs) {
+                if (!filterInput.isDisplayed()) {
+                    continue;
+                }
+                clearAndTypeFilter(filterInput, value);
+                return;
+            }
+        } catch (Exception ignored) {
+        }
+    }
+
     private boolean isVisible(By locator) {
         if (locator == null) {
             return false;
@@ -1388,43 +1578,49 @@ public class ElementUtils {
     private void clickMultiSelectOption(WebElement option) throws InterruptedException {
         scrollToElement(option);
 
+        // Try clicking the checkbox box first, as it's the most reliable toggle for most PrimeNG versions
+        try {
+            List<WebElement> checkboxBoxes = option.findElements(By.xpath(
+                    ".//*[@role='checkbox'] | .//*[contains(@class,'p-checkbox-box')]"));
+            for (WebElement box : checkboxBoxes) {
+                if (box.isDisplayed()) {
+                    doClickWeBElement(box);
+                    Thread.sleep(Constants.Waits.BRIEF);
+                    if (isMultiSelectOptionSelected(option)) return;
+                }
+            }
+        } catch (Exception ignored) {
+        }
+
+        // Fallback 1: Click the entire option element
         try {
             doClickWeBElement(option);
-            Thread.sleep(300);
-            return;
+            Thread.sleep(Constants.Waits.BRIEF);
+            if (isMultiSelectOptionSelected(option)) return;
         } catch (Exception ignored) {
         }
 
+        // Fallback 2: JS Click
         try {
-            new Actions(driver).moveToElement(option).click().perform();
-            Thread.sleep(300);
-            return;
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", option);
+            Thread.sleep(Constants.Waits.BRIEF);
         } catch (Exception ignored) {
         }
-
-        List<WebElement> checkboxTargets = option.findElements(By.xpath(
-                ".//div[contains(@class,'p-checkbox-box')]"
-                        + " | .//div[contains(@class,'p-checkbox')]"
-                        + " | .//span[contains(@class,'ng-star-inserted') and normalize-space()]"
-                        + " | .//span[normalize-space()]"
-                        + " | .//div[normalize-space()]"));
-        for (WebElement checkboxTarget : checkboxTargets) {
-            if (!checkboxTarget.isDisplayed()) {
-                continue;
-            }
-            try {
-                doClickWeBElement(checkboxTarget);
-                Thread.sleep(300);
-                return;
-            } catch (Exception ignored) {
-            }
-        }
-
-        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", option);
-        Thread.sleep(300);
     }
 
     private void closeMultiSelectPanel() throws InterruptedException {
+        // Prefer clicking outside/Tab to close; ESC can sometimes bubble and close parent sidebars.
+        try {
+            pressTabKey();
+        } catch (Exception ignored) {
+        }
+        try {
+            wait.until(driver -> isAllPanelsClosed(activeMultiSelectPanel));
+            Thread.sleep(200);
+            return;
+        } catch (Exception ignored) {
+        }
+
         pressEscapeKey();
         Thread.sleep(300);
         wait.until(driver -> isAllPanelsClosed(activeMultiSelectPanel));

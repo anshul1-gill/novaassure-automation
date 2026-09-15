@@ -24,10 +24,11 @@ public class CustomerRevamp {
 
     // ===== Sidebar Navigation =====
     private By lnkCustomersRevamping = By.xpath(
-            "//span[normalize-space()='Customer Revamp' or normalize-space()='Customers Revamping']");
+            "//span[normalize-space()='Customer Revamp' or normalize-space()='Customers']");
 
     // ===== Customers List Page =====
-    private By btnAddCustomer = By.xpath("//span[contains(@class, 'p-button-label') and text()='Customer']/parent::button");
+    private By btnAddCustomer = By
+            .xpath("//span[contains(@class, 'p-button-label') and text()='Customer']/parent::button");
     private By firstCustomerRow = By.xpath("(//tr[contains(@class,'p-selectable-row')])[1]");
     private By inputSearchCustomers = By.xpath("//input[contains(@placeholder,'Search customers')]");
     private By btnExport = By.xpath(
@@ -107,14 +108,19 @@ public class CustomerRevamp {
     private By dropdownTimezone = By.xpath("//label[contains(text(),'Timezone')]/following-sibling::p-dropdown");
     private By dropdownTimeFormat = By.xpath("//label[contains(text(),'Time Format')]/following-sibling::p-dropdown");
     private By dropdownMapType = By.xpath("//label[contains(text(),'Map Type')]/following-sibling::p-dropdown");
-    private By dropdownAssetType = By.xpath("//label[contains(text(),'Default Asset Type')]/following-sibling::p-dropdown");
-    private By dropdownAssetTypePlaceholder = By.xpath("//span[contains(@class,'p-dropdown-label') and normalize-space()='Select Default Asset Type']");
+    private By dropdownAssetType = By
+            .xpath("//label[contains(text(),'Default Asset Type')]/following-sibling::p-dropdown");
+    private By dropdownAssetTypePlaceholder = By
+            .xpath("//span[contains(@class,'p-dropdown-label') and normalize-space()='Select Default Asset Type']");
 
     private By dropdownRetention = By.xpath("//label[contains(text(),'Retention')]/following-sibling::p-dropdown");
-    private By inputGraceSpeed = By.xpath("//label[contains(text(),'Grace Speed')]/following-sibling::p-inputnumber//input");
-    private By inputMapRefresh = By.xpath("//label[contains(text(),'Map Refresh')]/following-sibling::p-inputnumber//input");
+    private By inputGraceSpeed = By
+            .xpath("//label[contains(text(),'Grace Speed')]/following-sibling::p-inputnumber//input");
+    private By inputMapRefresh = By
+            .xpath("//label[contains(text(),'Map Refresh')]/following-sibling::p-inputnumber//input");
 
-    private By multiSelectSettings = By.xpath("//label[contains(text(),'Customer Settings')]/following-sibling::p-multiselect");
+    private By multiSelectSettings = By
+            .xpath("//label[contains(text(),'Customer Settings')]/following-sibling::p-multiselect");
     private By inputCustomerSettingsFilter = By.xpath("//input[contains(@class,'p-multiselect-filter')]");
     private By activeMultiSelectPanel = By.xpath(
             "//div[contains(@class,'p-multiselect-panel') and not(contains(@style,'display: none'))]");
@@ -181,6 +187,17 @@ public class CustomerRevamp {
         }
         Thread.sleep(1000);
         System.out.println("Navigated to Customers Revamping. URL: " + driver.getCurrentUrl());
+    }
+
+    public void searchCustomer(String customerName) throws InterruptedException {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(inputSearchCustomers));
+        WebElement searchInput = driver.findElement(inputSearchCustomers);
+        searchInput.click();
+        searchInput.clear();
+        searchInput.sendKeys(customerName);
+        Thread.sleep(1200);
+        wait.until(ExpectedConditions.visibilityOfElementLocated(getCustomerRowByName(customerName)));
+        System.out.println("Searched customer: '" + customerName + "'");
     }
 
     public void clickAddCustomer() throws InterruptedException {
@@ -315,6 +332,28 @@ public class CustomerRevamp {
         clickElementWithFallback(switchButton);
         Thread.sleep(2000);
         System.out.println("Clicked Switch to customer for row: " + rowIndex + ". URL: " + driver.getCurrentUrl());
+    }
+
+    public void clickSwitchToCustomerByName(String customerName) throws InterruptedException {
+        By switchButtonLocator = By.xpath(
+                "//tr[contains(@class,'p-selectable-row')][.//*[contains(translate(normalize-space(),"
+                        + "'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'), "
+                        + escapeXpathValue(customerName.trim().toLowerCase()) + ")]]"
+                        + "//a[@title='Switch']"
+                        + " | //tr[contains(@class,'p-selectable-row')][.//*[contains(translate(normalize-space(),"
+                        + "'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'), "
+                        + escapeXpathValue(customerName.trim().toLowerCase()) + ")]]"
+                        + "//button[@ptooltip='Switch to this customer']");
+
+        WebElement switchButton = wait.until(ExpectedConditions.elementToBeClickable(switchButtonLocator));
+        clickElementWithFallback(switchButton);
+        wait.until(ExpectedConditions.or(
+                ExpectedConditions.not(ExpectedConditions.urlContains("/admin")),
+                ExpectedConditions.urlContains("tracking"),
+                ExpectedConditions.urlContains("dashboard"),
+                ExpectedConditions.urlContains("customer")));
+        Thread.sleep(2000);
+        System.out.println("Clicked Switch to customer for: " + customerName + ". URL: " + driver.getCurrentUrl());
     }
 
     public void openStatusUpdateModalForCustomer(String customerName) throws InterruptedException {
@@ -574,7 +613,8 @@ public class CustomerRevamp {
     }
 
     public void selectDefaultAssetType(String assetType) throws InterruptedException {
-        if (assetType == null || assetType.isEmpty()) return;
+        if (assetType == null || assetType.isEmpty())
+            return;
         elementUtils.selectPrimeNGDropdownOption(dropdownAssetType, assetType);
     }
 
@@ -595,7 +635,8 @@ public class CustomerRevamp {
     }
 
     public void selectCustomerSettingsBySearch(String... settings) throws InterruptedException {
-        if (settings == null || settings.length == 0) return;
+        if (settings == null || settings.length == 0)
+            return;
 
         Set<String> uniqueSettings = new LinkedHashSet<>();
         for (String setting : settings) {
@@ -604,7 +645,8 @@ public class CustomerRevamp {
             }
         }
 
-        if (uniqueSettings.isEmpty()) return;
+        if (uniqueSettings.isEmpty())
+            return;
 
         try {
             for (String setting : uniqueSettings) {
@@ -657,7 +699,8 @@ public class CustomerRevamp {
     }
 
     public void uploadHeaderImage(String filePath) {
-        if (filePath == null || filePath.isEmpty()) return;
+        if (filePath == null || filePath.isEmpty())
+            return;
         try {
             WebElement fileInput = driver.findElement(inputHeaderImage);
             fileInput.sendKeys(filePath);
@@ -752,7 +795,8 @@ public class CustomerRevamp {
         }
 
         By customerByName = By.xpath(
-                "//tr[contains(@class,'p-selectable-row')]//*[normalize-space()=" + escapeXpathValue(customerName) + "]");
+                "//tr[contains(@class,'p-selectable-row')]//*[normalize-space()=" + escapeXpathValue(customerName)
+                        + "]");
 
         try {
             List<WebElement> matches = driver.findElements(customerByName);
@@ -809,7 +853,8 @@ public class CustomerRevamp {
                 WebElement dropdown = wait.until(ExpectedConditions.elementToBeClickable(multiSelectSettings));
                 clickElementWithFallback(dropdown);
                 WebElement panel = wait.until(ExpectedConditions.visibilityOfElementLocated(activeMultiSelectPanel));
-                WebElement filterInput = wait.until(ExpectedConditions.visibilityOfElementLocated(inputCustomerSettingsFilter));
+                WebElement filterInput = wait
+                        .until(ExpectedConditions.visibilityOfElementLocated(inputCustomerSettingsFilter));
                 if (panel.isDisplayed() && filterInput.isDisplayed()) {
                     Thread.sleep(300);
                     return filterInput;
@@ -831,7 +876,8 @@ public class CustomerRevamp {
 
         List<WebElement> childTargets = option.findElements(By.xpath(".//span | .//div"));
         for (WebElement childTarget : childTargets) {
-            if (!childTarget.isDisplayed()) continue;
+            if (!childTarget.isDisplayed())
+                continue;
             try {
                 elementUtils.doClickWeBElement(childTarget);
                 return;
@@ -850,6 +896,12 @@ public class CustomerRevamp {
 
     private By getCustomerRowByIndex(int rowIndex) {
         return By.xpath("(//tr[contains(@class,'p-selectable-row')])[" + rowIndex + "]");
+    }
+
+    private By getCustomerRowByName(String customerName) {
+        return By.xpath("//tr[contains(@class,'p-selectable-row')][.//*[contains(translate(normalize-space(),"
+                + "'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'), "
+                + escapeXpathValue(customerName.trim().toLowerCase()) + ")]]");
     }
 
     private WebElement getVisibleMenuOption(String optionText) {

@@ -1,0 +1,2082 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-07-04T19:58:39.896Z",
+  "rules": [
+    {
+      "capabilityId": "status-exceptions",
+      "capability": "Status & Exceptions",
+      "triggerTerms": [
+        "Status",
+        "Exceptions",
+        "Events",
+        "- test validates:\n  - request created successfully\n  - no error toast\n  - expected request status visible on Request page\n\n## API Story Mapping\n\nFor API stories, convert the story into:\n\n- endpoint under test\n- auth requirement\n- positive case assertions\n- negative case assertions\n- required reusable request setup\n- documentation update in API matrix\n\n## Acceptance Criteria To Assertions\n\nEach acceptance criterion should map to at least one assertion or one explicit documented non-automated limitation.\n\nGood example:\n\n- AC: Request page should show canceled status after update\n- Assertion:",
+        "api/activity/events/list",
+        "api/admin/organizations/changeOrgStatus/{id}",
+        "api/alerts/events",
+        "api/asset-status/{id}",
+        "api/asset-status/exceptions",
+        "api/devices/status",
+        "api/exception",
+        "api/exception/{id}",
+        "api/tracking/dnp/gps-events/{id}",
+        "api/tracking/dnp/latest-gps-event/{id}",
+        "api/v1/tutorial/status",
+        "api/view/status/{id}",
+        "events/loadLast",
+        "row.\n\n### Good Candidates For Automation Next\n\n- verify request creation actually adds/updates a row in the correct section\n- validate selected request type in the modal\n- validate request date field interaction and persistence\n- validate Notify User(s) selection behavior\n- validate confirmation dialog behavior when status changes\n- validate success toast text/content, not only absence of error toast\n- validate HAUL and MAINTENANCE column filter behavior using existing page helpers\n- validate sorting behavior for key columns\n- validate empty-state behavior when environment has no records\n- validate duplicate/rapid repeated submit handling\n\n### Lower Priority Or More Environment-Dependent\n\n- cross-user notification delivery verification\n- exact backend side effects beyond UI confirmation\n- deep date edge cases if the widget behavior is unstable across environments\n\n## Current Automated vs Pending Coverage\n\n### Automated Now\n\n-"
+      ],
+      "impactedCapabilities": [
+        "status-exceptions",
+        "activity-feed",
+        "alerts",
+        "haul-requests",
+        "assets",
+        "fill-level"
+      ],
+      "recommendedSuites": [
+        "testng-api.xml",
+        "testng-ui.xml",
+        "testng-tracking-regression.xml"
+      ],
+      "highRiskWhen": [
+        "No Java API coverage exists for a changed endpoint.",
+        "A related capability has activity, alert, exception, report, or status side effects.",
+        "A Postman request exists but no Rest Assured class exists."
+      ],
+      "coverageGaps": [
+        {
+          "endpoint": "api/activity/events/list",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/admin/organizations/changeOrgStatus/{id}",
+          "methods": [
+            "PUT"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/alerts/events",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/asset-status/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/asset-status/exceptions",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/devices/status",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/exception",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/exception/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/dnp/gps-events/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/dnp/latest-gps-event/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/v1/tutorial/status",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/view/status/{id}",
+          "methods": [
+            "PUT"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "events/loadLast",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        }
+      ]
+    },
+    {
+      "capabilityId": "activity-feed",
+      "capability": "Activity Feed",
+      "triggerTerms": [
+        "Activity",
+        "Events",
+        "api/activity/add/saved-search",
+        "api/activity/delete/saved-search/{id}",
+        "api/activity/edit/saved-search/{id}",
+        "api/activity/events/list",
+        "api/activity/list",
+        "api/activity/savedSearch-list",
+        "api/activity/vehicle-groups",
+        "api/activity/vehicles",
+        "api/alerts/events",
+        "api/asset-status/{id}",
+        "api/asset-status/exceptions",
+        "api/exception",
+        "api/exception/{id}",
+        "api/tracking/activity",
+        "api/tracking/dnp/gps-events/{id}",
+        "events/loadLast"
+      ],
+      "impactedCapabilities": [
+        "activity-feed",
+        "status-exceptions",
+        "alerts",
+        "tracking"
+      ],
+      "recommendedSuites": [
+        "testng-tracking-regression.xml",
+        "testng-ui.xml"
+      ],
+      "highRiskWhen": [
+        "No Java API coverage exists for a changed endpoint.",
+        "A related capability has activity, alert, exception, report, or status side effects.",
+        "A Postman request exists but no Rest Assured class exists."
+      ],
+      "coverageGaps": [
+        {
+          "endpoint": "api/activity/add/saved-search",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/activity/delete/saved-search/{id}",
+          "methods": [
+            "DELETE"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/activity/edit/saved-search/{id}",
+          "methods": [
+            "PUT"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/activity/events/list",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/activity/list",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/activity/savedSearch-list",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/activity/vehicle-groups",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/activity/vehicles",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/alerts/events",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/asset-status/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/asset-status/exceptions",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/exception",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/exception/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/activity",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/dnp/gps-events/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "events/loadLast",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        }
+      ]
+    },
+    {
+      "capabilityId": "alerts",
+      "capability": "Alerts",
+      "triggerTerms": [
+        "Alerts",
+        "Events",
+        "Exceptions",
+        "api/alerts",
+        "api/alerts/events",
+        "api/alerts/geofence/list",
+        "api/alerts/list",
+        "api/geofences/alerts",
+        "api/tracking/alerts",
+        "api/v1/alerts/{id}/assignments",
+        "api/v2/alerts/action-details",
+        "api/v2/alerts/list",
+        "dashboard/alerts"
+      ],
+      "impactedCapabilities": [
+        "alerts",
+        "status-exceptions",
+        "activity-feed"
+      ],
+      "recommendedSuites": [
+        "testng-api.xml",
+        "testng-ui.xml"
+      ],
+      "highRiskWhen": [
+        "No Java API coverage exists for a changed endpoint.",
+        "A related capability has activity, alert, exception, report, or status side effects.",
+        "A Postman request exists but no Rest Assured class exists."
+      ],
+      "coverageGaps": [
+        {
+          "endpoint": "api/alerts/events",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/alerts/geofence/list",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/alerts/list",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/geofences/alerts",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/alerts",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/v1/alerts/{id}/assignments",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/v2/alerts/action-details",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/v2/alerts/list",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "dashboard/alerts",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        }
+      ]
+    },
+    {
+      "capabilityId": "haul-requests",
+      "capability": "Haul Requests",
+      "triggerTerms": [
+        "Requests",
+        "Haul Requests",
+        "Tracking",
+        "- test validates:\n  - request created successfully\n  - no error toast\n  - expected request status visible on Request page\n\n## API Story Mapping\n\nFor API stories, convert the story into:\n\n- endpoint under test\n- auth requirement\n- positive case assertions\n- negative case assertions\n- required reusable request setup\n- documentation update in API matrix\n\n## Acceptance Criteria To Assertions\n\nEach acceptance criterion should map to at least one assertion or one explicit documented non-automated limitation.\n\nGood example:\n\n- AC: Request page should show canceled status after update\n- Assertion:",
+        ".\n2. Put module behavior in the page class, not directly in the test.\n3. Keep locators close to the page logic they support.\n4. Add a test class under the correct module package.\n5. Reuse existing helpers before creating new ones.\n6. Add the test to the proper TestNG suite when it is stable enough to run there.\n\n## Default Rules For New API Stories\n\nFor every new API story:\n\n1. Keep request setup and common auth handling reusable.\n2. Keep endpoint-specific assertions inside the relevant test class or a focused helper.\n3. Use environment-driven base URLs and credentials.\n4. Document coverage in",
+        "api/devices/schedule",
+        "api/dynamic-monitoring/haul-request",
+        "api/fillLevel/asset/{id}/configuration",
+        "api/fillLevel/asset/configuration",
+        "api/geofences/alerts",
+        "api/requests",
+        "api/requests/{id}",
+        "api/requests/mark-stale",
+        "api/service-locations",
+        "api/service-locations/{id}",
+        "api/tracking/graph/haul_fulfillment",
+        "api/tracking/request/{id}/HAUL",
+        "api/vehicles/list",
+        "plc/listener",
+        "records",
+        "request/{id}",
+        "row.\n\n### Good Candidates For Automation Next\n\n- verify request creation actually adds/updates a row in the correct section\n- validate selected request type in the modal\n- validate request date field interaction and persistence\n- validate Notify User(s) selection behavior\n- validate confirmation dialog behavior when status changes\n- validate success toast text/content, not only absence of error toast\n- validate HAUL and MAINTENANCE column filter behavior using existing page helpers\n- validate sorting behavior for key columns\n- validate empty-state behavior when environment has no records\n- validate duplicate/rapid repeated submit handling\n\n### Lower Priority Or More Environment-Dependent\n\n- cross-user notification delivery verification\n- exact backend side effects beyond UI confirmation\n- deep date edge cases if the widget behavior is unstable across environments\n\n## Current Automated vs Pending Coverage\n\n### Automated Now\n\n-",
+        "vehicles/search"
+      ],
+      "impactedCapabilities": [
+        "haul-requests",
+        "status-exceptions",
+        "activity-feed",
+        "assets"
+      ],
+      "recommendedSuites": [
+        "testng-request.xml",
+        "testng-tracking-regression.xml"
+      ],
+      "highRiskWhen": [
+        "No Java API coverage exists for a changed endpoint.",
+        "A related capability has activity, alert, exception, report, or status side effects.",
+        "A Postman request exists but no Rest Assured class exists."
+      ],
+      "coverageGaps": [
+        {
+          "endpoint": "api/devices/schedule",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/dynamic-monitoring/haul-request",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/fillLevel/asset/{id}/configuration",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/fillLevel/asset/configuration",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/geofences/alerts",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/requests",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/requests/{id}",
+          "methods": [
+            "DELETE",
+            "GET",
+            "PUT"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/requests/mark-stale",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/service-locations",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/service-locations/{id}",
+          "methods": [
+            "DELETE",
+            "GET",
+            "PUT"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/graph/haul_fulfillment",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/request/{id}/HAUL",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/vehicles/list",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "plc/listener",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "records",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "vehicles/search",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        }
+      ]
+    },
+    {
+      "capabilityId": "assets",
+      "capability": "Assets",
+      "triggerTerms": [
+        "Assets",
+        "Tracking",
+        "api/admin/customers",
+        "api/asset-status/{id}",
+        "api/asset-status/exceptions",
+        "api/asset-video/last",
+        "api/asset-video/options",
+        "api/asset-video/order",
+        "api/asset-video/search",
+        "api/assets",
+        "api/assets/{id}",
+        "api/assets/{id}/images",
+        "api/assets/add",
+        "api/assets/addDetails",
+        "api/assets/battery-graph/{id}",
+        "api/assets/bulk-create",
+        "api/assets/bulk-delete",
+        "api/assets/download-template",
+        "api/assets/edit/{id}",
+        "api/assets/images/{id}",
+        "api/assets/location-history/{id}",
+        "api/assets/save-search",
+        "api/assets/saved-search/{id}",
+        "api/assets/saved-searches",
+        "api/assets/tools/{id}",
+        "api/campus/floors/fixed-devices",
+        "api/compactor-config/asset",
+        "api/custom-fields/assets/bulk-edit",
+        "api/custom-fields/assets/update",
+        "api/fillLevel/asset/{id}/configuration",
+        "api/fillLevel/asset/configuration",
+        "api/fillLevel/assets-configuration",
+        "api/floor/assets/fixed",
+        "api/geofences/asset/details",
+        "api/migration/update-filters",
+        "api/tracking/asset-info",
+        "api/tracking/assets",
+        "api/tracking/clear-template/{id}",
+        "api/tracking/default-template/{id}",
+        "api/tracking/device/details",
+        "api/tracking/dnp/{id}",
+        "api/tracking/dnp/latest-gps-event/{id}",
+        "remote-device-management/assets",
+        "remote-device-management/device-configuration/{id}"
+      ],
+      "impactedCapabilities": [
+        "assets",
+        "status-exceptions",
+        "fill-level",
+        "tracking"
+      ],
+      "recommendedSuites": [
+        "testng-ui.xml",
+        "testng-tracking-regression.xml"
+      ],
+      "highRiskWhen": [
+        "No Java API coverage exists for a changed endpoint.",
+        "A related capability has activity, alert, exception, report, or status side effects.",
+        "A Postman request exists but no Rest Assured class exists."
+      ],
+      "coverageGaps": [
+        {
+          "endpoint": "api/asset-status/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/asset-status/exceptions",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/asset-video/last",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/asset-video/options",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/asset-video/order",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/asset-video/search",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/assets",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/assets/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/assets/{id}/images",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/assets/add",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/assets/addDetails",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/assets/battery-graph/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/assets/bulk-create",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/assets/bulk-delete",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/assets/download-template",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/assets/edit/{id}",
+          "methods": [
+            "PUT"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/assets/images/{id}",
+          "methods": [
+            "DELETE"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/assets/location-history/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/assets/save-search",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/assets/saved-search/{id}",
+          "methods": [
+            "DELETE",
+            "GET",
+            "PUT"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/assets/saved-searches",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/assets/tools/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/campus/floors/fixed-devices",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/compactor-config/asset",
+          "methods": [
+            "PUT"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/custom-fields/assets/bulk-edit",
+          "methods": [
+            "PUT"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/custom-fields/assets/update",
+          "methods": [
+            "PUT"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/fillLevel/asset/{id}/configuration",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/fillLevel/asset/configuration",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/fillLevel/assets-configuration",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/geofences/asset/details",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/migration/update-filters",
+          "methods": [
+            "PUT"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/asset-info",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/assets",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/clear-template/{id}",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/default-template/{id}",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/device/details",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/dnp/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/dnp/latest-gps-event/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "remote-device-management/assets",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "remote-device-management/device-configuration/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        }
+      ]
+    },
+    {
+      "capabilityId": "fill-level",
+      "capability": "Fill Level",
+      "triggerTerms": [
+        "Fill Level",
+        "Compactor",
+        "Bin",
+        "api/bin-fill-estimate/{id}",
+        "api/bin-fill-estimate/history/{id}",
+        "api/bin-fill-estimate/history/{id}/range",
+        "api/bin-fill-estimate/reset/{id}",
+        "api/bin-fill-estimate/statistics/{id}",
+        "api/compactor-config",
+        "api/compactor-config/asset",
+        "api/compactor-config/default",
+        "api/fillLevel/asset/{id}/configuration",
+        "api/fillLevel/asset/configuration",
+        "api/fillLevel/assets-configuration",
+        "api/tracking/fillLevel/{id}",
+        "api/tracking/graph/fill-level"
+      ],
+      "impactedCapabilities": [
+        "fill-level",
+        "status-exceptions",
+        "assets",
+        "compactor"
+      ],
+      "recommendedSuites": [
+        "testng-tracking-regression.xml"
+      ],
+      "highRiskWhen": [
+        "No Java API coverage exists for a changed endpoint.",
+        "A related capability has activity, alert, exception, report, or status side effects.",
+        "A Postman request exists but no Rest Assured class exists."
+      ],
+      "coverageGaps": [
+        {
+          "endpoint": "api/bin-fill-estimate/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/bin-fill-estimate/history/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/bin-fill-estimate/history/{id}/range",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/bin-fill-estimate/reset/{id}",
+          "methods": [
+            "DELETE"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/bin-fill-estimate/statistics/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/compactor-config",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/compactor-config/asset",
+          "methods": [
+            "PUT"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/compactor-config/default",
+          "methods": [
+            "PUT"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/fillLevel/asset/{id}/configuration",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/fillLevel/asset/configuration",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/fillLevel/assets-configuration",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/fillLevel/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/graph/fill-level",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        }
+      ]
+    },
+    {
+      "capabilityId": "compactor",
+      "capability": "Compactor",
+      "triggerTerms": [
+        "Compactor",
+        "Assets",
+        "api/compactor-config",
+        "api/compactor-config/asset",
+        "api/compactor-config/default",
+        "api/fillLevel/assets-configuration",
+        "api/trashCompactor",
+        "api/trashCompactor/log",
+        "api/trashCompactor/log/{id}",
+        "api/trashCompactor/threshold",
+        "api/trashCompactor/view",
+        "api/trashCompactor/view/{id}"
+      ],
+      "impactedCapabilities": [
+        "compactor",
+        "fill-level",
+        "status-exceptions",
+        "assets"
+      ],
+      "recommendedSuites": [
+        "testng-tracking-regression.xml"
+      ],
+      "highRiskWhen": [
+        "No Java API coverage exists for a changed endpoint.",
+        "A related capability has activity, alert, exception, report, or status side effects.",
+        "A Postman request exists but no Rest Assured class exists."
+      ],
+      "coverageGaps": [
+        {
+          "endpoint": "api/compactor-config",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/compactor-config/asset",
+          "methods": [
+            "PUT"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/compactor-config/default",
+          "methods": [
+            "PUT"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/fillLevel/assets-configuration",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/trashCompactor",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/trashCompactor/log",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/trashCompactor/log/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/trashCompactor/threshold",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/trashCompactor/view",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/trashCompactor/view/{id}",
+          "methods": [
+            "DELETE"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        }
+      ]
+    },
+    {
+      "capabilityId": "tracking",
+      "capability": "Tracking",
+      "triggerTerms": [
+        "Tracking",
+        "GPS",
+        "DNP",
+        "{id}}api/tracking/markers/current/{id}",
+        "api/admin/customers",
+        "api/assets/tools/{id}",
+        "api/requests/mark-stale",
+        "api/tracking/activity",
+        "api/tracking/add-note",
+        "api/tracking/alerts",
+        "api/tracking/asset-info",
+        "api/tracking/assets",
+        "api/tracking/clear-template/{id}",
+        "api/tracking/default-template/{id}",
+        "api/tracking/device/details",
+        "api/tracking/device/details/{id}",
+        "api/tracking/device/details/group",
+        "api/tracking/device/details/group/{id}",
+        "api/tracking/devices-on-floor/{id}",
+        "api/tracking/dnp/{id}",
+        "api/tracking/dnp/gps-events/{id}",
+        "api/tracking/dnp/graph/{id}/{id}",
+        "api/tracking/dnp/latest-gps-event/{id}",
+        "api/tracking/fillLevel/{id}",
+        "api/tracking/geofences",
+        "api/tracking/graph/fill-level",
+        "api/tracking/graph/haul_fulfillment",
+        "api/tracking/graph/OIL_TEMPERATURE",
+        "api/tracking/lastEmptied/{id}",
+        "api/tracking/map/data",
+        "api/tracking/request/{id}/HAUL",
+        "authentication/authenticate",
+        "geotab/svr/vehicle-detail/{id}",
+        "records"
+      ],
+      "impactedCapabilities": [
+        "tracking",
+        "activity-feed",
+        "assets",
+        "status-exceptions"
+      ],
+      "recommendedSuites": [
+        "testng-tracking-regression.xml"
+      ],
+      "highRiskWhen": [
+        "No Java API coverage exists for a changed endpoint.",
+        "A related capability has activity, alert, exception, report, or status side effects.",
+        "A Postman request exists but no Rest Assured class exists."
+      ],
+      "coverageGaps": [
+        {
+          "endpoint": "{id}}api/tracking/markers/current/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/assets/tools/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/requests/mark-stale",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/activity",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/add-note",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/alerts",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/asset-info",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/assets",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/clear-template/{id}",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/default-template/{id}",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/device/details",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/device/details/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/device/details/group",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/device/details/group/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/devices-on-floor/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/dnp/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/dnp/gps-events/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/dnp/graph/{id}/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/dnp/latest-gps-event/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/fillLevel/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/geofences",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/graph/fill-level",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/graph/haul_fulfillment",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/graph/OIL_TEMPERATURE",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/lastEmptied/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/map/data",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/request/{id}/HAUL",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "authentication/authenticate",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "geotab/svr/vehicle-detail/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "records",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        }
+      ]
+    },
+    {
+      "capabilityId": "geofence",
+      "capability": "Geofence",
+      "triggerTerms": [
+        "Geofence",
+        "Site View",
+        "api/alerts/geofence/list",
+        "api/building/{id}/floors-devices",
+        "api/campus/buildings",
+        "api/campus/buildings/{id}",
+        "api/campus/buildings/images/{id}",
+        "api/campus/category/{id}",
+        "api/campus/category/add",
+        "api/campus/category/edit",
+        "api/campus/facilities",
+        "api/campus/facilities/{id}",
+        "api/campus/facilities/campus",
+        "api/campus/facilities/images/{id}",
+        "api/campus/floors",
+        "api/campus/floors/{id}",
+        "api/campus/floors/fixed-devices",
+        "api/campus/floors/images/{id}",
+        "api/campus/floors/link-to-floor",
+        "api/facility/campus",
+        "api/floor",
+        "api/floor/{id}",
+        "api/floor/assets/fixed",
+        "api/floor/device-link",
+        "api/floor/image",
+        "api/floor/image/{id}",
+        "api/floor/new",
+        "api/geofence",
+        "api/geofence/{id}",
+        "api/geofence/add",
+        "api/geofence/category/{id}",
+        "api/geofence/delete/{id}",
+        "api/geofence/floor/{id}",
+        "api/geofence/list",
+        "api/geofence/update/{id}",
+        "api/geofences",
+        "api/geofences/{id}",
+        "api/geofences/alerts",
+        "api/geofences/asset/details",
+        "api/geofences/bulk-edit",
+        "api/geofences/bulk-get",
+        "api/geofences/bulk-remove",
+        "api/geofences/bulk-upload",
+        "api/geofences/customer",
+        "api/geofences/download-template",
+        "api/geofences/edit/{id}",
+        "api/geofences/get-all",
+        "api/tracking/devices-on-floor/{id}",
+        "api/tracking/geofences",
+        "campus/category"
+      ],
+      "impactedCapabilities": [
+        "geofence",
+        "status-exceptions",
+        "tracking",
+        "assets"
+      ],
+      "recommendedSuites": [
+        "testng-ui.xml",
+        "testng-tracking-regression.xml"
+      ],
+      "highRiskWhen": [
+        "No Java API coverage exists for a changed endpoint.",
+        "A related capability has activity, alert, exception, report, or status side effects.",
+        "A Postman request exists but no Rest Assured class exists."
+      ],
+      "coverageGaps": [
+        {
+          "endpoint": "api/alerts/geofence/list",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/campus/buildings",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/campus/buildings/{id}",
+          "methods": [
+            "DELETE",
+            "GET",
+            "PUT"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/campus/buildings/images/{id}",
+          "methods": [
+            "DELETE",
+            "PUT"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/campus/category/{id}",
+          "methods": [
+            "DELETE"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/campus/category/add",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/campus/category/edit",
+          "methods": [
+            "PUT"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/campus/facilities",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/campus/facilities/{id}",
+          "methods": [
+            "DELETE",
+            "GET",
+            "PUT"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/campus/facilities/campus",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/campus/facilities/images/{id}",
+          "methods": [
+            "DELETE",
+            "PUT"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/campus/floors",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/campus/floors/{id}",
+          "methods": [
+            "DELETE",
+            "GET",
+            "PUT"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/campus/floors/fixed-devices",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/campus/floors/images/{id}",
+          "methods": [
+            "DELETE",
+            "PUT"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/campus/floors/link-to-floor",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/geofence",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/geofence/{id}",
+          "methods": [
+            "DELETE",
+            "GET",
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/geofence/add",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/geofence/category/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/geofence/delete/{id}",
+          "methods": [
+            "DELETE"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/geofence/floor/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/geofence/list",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/geofence/update/{id}",
+          "methods": [
+            "PUT"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/geofences",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/geofences/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/geofences/alerts",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/geofences/asset/details",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/geofences/bulk-edit",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/geofences/bulk-get",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/geofences/bulk-remove",
+          "methods": [
+            "DELETE"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/geofences/bulk-upload",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/geofences/customer",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/geofences/download-template",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/geofences/edit/{id}",
+          "methods": [
+            "PUT"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/geofences/get-all",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/devices-on-floor/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/tracking/geofences",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "campus/category",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        }
+      ]
+    },
+    {
+      "capabilityId": "auth",
+      "capability": "Authentication",
+      "triggerTerms": [
+        "Auth",
+        "Login",
+        "- test validates:\n  - request created successfully\n  - no error toast\n  - expected request status visible on Request page\n\n## API Story Mapping\n\nFor API stories, convert the story into:\n\n- endpoint under test\n- auth requirement\n- positive case assertions\n- negative case assertions\n- required reusable request setup\n- documentation update in API matrix\n\n## Acceptance Criteria To Assertions\n\nEach acceptance criterion should map to at least one assertion or one explicit documented non-automated limitation.\n\nGood example:\n\n- AC: Request page should show canceled status after update\n- Assertion:",
+        ".\n2. Put module behavior in the page class, not directly in the test.\n3. Keep locators close to the page logic they support.\n4. Add a test class under the correct module package.\n5. Reuse existing helpers before creating new ones.\n6. Add the test to the proper TestNG suite when it is stable enough to run there.\n\n## Default Rules For New API Stories\n\nFor every new API story:\n\n1. Keep request setup and common auth handling reusable.\n2. Keep endpoint-specific assertions inside the relevant test class or a focused helper.\n3. Use environment-driven base URLs and credentials.\n4. Document coverage in",
+        "api/asset-status/exceptions",
+        "api/auth/login",
+        "api/auth/refresh",
+        "api/v1/security/login",
+        "authentication/authenticate",
+        "Total API Modules   : 30+\nTotal Endpoints     : 110+\nAutomated           : 5 (LoginApiTest.java)\nCoverage            : ~5%"
+      ],
+      "impactedCapabilities": [
+        "auth"
+      ],
+      "recommendedSuites": [
+        "testng-api.xml",
+        "testng-ui.xml"
+      ],
+      "highRiskWhen": [
+        "No Java API coverage exists for a changed endpoint.",
+        "A related capability has activity, alert, exception, report, or status side effects.",
+        "A Postman request exists but no Rest Assured class exists."
+      ],
+      "coverageGaps": [
+        {
+          "endpoint": "api/asset-status/exceptions",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/auth/refresh",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/v1/security/login",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "authentication/authenticate",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        }
+      ]
+    },
+    {
+      "capabilityId": "customer",
+      "capability": "Customer",
+      "triggerTerms": [
+        "Customer",
+        "Organization",
+        "api/admin/customer/options",
+        "api/admin/customers",
+        "api/admin/customers/{id}",
+        "api/admin/customers/add",
+        "api/admin/organizations",
+        "api/admin/organizations/{id}",
+        "api/admin/organizations/apikey",
+        "api/admin/organizations/apikey/{id}",
+        "api/admin/organizations/changeOrgStatus/{id}",
+        "api/admin/organizations/options",
+        "api/admin/organizations/switch/{id}",
+        "api/asset-status/exceptions",
+        "api/customers/list/",
+        "api/fillLevel/assets-configuration",
+        "api/geofences/customer",
+        "api/global-reports",
+        "api/global-reports/devices-by-customer/{id}",
+        "api/global-reports/download",
+        "api/global-reports/organization/list",
+        "api/markers",
+        "api/markers/org/customers",
+        "api/organization/fields",
+        "api/organization/fields/{id}",
+        "api/organization/levels",
+        "api/organization/levels/{id}",
+        "api/organization/units",
+        "api/organization/units/{id}",
+        "api/profile",
+        "api/profile/customer-profiles",
+        "api/profile/customer-profiles/{id}",
+        "api/profile/modules"
+      ],
+      "impactedCapabilities": [
+        "customer",
+        "auth",
+        "assets"
+      ],
+      "recommendedSuites": [
+        "testng-api.xml",
+        "testng-ui.xml"
+      ],
+      "highRiskWhen": [
+        "No Java API coverage exists for a changed endpoint.",
+        "A related capability has activity, alert, exception, report, or status side effects.",
+        "A Postman request exists but no Rest Assured class exists."
+      ],
+      "coverageGaps": [
+        {
+          "endpoint": "api/admin/customer/options",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/admin/organizations",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/admin/organizations/{id}",
+          "methods": [
+            "DELETE",
+            "GET",
+            "PUT"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/admin/organizations/apikey",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/admin/organizations/apikey/{id}",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/admin/organizations/changeOrgStatus/{id}",
+          "methods": [
+            "PUT"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/admin/organizations/options",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/admin/organizations/switch/{id}",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/asset-status/exceptions",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/customers/list/",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/fillLevel/assets-configuration",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/geofences/customer",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/global-reports",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/global-reports/devices-by-customer/{id}",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/global-reports/download",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/markers",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/markers/org/customers",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/organization/fields",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/organization/fields/{id}",
+          "methods": [
+            "DELETE",
+            "PUT"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/organization/levels",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/organization/levels/{id}",
+          "methods": [
+            "DELETE",
+            "PUT"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/organization/units",
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/organization/units/{id}",
+          "methods": [
+            "DELETE",
+            "PUT"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/profile",
+          "methods": [
+            "POST"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/profile/customer-profiles",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/profile/customer-profiles/{id}",
+          "methods": [
+            "DELETE",
+            "GET",
+            "PUT"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        },
+        {
+          "endpoint": "api/profile/modules",
+          "methods": [
+            "GET"
+          ],
+          "reason": "Postman coverage exists but Java REST Assured coverage is missing."
+        }
+      ]
+    }
+  ]
+}

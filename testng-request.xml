@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+    REQUEST MODULE TEST SUITE
+    Covers: Navigation, HAUL section, MAINTENANCE section,
+            Add-Request modal, status chip editing, column filters,
+            and negative/edge-case scenarios.
+
+    Run with: mvn test -DsuiteXmlFile=testng-request.xml
+-->
+
+<suite name="NovaAssure Request Module Test Suite" verbose="1">
+
+    <listeners>
+        <listener class-name="com.dits.novaassure.listener.ExtentReportListener"/>
+    </listeners>
+
+    <test name="Request Module Tests">
+        <classes>
+            <class name="com.dits.novaassure.request.tests.RequestPageTest"/>
+        </classes>
+    </test>
+
+</suite>

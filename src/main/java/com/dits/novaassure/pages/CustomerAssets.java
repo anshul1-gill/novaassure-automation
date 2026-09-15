@@ -1323,6 +1323,17 @@ public class CustomerAssets extends CustomerAssetsBase {
         listing.searchAndSelectAllAssetsFromListing(searchText, minCount);
     }
 
+    /**
+     * Selects all currently-visible rows via the header select-all checkbox, without
+     * applying any search filter. Use this when no filter key is available (e.g., isolated
+     * test runs where {@code @BeforeClass} setup has been commented out).
+     *
+     * @param minCount minimum number of visible rows required before selection
+     */
+    public void selectAllVisibleAssetsFromListing(int minCount) throws InterruptedException {
+        listing.selectAllVisibleAssetsFromListing(minCount);
+    }
+
     public void bulkDeleteAssetsBySearch(String searchText, int minCount) throws InterruptedException {
         listing.bulkDeleteAssetsBySearch(searchText, minCount);
     }

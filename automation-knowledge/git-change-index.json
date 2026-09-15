@@ -1,0 +1,726 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-07-04T19:59:17.706Z",
+  "baseRef": "HEAD",
+  "repository": {
+    "root": "/Users/ditsdev/novaassure-automation",
+    "name": "novaassure-automation"
+  },
+  "changedFiles": [
+    {
+      "file": ".env.example",
+      "status": "M",
+      "source": "diff",
+      "type": "other",
+      "endpoints": [],
+      "capabilities": []
+    },
+    {
+      "file": "README.md",
+      "status": "M",
+      "source": "diff-and-working-tree",
+      "type": "other",
+      "endpoints": [],
+      "capabilities": [
+        "auth"
+      ]
+    },
+    {
+      "file": "src/main/java/com/dits/novaassure/config/ConfigManager.java",
+      "status": "M",
+      "source": "diff-and-working-tree",
+      "type": "other",
+      "endpoints": [],
+      "capabilities": []
+    },
+    {
+      "file": "src/main/java/com/dits/novaassure/listener/ExtentReportListener.java",
+      "status": "M",
+      "source": "diff-and-working-tree",
+      "type": "other",
+      "endpoints": [],
+      "capabilities": []
+    },
+    {
+      "file": "src/main/java/com/dits/novaassure/pages/CustomerAssets.java",
+      "status": "M",
+      "source": "diff-and-working-tree",
+      "type": "page-object",
+      "endpoints": [],
+      "capabilities": [
+        "assets",
+        "customer",
+        "compactor"
+      ]
+    },
+    {
+      "file": "src/main/java/com/dits/novaassure/pages/CustomerAssetsListing.java",
+      "status": "M",
+      "source": "diff-and-working-tree",
+      "type": "page-object",
+      "endpoints": [],
+      "capabilities": [
+        "assets",
+        "customer",
+        "haul-requests",
+        "compactor"
+      ]
+    },
+    {
+      "file": "src/main/java/com/dits/novaassure/pages/CustomerRevamp.java",
+      "status": "M",
+      "source": "diff-and-working-tree",
+      "type": "page-object",
+      "endpoints": [],
+      "capabilities": [
+        "customer",
+        "tracking",
+        "status-exceptions",
+        "haul-requests",
+        "assets"
+      ]
+    },
+    {
+      "file": "src/main/java/com/dits/novaassure/pages/DashboardPage.java",
+      "status": "M",
+      "source": "diff-and-working-tree",
+      "type": "page-object",
+      "endpoints": [],
+      "capabilities": [
+        "tracking",
+        "customer",
+        "auth",
+        "haul-requests",
+        "assets"
+      ]
+    },
+    {
+      "file": "src/main/java/com/dits/novaassure/pages/TrackingPage.java",
+      "status": "M",
+      "source": "diff-and-working-tree",
+      "type": "page-object",
+      "endpoints": [],
+      "capabilities": [
+        "fill-level",
+        "tracking",
+        "assets",
+        "compactor",
+        "haul-requests",
+        "status-exceptions",
+        "activity-feed",
+        "alerts"
+      ]
+    },
+    {
+      "file": "src/main/java/com/dits/novaassure/pages/TrackingPageFilters.java",
+      "status": "M",
+      "source": "diff-and-working-tree",
+      "type": "page-object",
+      "endpoints": [],
+      "capabilities": [
+        "assets",
+        "tracking",
+        "customer",
+        "fill-level",
+        "geofence",
+        "status-exceptions",
+        "activity-feed",
+        "alerts",
+        "haul-requests",
+        "compactor"
+      ]
+    },
+    {
+      "file": "src/main/java/com/dits/novaassure/utilities/ElementUtils.java",
+      "status": "M",
+      "source": "diff-and-working-tree",
+      "type": "utility",
+      "endpoints": [],
+      "capabilities": []
+    },
+    {
+      "file": "src/test/java/com/dits/novaassure/CSAssets/tests/AssetsListingPageTest.java",
+      "status": "M",
+      "source": "diff-and-working-tree",
+      "type": "ui-test",
+      "endpoints": [],
+      "capabilities": [
+        "assets",
+        "customer",
+        "haul-requests",
+        "compactor"
+      ]
+    },
+    {
+      "file": "src/test/java/com/dits/novaassure/TrackingPage/tests/TrackingPageFiltersTest.java",
+      "status": "M",
+      "source": "diff-and-working-tree",
+      "type": "ui-test",
+      "endpoints": [],
+      "capabilities": [
+        "tracking",
+        "assets",
+        "geofence",
+        "auth",
+        "customer",
+        "haul-requests",
+        "fill-level",
+        "compactor"
+      ]
+    },
+    {
+      "file": "src/test/resources/Final_Asset_Data.xlsx",
+      "status": "M",
+      "source": "diff-and-working-tree",
+      "type": "other",
+      "endpoints": [],
+      "capabilities": [
+        "fill-level"
+      ]
+    },
+    {
+      "file": "src/test/resources/config/config.properties.example",
+      "status": "M",
+      "source": "diff-and-working-tree",
+      "type": "other",
+      "endpoints": [],
+      "capabilities": []
+    },
+    {
+      "file": "testng-all.xml",
+      "status": "M",
+      "source": "diff-and-working-tree",
+      "type": "testng-suite",
+      "endpoints": [],
+      "capabilities": [
+        "assets",
+        "tracking",
+        "customer",
+        "haul-requests",
+        "geofence",
+        "compactor"
+      ]
+    },
+    {
+      "file": "testng-ui.xml",
+      "status": "M",
+      "source": "diff-and-working-tree",
+      "type": "testng-suite",
+      "endpoints": [],
+      "capabilities": [
+        "tracking",
+        "haul-requests",
+        "assets",
+        "geofence",
+        "status-exceptions",
+        "customer"
+      ]
+    },
+    {
+      "file": "env.example",
+      "status": "M",
+      "source": "working-tree",
+      "type": "other",
+      "endpoints": [],
+      "capabilities": []
+    },
+    {
+      "file": "automation-knowledge/",
+      "status": "??",
+      "source": "working-tree",
+      "type": "other",
+      "endpoints": [],
+      "capabilities": []
+    },
+    {
+      "file": "docs/AUTOMATION_STANDARDS.md",
+      "status": "??",
+      "source": "working-tree",
+      "type": "docs",
+      "endpoints": [],
+      "capabilities": []
+    },
+    {
+      "file": "docs/MODULE_COMPLETION_TEMPLATE.md",
+      "status": "??",
+      "source": "working-tree",
+      "type": "docs",
+      "endpoints": [],
+      "capabilities": []
+    },
+    {
+      "file": "docs/REUSE_RULES.md",
+      "status": "??",
+      "source": "working-tree",
+      "type": "docs",
+      "endpoints": [],
+      "capabilities": []
+    },
+    {
+      "file": "docs/STORY_TO_TEST_GUIDE.md",
+      "status": "??",
+      "source": "working-tree",
+      "type": "docs",
+      "endpoints": [],
+      "capabilities": []
+    },
+    {
+      "file": "docs/request-module-coverage.md",
+      "status": "??",
+      "source": "working-tree",
+      "type": "docs",
+      "endpoints": [],
+      "capabilities": []
+    },
+    {
+      "file": "scripts/",
+      "status": "??",
+      "source": "working-tree",
+      "type": "other",
+      "endpoints": [],
+      "capabilities": []
+    },
+    {
+      "file": "src/main/java/com/dits/novaassure/jira/",
+      "status": "??",
+      "source": "working-tree",
+      "type": "jira-integration",
+      "endpoints": [],
+      "capabilities": []
+    },
+    {
+      "file": "src/main/java/com/dits/novaassure/pages/BasePage.java",
+      "status": "??",
+      "source": "working-tree",
+      "type": "page-object",
+      "endpoints": [],
+      "capabilities": []
+    },
+    {
+      "file": "src/main/java/com/dits/novaassure/pages/GeoFencesPage.java",
+      "status": "??",
+      "source": "working-tree",
+      "type": "page-object",
+      "endpoints": [],
+      "capabilities": [
+        "geofence"
+      ]
+    },
+    {
+      "file": "src/main/java/com/dits/novaassure/pages/Groups.java",
+      "status": "??",
+      "source": "working-tree",
+      "type": "page-object",
+      "endpoints": [],
+      "capabilities": []
+    },
+    {
+      "file": "src/main/java/com/dits/novaassure/pages/MarkerEnginePage.java",
+      "status": "??",
+      "source": "working-tree",
+      "type": "page-object",
+      "endpoints": [],
+      "capabilities": []
+    },
+    {
+      "file": "src/main/java/com/dits/novaassure/pages/RequestPage.java",
+      "status": "??",
+      "source": "working-tree",
+      "type": "page-object",
+      "endpoints": [],
+      "capabilities": [
+        "haul-requests"
+      ]
+    },
+    {
+      "file": "src/main/java/com/dits/novaassure/pages/Roles.java",
+      "status": "??",
+      "source": "working-tree",
+      "type": "page-object",
+      "endpoints": [],
+      "capabilities": []
+    },
+    {
+      "file": "src/main/java/com/dits/novaassure/utilities/WaitUtils.java",
+      "status": "??",
+      "source": "working-tree",
+      "type": "utility",
+      "endpoints": [],
+      "capabilities": []
+    },
+    {
+      "file": "src/test/java/com/dits/novaassure/Settings/",
+      "status": "??",
+      "source": "working-tree",
+      "type": "ui-test",
+      "endpoints": [],
+      "capabilities": []
+    },
+    {
+      "file": "src/test/java/com/dits/novaassure/TrackingPage/tests/CampusTrackingFilters.java",
+      "status": "??",
+      "source": "working-tree",
+      "type": "ui-test",
+      "endpoints": [],
+      "capabilities": [
+        "tracking",
+        "haul-requests",
+        "assets",
+        "geofence",
+        "customer"
+      ]
+    },
+    {
+      "file": "src/test/java/com/dits/novaassure/TrackingPage/tests/DevicePannelFilters.java",
+      "status": "??",
+      "source": "working-tree",
+      "type": "ui-test",
+      "endpoints": [],
+      "capabilities": [
+        "tracking",
+        "assets",
+        "haul-requests"
+      ]
+    },
+    {
+      "file": "src/test/java/com/dits/novaassure/TrackingPage/tests/DynamicMonitoringFiltersTest.java",
+      "status": "??",
+      "source": "working-tree",
+      "type": "ui-test",
+      "endpoints": [],
+      "capabilities": [
+        "tracking",
+        "haul-requests",
+        "assets"
+      ]
+    },
+    {
+      "file": "src/test/java/com/dits/novaassure/TrackingPage/tests/IndividualTrackingPage.java",
+      "status": "??",
+      "source": "working-tree",
+      "type": "ui-test",
+      "endpoints": [],
+      "capabilities": [
+        "tracking",
+        "haul-requests",
+        "assets",
+        "fill-level"
+      ]
+    },
+    {
+      "file": "src/test/java/com/dits/novaassure/TrackingPage/tests/TrackingAlertsNotes.java",
+      "status": "??",
+      "source": "working-tree",
+      "type": "ui-test",
+      "endpoints": [],
+      "capabilities": [
+        "tracking",
+        "alerts",
+        "haul-requests",
+        "assets"
+      ]
+    },
+    {
+      "file": "src/test/java/com/dits/novaassure/TrackingPage/tests/TrackingDNPFilters.java",
+      "status": "??",
+      "source": "working-tree",
+      "type": "ui-test",
+      "endpoints": [],
+      "capabilities": [
+        "tracking",
+        "haul-requests",
+        "assets"
+      ]
+    },
+    {
+      "file": "src/test/java/com/dits/novaassure/request/",
+      "status": "??",
+      "source": "working-tree",
+      "type": "ui-test",
+      "endpoints": [],
+      "capabilities": []
+    },
+    {
+      "file": "testng-request.xml",
+      "status": "??",
+      "source": "working-tree",
+      "type": "testng-suite",
+      "endpoints": [],
+      "capabilities": []
+    },
+    {
+      "file": "testng-tracking-regression.xml",
+      "status": "??",
+      "source": "working-tree",
+      "type": "testng-suite",
+      "endpoints": [],
+      "capabilities": [
+        "tracking",
+        "haul-requests",
+        "assets"
+      ]
+    }
+  ],
+  "touchedCapabilities": [
+    "activity-feed",
+    "alerts",
+    "assets",
+    "auth",
+    "compactor",
+    "customer",
+    "fill-level",
+    "geofence",
+    "haul-requests",
+    "status-exceptions",
+    "tracking"
+  ],
+  "touchedEndpoints": [],
+  "matchedEndpointCoverage": [],
+  "regressionRecommendations": [
+    {
+      "capabilityId": "status-exceptions",
+      "capability": "Status & Exceptions",
+      "impactedCapabilities": [
+        "status-exceptions",
+        "activity-feed",
+        "alerts",
+        "haul-requests",
+        "assets",
+        "fill-level"
+      ],
+      "recommendedSuites": [
+        "testng-api.xml",
+        "testng-ui.xml",
+        "testng-tracking-regression.xml"
+      ],
+      "reasons": [
+        "Changed files or endpoints matched Status & Exceptions.",
+        "Coverage gap: api/activity/events/list has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/admin/organizations/changeOrgStatus/{id} has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/alerts/events has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/asset-status/{id} has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/asset-status/exceptions has Postman coverage but no Java REST Assured test."
+      ]
+    },
+    {
+      "capabilityId": "activity-feed",
+      "capability": "Activity Feed",
+      "impactedCapabilities": [
+        "activity-feed",
+        "status-exceptions",
+        "alerts",
+        "tracking"
+      ],
+      "recommendedSuites": [
+        "testng-tracking-regression.xml",
+        "testng-ui.xml"
+      ],
+      "reasons": [
+        "Changed files or endpoints matched Activity Feed.",
+        "Coverage gap: api/activity/add/saved-search has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/activity/delete/saved-search/{id} has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/activity/edit/saved-search/{id} has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/activity/events/list has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/activity/list has Postman coverage but no Java REST Assured test."
+      ]
+    },
+    {
+      "capabilityId": "alerts",
+      "capability": "Alerts",
+      "impactedCapabilities": [
+        "alerts",
+        "status-exceptions",
+        "activity-feed"
+      ],
+      "recommendedSuites": [
+        "testng-api.xml",
+        "testng-ui.xml"
+      ],
+      "reasons": [
+        "Changed files or endpoints matched Alerts.",
+        "Coverage gap: api/alerts/events has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/alerts/geofence/list has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/alerts/list has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/geofences/alerts has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/tracking/alerts has Postman coverage but no Java REST Assured test."
+      ]
+    },
+    {
+      "capabilityId": "haul-requests",
+      "capability": "Haul Requests",
+      "impactedCapabilities": [
+        "haul-requests",
+        "status-exceptions",
+        "activity-feed",
+        "assets"
+      ],
+      "recommendedSuites": [
+        "testng-request.xml",
+        "testng-tracking-regression.xml"
+      ],
+      "reasons": [
+        "Changed files or endpoints matched Haul Requests.",
+        "Coverage gap: api/devices/schedule has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/dynamic-monitoring/haul-request has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/fillLevel/asset/{id}/configuration has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/fillLevel/asset/configuration has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/geofences/alerts has Postman coverage but no Java REST Assured test."
+      ]
+    },
+    {
+      "capabilityId": "assets",
+      "capability": "Assets",
+      "impactedCapabilities": [
+        "assets",
+        "status-exceptions",
+        "fill-level",
+        "tracking"
+      ],
+      "recommendedSuites": [
+        "testng-ui.xml",
+        "testng-tracking-regression.xml"
+      ],
+      "reasons": [
+        "Changed files or endpoints matched Assets.",
+        "Coverage gap: api/asset-status/{id} has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/asset-status/exceptions has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/asset-video/last has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/asset-video/options has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/asset-video/order has Postman coverage but no Java REST Assured test."
+      ]
+    },
+    {
+      "capabilityId": "fill-level",
+      "capability": "Fill Level",
+      "impactedCapabilities": [
+        "fill-level",
+        "status-exceptions",
+        "assets",
+        "compactor"
+      ],
+      "recommendedSuites": [
+        "testng-tracking-regression.xml"
+      ],
+      "reasons": [
+        "Changed files or endpoints matched Fill Level.",
+        "Coverage gap: api/bin-fill-estimate/{id} has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/bin-fill-estimate/history/{id} has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/bin-fill-estimate/history/{id}/range has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/bin-fill-estimate/reset/{id} has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/bin-fill-estimate/statistics/{id} has Postman coverage but no Java REST Assured test."
+      ]
+    },
+    {
+      "capabilityId": "compactor",
+      "capability": "Compactor",
+      "impactedCapabilities": [
+        "compactor",
+        "fill-level",
+        "status-exceptions",
+        "assets"
+      ],
+      "recommendedSuites": [
+        "testng-tracking-regression.xml"
+      ],
+      "reasons": [
+        "Changed files or endpoints matched Compactor.",
+        "Coverage gap: api/compactor-config has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/compactor-config/asset has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/compactor-config/default has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/fillLevel/assets-configuration has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/trashCompactor has Postman coverage but no Java REST Assured test."
+      ]
+    },
+    {
+      "capabilityId": "tracking",
+      "capability": "Tracking",
+      "impactedCapabilities": [
+        "tracking",
+        "activity-feed",
+        "assets",
+        "status-exceptions"
+      ],
+      "recommendedSuites": [
+        "testng-tracking-regression.xml"
+      ],
+      "reasons": [
+        "Changed files or endpoints matched Tracking.",
+        "Coverage gap: {id}}api/tracking/markers/current/{id} has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/assets/tools/{id} has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/requests/mark-stale has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/tracking/activity has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/tracking/add-note has Postman coverage but no Java REST Assured test."
+      ]
+    },
+    {
+      "capabilityId": "geofence",
+      "capability": "Geofence",
+      "impactedCapabilities": [
+        "geofence",
+        "status-exceptions",
+        "tracking",
+        "assets"
+      ],
+      "recommendedSuites": [
+        "testng-ui.xml",
+        "testng-tracking-regression.xml"
+      ],
+      "reasons": [
+        "Changed files or endpoints matched Geofence.",
+        "Coverage gap: api/alerts/geofence/list has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/campus/buildings has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/campus/buildings/{id} has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/campus/buildings/images/{id} has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/campus/category/{id} has Postman coverage but no Java REST Assured test."
+      ]
+    },
+    {
+      "capabilityId": "auth",
+      "capability": "Authentication",
+      "impactedCapabilities": [
+        "auth"
+      ],
+      "recommendedSuites": [
+        "testng-api.xml",
+        "testng-ui.xml"
+      ],
+      "reasons": [
+        "Changed files or endpoints matched Authentication.",
+        "Coverage gap: api/asset-status/exceptions has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/auth/refresh has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/v1/security/login has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: authentication/authenticate has Postman coverage but no Java REST Assured test."
+      ]
+    },
+    {
+      "capabilityId": "customer",
+      "capability": "Customer",
+      "impactedCapabilities": [
+        "customer",
+        "auth",
+        "assets"
+      ],
+      "recommendedSuites": [
+        "testng-api.xml",
+        "testng-ui.xml"
+      ],
+      "reasons": [
+        "Changed files or endpoints matched Customer.",
+        "Coverage gap: api/admin/customer/options has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/admin/organizations has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/admin/organizations/{id} has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/admin/organizations/apikey has Postman coverage but no Java REST Assured test.",
+        "Coverage gap: api/admin/organizations/apikey/{id} has Postman coverage but no Java REST Assured test."
+      ]
+    }
+  ],
+  "aiUsageContract": {
+    "purpose": "Use this file for change-impact analysis before choosing regression suites or generating missing automation.",
+    "decisionFlow": [
+      "Read touchedCapabilities.",
+      "Check matchedEndpointCoverage for existing Java/Postman coverage.",
+      "Use regressionRecommendations[].recommendedSuites for Maven/TestNG execution.",
+      "Generate or edit automation only for uncovered high-risk endpoints or capabilities."
+    ]
+  }
+}
