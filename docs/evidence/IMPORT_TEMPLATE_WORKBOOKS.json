@@ -1,0 +1,59 @@
+{
+  "verification": "Selenium UI-to-workbook assertions plus independent Python ZIP/XML package/header checks",
+  "workbooks": [
+    {
+      "artifact": "reports/republic/downloads/import-template-65604d33-cd9e-4e70-a089-86f1902d30c2/E2E-Republic-ImportTemplate-989a7a54-dnp-unsaved.xlsx",
+      "sha256": "08d3c0ca527a64d3b16cbb6e9421ae216282163081367d47ff87a8593355a852",
+      "bytes": 6881,
+      "columns": 4,
+      "headers": [
+        "Is Dnp Device",
+        "Set The Clock",
+        "Device - 1 - Dnp Point No",
+        "Default Group 1 - 1 - Dnp Point No"
+      ]
+    },
+    {
+      "artifact": "reports/republic/downloads/import-template-974f4174-af8e-4e8e-ba9a-a07339cbe15f/E2E-Republic-ImportTemplate-989a7a54-assets-crud.xlsx",
+      "sha256": "eb6677ab3aef573895292b990bf5440e5fa637baa4d2131d8ddea29faaf2b3c9",
+      "bytes": 6789,
+      "columns": 2,
+      "headers": [
+        "Name",
+        "Tracking Class"
+      ]
+    },
+    {
+      "artifact": "reports/republic/downloads/import-template-ed44e69b-d31f-4f83-81a8-1e10bfe057da/E2E-Republic-ImportTemplate-989a7a54-assets-crud.xlsx",
+      "sha256": "78f35a41c63c4cf6400d8fdcef5a589dcbf0a058a0f01f23a916407a9d69ec79",
+      "bytes": 6846,
+      "columns": 3,
+      "headers": [
+        "Name",
+        "Type",
+        "Tracking Class"
+      ]
+    },
+    {
+      "artifact": "reports/republic/downloads/import-template-3b9a9630-2138-4db9-88e3-313cd2182b60/E2E-Republic-ImportTemplate-989a7a54-device-crud.xlsx",
+      "sha256": "c8ad5bf86211e95a4f503f30f0b3e835c5fd7073a13a9bc1d4815e61edfa1f74",
+      "bytes": 6756,
+      "columns": 2,
+      "headers": [
+        "Device Name",
+        "Device Model Type"
+      ]
+    },
+    {
+      "artifact": "reports/republic/downloads/import-template-abc8a91a-3c9c-426c-a7de-48c0257251f8/E2E-Republic-ImportTemplate-989a7a54-device-crud.xlsx",
+      "sha256": "af8b8b4d1daf8843c8b4f06bbcc2afaa87586d35053ea39750ccbc44f62af988",
+      "bytes": 6794,
+      "columns": 3,
+      "headers": [
+        "Device Name",
+        "Device Model Type",
+        "Imei"
+      ]
+    }
+  ]
+}

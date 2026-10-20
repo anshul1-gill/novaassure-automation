@@ -5,6 +5,7 @@
 
     <listeners>
         <listener class-name="com.dits.novaassure.listener.ExtentReportListener"/>
+        <listener class-name="com.dits.novaassure.listener.NovaAssureApiListener"/>
     </listeners>
 
 

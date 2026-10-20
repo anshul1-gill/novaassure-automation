@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Republic Asset CRUD" verbose="1" parallel="none">
+  <listeners><listener class-name="com.dits.novaassure.republic.RepublicProgressListener"/></listeners>
+  <test name="Republic Asset CRUD"><classes><class name="com.dits.novaassure.republic.RepublicAssetsTest"/></classes></test>
+</suite>

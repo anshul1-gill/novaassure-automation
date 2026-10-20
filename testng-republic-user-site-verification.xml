@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Republic User Site Verification" verbose="1" parallel="none">
+  <listeners><listener class-name="com.dits.novaassure.republic.RepublicProgressListener"/></listeners>
+  <test name="Republic Users"><classes><class name="com.dits.novaassure.republic.RepublicUsersTest"/></classes></test>
+  <test name="Republic Sites"><classes><class name="com.dits.novaassure.republic.RepublicSitesTest"/></classes></test>
+</suite>

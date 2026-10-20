@@ -1,0 +1,9 @@
+{
+  "artifact": "reports/republic/downloads/activity-d7b5264c-9651-4a80-9f08-db2b611b707a/table_export.csv",
+  "sha256": "ac82688f6c1326cc91481ce3700f7717893cb66b92ca1a9a9c4115fc2d24be68",
+  "bytes": 383061,
+  "data_records": 3052,
+  "columns": 6,
+  "independent_parser": "Python csv.reader strict=True",
+  "ui_filtered_records_reported_by_selenium": 3052
+}

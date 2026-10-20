@@ -1,0 +1,47 @@
+{
+  "scope": "Admin automated report existing-recipient edit followed by Cancel; no valid Save or Trigger operation. Recipient strings are omitted.",
+  "sourceReference": "948dae7d91; deployed revision unestablished",
+  "variants": [
+    {
+      "tab": "Billing Report",
+      "beforeRecipientCount": 1,
+      "afterCancelRecipientCount": 0,
+      "cancelTimeUnchanged": true,
+      "cancelRecipientsSubsetOfOriginal": true,
+      "afterReloadMatchesStoredBaseline": true,
+      "baselineSha256": "d8c9a444c96244b7b79223f934f9b1099450b242acfb99b40917766ca7089f05",
+      "afterCancelSha256": "70461f1c5da95a3a34971ebaffb43f8c4e66bc72fd0a1aa542c75a1e92eb6215",
+      "afterReloadSha256": "d8c9a444c96244b7b79223f934f9b1099450b242acfb99b40917766ca7089f05",
+      "evidencePath": "reports/republic/E2E-Republic-AdminReport-622dd065-chip-cancel-Billing-Report.json",
+      "screenshotPath": "reports/republic/failures/E2E-Republic-AdminReport-622dd065-chip-cancel-Billing-Report.png"
+    },
+    {
+      "tab": "Health Report",
+      "beforeRecipientCount": 3,
+      "afterCancelRecipientCount": 2,
+      "cancelTimeUnchanged": true,
+      "cancelRecipientsSubsetOfOriginal": true,
+      "afterReloadMatchesStoredBaseline": true,
+      "baselineSha256": "41e1d5e14b48dc39b97edfaeec40787d9e2e6cc8a5f09d6e8a7144b195588b61",
+      "afterCancelSha256": "5710f0edc1ccb143325d5773f63c212317d38dd90d865df06a7761fd05a4eeff",
+      "afterReloadSha256": "41e1d5e14b48dc39b97edfaeec40787d9e2e6cc8a5f09d6e8a7144b195588b61",
+      "evidencePath": "reports/republic/E2E-Republic-AdminReport-622dd065-chip-cancel-Health-Report.json",
+      "screenshotPath": "reports/republic/failures/E2E-Republic-AdminReport-622dd065-chip-cancel-Health-Report.png"
+    },
+    {
+      "tab": "Trial Health Report",
+      "beforeRecipientCount": 3,
+      "afterCancelRecipientCount": 2,
+      "cancelTimeUnchanged": true,
+      "cancelRecipientsSubsetOfOriginal": true,
+      "afterReloadMatchesStoredBaseline": true,
+      "baselineSha256": "41e1d5e14b48dc39b97edfaeec40787d9e2e6cc8a5f09d6e8a7144b195588b61",
+      "afterCancelSha256": "5710f0edc1ccb143325d5773f63c212317d38dd90d865df06a7761fd05a4eeff",
+      "afterReloadSha256": "41e1d5e14b48dc39b97edfaeec40787d9e2e6cc8a5f09d6e8a7144b195588b61",
+      "evidencePath": "reports/republic/E2E-Republic-AdminReport-622dd065-chip-cancel-Trial-Health-Report.json",
+      "screenshotPath": "reports/republic/failures/E2E-Republic-AdminReport-622dd065-chip-cancel-Trial-Health-Report.png"
+    }
+  ],
+  "fullRunFinalFingerprintsMatchBaseline": true,
+  "focusedRunFinalFingerprintsMatchBaseline": true
+}

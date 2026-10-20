@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Republic Admin Assets" verbose="1" parallel="none">
+  <listeners><listener class-name="com.dits.novaassure.republic.RepublicProgressListener"/></listeners>
+  <test name="Republic Activity CSV Search Verification"><classes><class name="com.dits.novaassure.republic.RepublicActivityWorkflowTest"><methods><include name="filteredCsvContents"/><include name="searchAndClear"/></methods></class></classes></test>
+  <test name="Republic Admin Assets"><classes><class name="com.dits.novaassure.republic.RepublicAdminAssetsTest"/></classes></test>
+  <test name="Republic Customer Asset Regression"><classes><class name="com.dits.novaassure.republic.RepublicAssetsTest"><methods><include name="assetLifecycle"/></methods></class></classes></test>
+</suite>

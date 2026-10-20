@@ -1,0 +1,114 @@
+{
+  "run_prefix": "E2E-Republic-Import-64ddb232",
+  "verification": "Independent Python ZIP/XML inspection; formulas are not executed. Each error workbook has only the expected rejected row and a nonempty Error Reason. Selenium separately verifies persistence and deletion. The intentional 100001-byte non-ZIP oversized fixture is excluded from XLSX inspection.",
+  "workbooks": [
+    {
+      "path": "reports/republic/downloads/E2E-Republic-Import-64ddb232/all-invalid/invalid-rows.xlsx",
+      "sha256": "df5d290807c79e2f15d5c4c8f6b3bd3180fd454fb2cc249a5c55b33ae8fe26f1",
+      "rows_including_header": 2,
+      "headers": [
+        "Name",
+        "Type",
+        "Tracking Class",
+        "Lat",
+        "Lng",
+        "Error Reason"
+      ]
+    },
+    {
+      "path": "reports/republic/downloads/E2E-Republic-Import-64ddb232/input/all-invalid.xlsx",
+      "sha256": "39d67d1d2d59016d19065aa697d394e519dcaeef6d0a5be56e967edd51bc7560",
+      "rows_including_header": 2,
+      "headers": [
+        "Name",
+        "Type",
+        "Tracking Class",
+        "Lat",
+        "Lng"
+      ]
+    },
+    {
+      "path": "reports/republic/downloads/E2E-Republic-Import-64ddb232/input/cancelled.xlsx",
+      "sha256": "899e0c72d43a4692a29bbd0c7f4c388a6cca9a5425ab8aef3087dccb80e0afca",
+      "rows_including_header": 2,
+      "headers": [
+        "Name",
+        "Type",
+        "Tracking Class",
+        "Lat",
+        "Lng"
+      ]
+    },
+    {
+      "path": "reports/republic/downloads/E2E-Republic-Import-64ddb232/input/header-only.xlsx",
+      "sha256": "4da55b70bbad26adb2f6fd69782a03c84273d8555c061892dd04f4815dfb638c",
+      "rows_including_header": 1,
+      "headers": [
+        "Name",
+        "Type",
+        "Tracking Class",
+        "Lat",
+        "Lng"
+      ]
+    },
+    {
+      "path": "reports/republic/downloads/E2E-Republic-Import-64ddb232/input/partial.xlsx",
+      "sha256": "41b73022568f98daa39cd177af193f4461fc66a8c521f2ace23edface3f5f617",
+      "rows_including_header": 3,
+      "headers": [
+        "Name",
+        "Type",
+        "Tracking Class",
+        "Lat",
+        "Lng"
+      ]
+    },
+    {
+      "path": "reports/republic/downloads/E2E-Republic-Import-64ddb232/input/supported-types.xlsx",
+      "sha256": "a899a154639bff53770822d4c7c4f10df46e44dbc1e8fddf1194363641146f06",
+      "rows_including_header": 4,
+      "headers": [
+        "Name",
+        "Type",
+        "Tracking Class",
+        "Lat",
+        "Lng"
+      ]
+    },
+    {
+      "path": "reports/republic/downloads/E2E-Republic-Import-64ddb232/partial/invalid-rows.xlsx",
+      "sha256": "526ba11fee0a997b07ccf7a839c5a31e2a284b621d47fe37fb8b64c267fd1b5d",
+      "rows_including_header": 2,
+      "headers": [
+        "Name",
+        "Type",
+        "Tracking Class",
+        "Lat",
+        "Lng",
+        "Error Reason"
+      ]
+    },
+    {
+      "path": "reports/republic/downloads/E2E-Republic-Import-64ddb232/template/Assets-bulk-edit-template.xlsx",
+      "sha256": "a03c6ffce329f2059bc47e642966862602266a91cbcabd0bfe2ebacdff85e43b",
+      "rows_including_header": 2,
+      "headers": [
+        "Name (Required)",
+        "Type (Required)",
+        "Tracking Class (Required)",
+        "Make ",
+        "Model",
+        "Lat (Required for Fixed Asset Type)",
+        "Lng (Required for Fixed Asset Type)",
+        "Device names",
+        "Group",
+        "Tilt Detection (Required for WASTE_BIN/TRASH_COMPACTOR/ RECEIVER_BIN)",
+        "Tank Shape (Required for DNP_E1/DNP_MONO)",
+        "Length in mm (Required for Rectangle Tank Shape)",
+        "Width in mm (Required for Rectangle Tank Shape)",
+        "Height in mm (Required for Rectangle/Cylinder Tank Shape)",
+        "Radius in mm (Required for Cylinder Tank Shape)"
+      ]
+    }
+  ]
+}

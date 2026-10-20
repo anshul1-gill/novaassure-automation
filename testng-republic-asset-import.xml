@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Republic Asset Import" verbose="1" parallel="none">
+  <listeners><listener class-name="com.dits.novaassure.republic.RepublicProgressListener"/></listeners>
+  <test name="Republic Asset Import"><classes><class name="com.dits.novaassure.republic.RepublicAssetImportTest"/></classes></test>
+</suite>

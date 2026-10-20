@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Republic Read Workflows" verbose="1" parallel="none">
+  <listeners><listener class-name="com.dits.novaassure.republic.RepublicProgressListener"/></listeners>
+  <test name="Republic Exceptions"><classes><class name="com.dits.novaassure.republic.RepublicExceptionsWorkflowTest"/></classes></test>
+  <test name="Republic Activity"><classes><class name="com.dits.novaassure.republic.RepublicActivityWorkflowTest"/></classes></test>
+</suite>

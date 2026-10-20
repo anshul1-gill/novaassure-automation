@@ -57,7 +57,14 @@
 
     <test name="Reports Module Tests">
         <classes>
-            <class name="com.dits.novaassure.ReportsModule.ReportsTest"/>
+            <class name="com.dits.novaassure.ReportsModule.AssetsReportTest"/>
+            <class name="com.dits.novaassure.ReportsModule.UserReportsTest"/>
+            <class name="com.dits.novaassure.ReportsModule.GeoFenceReportsTest"/>
+            <class name="com.dits.novaassure.ReportsModule.CustomReportsTest"/>
+            <class name="com.dits.novaassure.ReportsModule.AlertReportsTest"/>
+            <class name="com.dits.novaassure.ReportsModule.CustomerReportsTest"/>
+            <class name="com.dits.novaassure.ReportsModule.DeviceReportsTest"/>
+            <class name="com.dits.novaassure.ReportsModule.HaulAndMaintenanceReportsTest"/>
         </classes>
     </test>
 

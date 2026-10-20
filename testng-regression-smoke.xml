@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+    NovaAssure Regression Smoke Suite
+    Fast essential regression across API, Authentication, RBAC, Portal Navigation & Tracking.
+
+    Execute with:
+      mvn test -DsuiteXmlFile=testng-regression-smoke.xml -Dheadless=true
+-->
+<suite name="NovaAssure Regression Smoke Suite" verbose="1" parallel="none">
+
+    <listeners>
+        <listener class-name="com.dits.novaassure.listener.ExtentReportListener"/>
+        <listener class-name="com.dits.novaassure.listener.NovaAssureApiListener"/>
+        <listener class-name="com.dits.novaassure.republic.RepublicProgressListener"/>
+    </listeners>
+
+    <test name="Smoke - API Authentication">
+        <classes>
+            <class name="com.dits.novaassure.tests.api.LoginApiTest"/>
+        </classes>
+    </test>
+
+    <test name="Smoke - Web Authentication">
+        <classes>
+            <class name="com.dits.novaassure.republic.RepublicAuthenticationTest"/>
+        </classes>
+    </test>
+
+    <test name="Smoke - RBAC Access Definitions">
+        <classes>
+            <class name="com.dits.novaassure.republic.RepublicAccessDefinitionTest"/>
+        </classes>
+    </test>
+
+    <test name="Smoke - Customer Modules Navigation">
+        <classes>
+            <class name="com.dits.novaassure.republic.RepublicModuleTest"/>
+        </classes>
+    </test>
+
+    <test name="Smoke - Tracking Filters">
+        <classes>
+            <class name="com.dits.novaassure.TrackingPage.tests.TrackingPageFiltersTest"/>
+        </classes>
+    </test>
+
+</suite>

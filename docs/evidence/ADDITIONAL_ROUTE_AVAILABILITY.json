@@ -1,0 +1,55 @@
+{
+  "observed_on": "2026-10-19",
+  "verification_scope": "Read-only Selenium probe: route/component presence and visible error toasts. This is not a TestNG passing case or CRUD proof.",
+  "routes": [
+    {
+      "requested_path": "/support",
+      "actual_path": "/support",
+      "component": "app-support",
+      "component_present": true,
+      "visible_error_toasts": 0
+    },
+    {
+      "requested_path": "/settings/map-markers",
+      "actual_path": "/settings/map-markers",
+      "component": "app-marker-engine",
+      "component_present": true,
+      "visible_error_toasts": 0
+    },
+    {
+      "requested_path": "/settings/campus/devices",
+      "actual_path": "/settings/campus/devices",
+      "component": "campus-add-device",
+      "component_present": true,
+      "visible_error_toasts": 0
+    },
+    {
+      "requested_path": "/settings/campus/markers",
+      "actual_path": "/settings/campus/markers",
+      "component": "campus-marker",
+      "component_present": true,
+      "visible_error_toasts": 1
+    },
+    {
+      "requested_path": "/settings/campus/gateway",
+      "actual_path": "/settings/campus/gateway",
+      "component": "campus-gateways",
+      "component_present": true,
+      "visible_error_toasts": 0
+    },
+    {
+      "requested_path": "/settings/campus/facility",
+      "actual_path": "/settings/campus/facility",
+      "component": "campus-facilities",
+      "component_present": true,
+      "visible_error_toasts": 0
+    },
+    {
+      "requested_path": "/admin/settings/map-markers",
+      "actual_path": "/admin/settings/map-markers",
+      "component": "app-marker-engine",
+      "component_present": true,
+      "visible_error_toasts": null
+    }
+  ]
+}

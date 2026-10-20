@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Republic Additional Verification" verbose="1" parallel="none">
+  <listeners><listener class-name="com.dits.novaassure.republic.RepublicProgressListener"/></listeners>
+  <test name="Republic Password Visibility"><classes><class name="com.dits.novaassure.republic.RepublicAuthenticationTest"><methods><include name="passwordVisibility"/></methods></class></classes></test>
+  <test name="Republic Maintenance CRUD"><classes><class name="com.dits.novaassure.republic.RepublicMaintenanceTest"/></classes></test>
+  <test name="Republic Access Definitions"><classes><class name="com.dits.novaassure.republic.RepublicAccessDefinitionTest"/></classes></test>
+</suite>

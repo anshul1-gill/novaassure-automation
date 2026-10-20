@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Republic Map Markers Verification" verbose="1" parallel="none">
+  <listeners><listener class-name="com.dits.novaassure.republic.RepublicProgressListener"/></listeners>
+  <test name="Republic Map Markers Verification"><classes><class name="com.dits.novaassure.republic.RepublicMapMarkersTest"><methods><include name="isolatedAdminLifecycle"/><include name="cancelledCustomerTargetsDoNotLeak"/></methods></class></classes></test>
+</suite>

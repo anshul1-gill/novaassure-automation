@@ -13,9 +13,10 @@
         <listener class-name="com.dits.novaassure.listener.ExtentReportListener"/>
     </listeners>
 
-    <test name="Login API Tests">
+    <test name="API Tests">
         <classes>
             <class name="com.dits.novaassure.tests.api.LoginApiTest"/>
+            <class name="com.dits.novaassure.tests.api.CustomerRevampApiTest"/>
             <class name="com.dits.novaassure.tests.api.AlertRevampApiTest"/>
             <class name="com.dits.novaassure.tests.api.ManageAlertRevampApiTest"/>
         </classes>

@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "xray-jira": {
+      "command": "node",
+      "args": ["scripts/mcp-xray-server.js"],
+      "env": {
+        "JIRA_BASE_URL": "https://nova-assure.atlassian.net",
+        "JIRA_EMAIL": "${NOVAASSURE_JIRA_EMAIL}",
+        "JIRA_API_TOKEN": "${NOVAASSURE_JIRA_API_TOKEN}",
+        "XRAY_CLIENT_ID": "${XRAY_CLIENT_ID}",
+        "XRAY_CLIENT_SECRET": "${XRAY_CLIENT_SECRET}",
+        "XRAY_PROJECT_KEY": "NOV"
+      }
+    }
+  }
+}

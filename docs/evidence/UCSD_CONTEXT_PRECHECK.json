@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-19",
+  "frontend_reference": "948dae7d91",
+  "kind": "Selenium read-only precheck, not TestNG cases",
+  "organization": "Nova Assure",
+  "customer": "UCSD",
+  "customer_detail_path": "/admin/customers/detail/267",
+  "original_organization": "Republic Services",
+  "original_customer": "Republic",
+  "original_customer_detail_path": "/admin/customers/detail/348",
+  "context_restored": true,
+  "markers": {
+    "visible_error": "Something went wrong. Please try again.",
+    "headers": 0,
+    "palette_icons": 0
+  },
+  "facilities": {
+    "headers": 3,
+    "visible_errors": 0
+  },
+  "gateways": {
+    "headers": 7,
+    "visible_errors": 0
+  },
+  "devices": {
+    "headers": 5,
+    "visible_errors": 0
+  },
+  "organization_switch": "Previous organization branding remained until a full reload. A normal refresh preceded the UCSD guard."
+}
